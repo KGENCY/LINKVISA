@@ -1,7 +1,7 @@
-import AppHeader from "@/components/AppHeader";
-import PageHeadline from "@/components/PageHeadline";
-import DocumentPreview from "./_components/DocumentPreview";
-import AutoFilledForm from "./_components/AutoFilledForm";
+import AppHeader from "@/shared/AppHeader";
+import PageHeadline from "@/shared/PageHeadline";
+import DocumentPreview from "@/app/_components/ocr/DocumentPreview";
+import AutoFilledForm from "@/app/_components/ocr/AutoFilledForm";
 
 export default function OcrPage() {
   return (

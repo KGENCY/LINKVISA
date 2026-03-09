@@ -1,5 +1,5 @@
 import DocumentCard from "./DocumentCard";
-import type { CaseDocument } from "../_data/mockDocuments";
+import type { CaseDocument } from "@/app/cases/[id]/_data/mockDocuments";
 
 interface DocumentColumnProps {
   title: string;

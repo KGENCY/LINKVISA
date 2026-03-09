@@ -1,4 +1,4 @@
-import ChevronRightIcon from "@/components/icons/ChevronRightIcon";
+import ChevronRightIcon from "@/shared/icons/ChevronRightIcon";
 
 const steps = [
   { label: "업로드", active: false },

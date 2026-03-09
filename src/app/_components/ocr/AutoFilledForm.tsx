@@ -1,4 +1,4 @@
-import CheckIcon from "@/components/icons/CheckIcon";
+import CheckIcon from "@/shared/icons/CheckIcon";
 import FlowIndicator from "./FlowIndicator";
 
 const formFields = [

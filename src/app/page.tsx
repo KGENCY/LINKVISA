@@ -1,7 +1,7 @@
-import LandingNav from "./_components/LandingNav";
-import HeroSection from "./_components/HeroSection";
-import FormPreview from "./_components/FormPreview";
-import UploadDemo from "./_components/UploadDemo";
+import LandingNav from "./_components/landing/LandingNav";
+import HeroSection from "./_components/landing/HeroSection";
+import FormPreview from "./_components/landing/FormPreview";
+import UploadDemo from "./_components/landing/UploadDemo";
 
 export default function LandingPage() {
   return (

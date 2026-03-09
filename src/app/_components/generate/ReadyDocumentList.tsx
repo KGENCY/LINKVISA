@@ -1,5 +1,5 @@
-import DocumentIcon from "@/components/icons/DocumentIcon";
-import CheckIcon from "@/components/icons/CheckIcon";
+import DocumentIcon from "@/shared/icons/DocumentIcon";
+import CheckIcon from "@/shared/icons/CheckIcon";
 
 const readyDocs = [
   { name: "통합신청서" },

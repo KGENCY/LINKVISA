@@ -1,6 +1,6 @@
-import DocumentIcon from "@/components/icons/DocumentIcon";
-import StatusBadge from "@/components/StatusBadge";
-import type { CaseDocument } from "../_data/mockDocuments";
+import DocumentIcon from "@/shared/icons/DocumentIcon";
+import StatusBadge from "@/shared/StatusBadge";
+import type { CaseDocument } from "@/app/cases/[id]/_data/mockDocuments";
 
 export default function DocumentCard({ doc }: { doc: CaseDocument }) {
   return (

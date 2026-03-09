@@ -1,7 +1,7 @@
-import AppHeader from "@/components/AppHeader";
-import PageHeadline from "@/components/PageHeadline";
-import DocumentColumn from "./_components/DocumentColumn";
-import CaseActions from "./_components/CaseActions";
+import AppHeader from "@/shared/AppHeader";
+import PageHeadline from "@/shared/PageHeadline";
+import DocumentColumn from "@/app/_components/case-detail/DocumentColumn";
+import CaseActions from "@/app/_components/case-detail/CaseActions";
 import { foreignerDocs, companyDocs } from "./_data/mockDocuments";
 
 export default async function CaseDetailPage({ params }: { params: Promise<{ id: string }> }) {

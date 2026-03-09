@@ -1,6 +1,6 @@
 import Link from "next/link";
-import ChevronRightIcon from "@/components/icons/ChevronRightIcon";
-import type { Case } from "../_data/mockCases";
+import ChevronRightIcon from "@/shared/icons/ChevronRightIcon";
+import type { Case } from "@/app/cases/_data/mockCases";
 
 const statusStyle: Record<Case["status"], string> = {
   "완료": "bg-primary text-white",

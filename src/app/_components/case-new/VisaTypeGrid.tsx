@@ -1,4 +1,4 @@
-import type { VisaType } from "../_data/visaTypes";
+import type { VisaType } from "@/app/cases/new/_data/visaTypes";
 
 interface VisaTypeGridProps {
   visaTypes: VisaType[];

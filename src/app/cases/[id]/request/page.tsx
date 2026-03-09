@@ -1,6 +1,6 @@
-import AppHeader from "@/components/AppHeader";
-import PageHeadline from "@/components/PageHeadline";
-import RequestLinkCard from "./_components/RequestLinkCard";
+import AppHeader from "@/shared/AppHeader";
+import PageHeadline from "@/shared/PageHeadline";
+import RequestLinkCard from "@/app/_components/request/RequestLinkCard";
 
 export default function RequestLinkPage() {
   return (

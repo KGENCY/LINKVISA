@@ -1,8 +1,8 @@
-import AppHeader from "@/components/AppHeader";
-import PageHeadline from "@/components/PageHeadline";
-import ReadyDocumentList from "./_components/ReadyDocumentList";
-import GenerateAction from "./_components/GenerateAction";
-import GeneratedFileList from "./_components/GeneratedFileList";
+import AppHeader from "@/shared/AppHeader";
+import PageHeadline from "@/shared/PageHeadline";
+import ReadyDocumentList from "@/app/_components/generate/ReadyDocumentList";
+import GenerateAction from "@/app/_components/generate/GenerateAction";
+import GeneratedFileList from "@/app/_components/generate/GeneratedFileList";
 
 export default function GeneratePage() {
   return (

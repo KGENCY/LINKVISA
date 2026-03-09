@@ -1,7 +1,7 @@
 import Link from "next/link";
-import AppHeader from "@/components/AppHeader";
-import PageHeadline from "@/components/PageHeadline";
-import CaseCard from "./_components/CaseCard";
+import AppHeader from "@/shared/AppHeader";
+import PageHeadline from "@/shared/PageHeadline";
+import CaseCard from "@/app/_components/cases/CaseCard";
 import { mockCases } from "./_data/mockCases";
 
 export default function CaseListPage() {

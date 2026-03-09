@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import AppHeader from "@/components/AppHeader";
-import PageHeadline from "@/components/PageHeadline";
-import VisaTypeGrid from "./_components/VisaTypeGrid";
-import DocumentChecklist from "./_components/DocumentChecklist";
+import AppHeader from "@/shared/AppHeader";
+import PageHeadline from "@/shared/PageHeadline";
+import VisaTypeGrid from "@/app/_components/case-new/VisaTypeGrid";
+import DocumentChecklist from "@/app/_components/case-new/DocumentChecklist";
 import { visaTypes, requiredDocs } from "./_data/visaTypes";
 
 export default function NewCasePage() {
