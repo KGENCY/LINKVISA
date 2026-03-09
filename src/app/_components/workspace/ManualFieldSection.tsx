@@ -6,6 +6,7 @@ import ManualFieldInput from './ManualFieldInput';
 
 interface ManualFieldSectionProps {
   label: string;
+  desc?: string;
   fields: ManualFieldDef[];
   values: Record<string, string>;
   defaultOpen: boolean;
@@ -15,6 +16,7 @@ interface ManualFieldSectionProps {
 
 export default function ManualFieldSection({
   label,
+  desc,
   fields,
   values,
   defaultOpen,
@@ -33,9 +35,9 @@ export default function ManualFieldSection({
         onClick={() => setOpen(!open)}
         className="flex w-full items-center justify-between px-5 py-4 text-left hover:bg-black/[0.01] transition-colors"
       >
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 flex-1 min-w-0">
           <svg
-            className={`h-4 w-4 text-black/30 transition-transform ${open ? 'rotate-90' : ''}`}
+            className={`h-4 w-4 shrink-0 text-black/30 transition-transform ${open ? 'rotate-90' : ''}`}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -43,20 +45,27 @@ export default function ManualFieldSection({
           >
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
           </svg>
-          <span className="text-sm font-bold text-black/70">{label}</span>
-          <span className="text-xs text-black/30">
-            {filledCount}/{fields.length}
-          </span>
-          {allFilled && (
-            <span className="rounded-full bg-green-50 px-2 py-0.5 text-[10px] font-medium text-green-600">
-              완료
-            </span>
-          )}
-          {badge && !allFilled && (
-            <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
-              {badge}
-            </span>
-          )}
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-bold text-black/70">{label}</span>
+              <span className="text-xs text-black/30">
+                {filledCount}/{fields.length}
+              </span>
+              {allFilled && (
+                <span className="rounded-full bg-green-50 px-2 py-0.5 text-[10px] font-medium text-green-600">
+                  완료
+                </span>
+              )}
+              {badge && !allFilled && (
+                <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
+                  {badge}
+                </span>
+              )}
+            </div>
+            {desc && (
+              <p className="mt-0.5 text-xs text-black/30 truncate">{desc}</p>
+            )}
+          </div>
         </div>
       </button>
 

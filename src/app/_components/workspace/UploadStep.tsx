@@ -108,6 +108,9 @@ function DocumentSlot({
 }
 
 export default function UploadStep({ caseData, onNext }: UploadStepProps) {
+  const setManualField = useCaseStore((s) => s.setManualField);
+  const specialistRole = caseData.manualFields?.specialist_role ?? '';
+
   const docsWithType = caseData.documents
     .map((cd) => ({
       caseDoc: cd,
@@ -118,30 +121,52 @@ export default function UploadStep({ caseData, onNext }: UploadStepProps) {
   const foreignerDocs = docsWithType.filter((d) => d.docType.category === 'foreigner');
   const companyDocs = docsWithType.filter((d) => d.docType.category === 'company');
 
-  const totalUpload = docsWithType.length;
   const doneUpload = docsWithType.filter((d) => d.caseDoc.file).length;
-  const allUploaded = doneUpload === totalUpload;
-  const progress = totalUpload > 0 ? Math.round((doneUpload / totalUpload) * 100) : 0;
+  const totalUpload = docsWithType.length;
+  const hasAnyUpload = doneUpload > 0;
 
   return (
     <div>
-      {/* Progress bar */}
-      <div className="mb-6 rounded-xl bg-white border border-black/5 p-5 shadow-sm">
-        <div className="flex items-center justify-between mb-3">
-          <span className="text-sm font-medium text-black/60">
-            업로드 진행률
-          </span>
-          <span className="text-sm font-bold text-primary">
-            {doneUpload} / {totalUpload}개 완료
-          </span>
-        </div>
-        <div className="h-2 rounded-full bg-black/5 overflow-hidden">
-          <div
-            className="h-full rounded-full bg-primary transition-all duration-500"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
+      {/* Page title */}
+      <div className="mb-6">
+        <h2 className="text-xl font-bold text-black/85">
+          고객의 서류를 업로드하세요
+        </h2>
+        <p className="mt-1 text-sm text-black/40">
+          여권, 사업자등록증 등 원본 서류를 올리면 자동으로 공문서가 작성됩니다.
+          서류가 아직 없으면 건너뛸 수 있습니다.
+        </p>
       </div>
+
+      {/* Specialist role input */}
+      <div className="mb-6 rounded-xl bg-white border border-black/5 p-5 shadow-sm">
+        <label className="mb-2 flex items-center gap-2 text-sm font-bold text-black/70">
+          <svg className="h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0" />
+          </svg>
+          전문인력 직종
+        </label>
+        <p className="mb-3 text-xs text-black/35">
+          이 외국인이 사업체에서 어떤 기술자/직종으로 근무하는지 간단히 적어주세요.
+        </p>
+        <input
+          type="text"
+          value={specialistRole}
+          onChange={(e) => setManualField(caseData.id, 'specialist_role', e.target.value)}
+          placeholder="예: 전자공학 기술자, CAD 담당, 소프트웨어 개발자, 용접 기능사"
+          className="w-full rounded-lg border border-black/10 bg-white px-3 py-2.5 text-sm text-black/80 placeholder:text-black/25 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
+        />
+      </div>
+
+      {/* Upload status summary */}
+      {doneUpload > 0 && (
+        <div className="mb-4 flex items-center gap-2 px-1">
+          <div className="h-2 w-2 rounded-full bg-primary" />
+          <span className="text-xs font-medium text-black/40">
+            {doneUpload}/{totalUpload}개 업로드 완료
+          </span>
+        </div>
+      )}
 
       {/* Two column upload */}
       <div className="grid gap-6 md:grid-cols-2">
@@ -195,18 +220,32 @@ export default function UploadStep({ caseData, onNext }: UploadStepProps) {
       </div>
 
       {/* Next button */}
-      <div className="mt-8 flex justify-end">
-        <button
-          onClick={onNext}
-          disabled={!allUploaded}
-          className={`rounded-xl px-8 py-3 text-sm font-semibold transition-all ${
-            allUploaded
-              ? 'bg-primary text-white shadow-lg shadow-primary/25 hover:bg-primary-dark'
-              : 'bg-black/5 text-black/30 cursor-not-allowed'
-          }`}
-        >
-          다음: 자동 작성 확인 →
-        </button>
+      <div className="mt-8 flex items-center justify-between">
+        {!hasAnyUpload && (
+          <span className="text-xs text-black/30">
+            서류 없이도 다음 단계로 넘어갈 수 있습니다
+          </span>
+        )}
+        <div className="ml-auto flex items-center gap-3">
+          {!hasAnyUpload && (
+            <button
+              onClick={onNext}
+              className="rounded-xl border border-black/10 px-6 py-3 text-sm font-medium text-black/50 hover:bg-black/3 transition-all"
+            >
+              서류 없이 건너뛰기
+            </button>
+          )}
+          <button
+            onClick={onNext}
+            className={`rounded-xl px-8 py-3 text-sm font-semibold transition-all ${
+              hasAnyUpload
+                ? 'bg-primary text-white shadow-lg shadow-primary/25 hover:bg-primary-dark'
+                : 'bg-primary/80 text-white hover:bg-primary'
+            }`}
+          >
+            다음: 자동 작성 확인 →
+          </button>
+        </div>
       </div>
     </div>
   );

@@ -106,6 +106,16 @@ export default function OutputStep({ caseData, onPrev }: OutputStepProps) {
 
   return (
     <div>
+      {/* Page title */}
+      <div className="mb-6">
+        <h2 className="text-xl font-bold text-black/85">
+          공문서 완성 및 다운로드
+        </h2>
+        <p className="mt-1 text-sm text-black/40">
+          작성된 공문서를 확인하고 다운로드하세요.
+        </p>
+      </div>
+
       {/* Completion banner */}
       <div className="mb-6 rounded-xl bg-gradient-to-r from-primary/10 to-primary/5 border border-primary/10 p-6 text-center">
         <div className="mb-2 text-3xl">

@@ -46,6 +46,17 @@ export default function ManualInputStep({ caseData, onNext, onPrev }: ManualInpu
 
   return (
     <div>
+      {/* Page title */}
+      <div className="mb-6">
+        <h2 className="text-xl font-bold text-black/85">
+          공문서 작성에 필요한 추가 정보
+        </h2>
+        <p className="mt-1 text-sm text-black/40">
+          업로드 서류(여권, 사업자등록증 등)에서 자동 추출이 불가능한 정보들입니다.
+          각 공문서별로 필요한 항목을 입력해 주세요.
+        </p>
+      </div>
+
       {/* Progress banner */}
       <div className="mb-6 rounded-xl bg-white border border-black/5 p-5 shadow-sm">
         <div className="flex items-center justify-between mb-3">
@@ -54,7 +65,7 @@ export default function ManualInputStep({ caseData, onNext, onPrev }: ManualInpu
               <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
             </svg>
             <span className="text-sm font-medium text-black/70">
-              추가 정보를 입력해 주세요
+              입력 현황
             </span>
           </div>
           <span className="text-sm font-bold text-primary">
@@ -69,9 +80,6 @@ export default function ManualInputStep({ caseData, onNext, onPrev }: ManualInpu
             style={{ width: `${fields.length > 0 ? Math.round((totalFilled / fields.length) * 100) : 0}%` }}
           />
         </div>
-        <p className="mt-2 text-xs text-black/30">
-          AI가 자동으로 채우지 못한 항목을 직접 입력해 주세요. 기타 항목은 기본값이 자동 설정되어 있습니다.
-        </p>
       </div>
 
       {/* Sections */}
@@ -82,6 +90,7 @@ export default function ManualInputStep({ caseData, onNext, onPrev }: ManualInpu
             <ManualFieldSection
               key={sec}
               label={meta.label}
+              desc={meta.desc}
               fields={sectionFields[sec]}
               values={values}
               defaultOpen={meta.defaultOpen}
