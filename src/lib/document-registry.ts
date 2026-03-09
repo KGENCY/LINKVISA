@@ -213,10 +213,12 @@ export function getDocumentsForVisa(visaCode: string): DocumentTypeDef[] {
 }
 
 export function resolveDocsWithType(caseData: Case): DocWithType[] {
+  const customTypes = caseData.customDocTypes ?? [];
   return caseData.documents
     .map((cd) => ({
       caseDoc: cd,
-      docType: documentRegistry.find((d) => d.id === cd.typeId),
+      docType: documentRegistry.find((d) => d.id === cd.typeId)
+        ?? customTypes.find((d) => d.id === cd.typeId),
     }))
     .filter((d): d is DocWithType => !!d.docType);
 }

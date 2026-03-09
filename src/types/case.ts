@@ -50,6 +50,7 @@ export interface Case {
   status: CaseStatus;
   documents: CaseDocument[];
   manualFields: Record<string, string>;
+  customDocTypes?: DocumentTypeDef[];
   createdAt: string;
 }
 

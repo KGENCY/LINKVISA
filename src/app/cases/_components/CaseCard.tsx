@@ -69,20 +69,16 @@ export default function CaseCard({ caseData }: { caseData: Case }) {
             <div key={label} className="flex-1 flex flex-col items-center gap-1.5">
               <div
                 className={`h-1.5 w-full rounded-full transition-all ${
-                  isDone
+                  isDone || isActive
                     ? 'bg-primary'
-                    : isActive
-                      ? 'bg-primary/40'
-                      : 'bg-black/[0.06]'
+                    : 'bg-black/[0.12]'
                 }`}
               />
               <span
                 className={`text-[13px] leading-tight text-center transition-colors ${
-                  isDone
+                  isDone || isActive
                     ? 'text-primary font-semibold'
-                    : isActive
-                      ? 'text-primary/60 font-medium'
-                      : 'text-black/25'
+                    : 'text-black/40'
                 }`}
               >
                 {label}

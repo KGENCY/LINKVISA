@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import type { Case, CaseDocument, CaseStatus, FileHandle } from '@/types/case';
+import type { Case, CaseDocument, CaseStatus, DocumentTypeDef, FileHandle } from '@/types/case';
 import { getDocumentsForVisa } from '@/lib/document-registry';
 import { getDefaultValues } from '@/lib/manual-field-registry';
 import { idbStorage } from '@/lib/idb-storage';
@@ -99,17 +99,19 @@ export const useCaseStore = create<CaseStore>()(
               typeId: customId,
               status: 'pending',
             };
-            // Register custom doc type in documentRegistry
-            const { documentRegistry } = require('@/lib/document-registry');
-            documentRegistry.push({
+            const customDocType: DocumentTypeDef = {
               id: customId,
               label,
               category,
               source: 'upload',
               step: 'upload',
               requiredForVisas: [c.visaType],
-            });
-            return { ...c, documents: [...c.documents, newDoc] };
+            };
+            return {
+              ...c,
+              documents: [...c.documents, newDoc],
+              customDocTypes: [...(c.customDocTypes ?? []), customDocType],
+            };
           }),
         })),
 

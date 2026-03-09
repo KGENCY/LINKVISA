@@ -65,7 +65,6 @@ export default function StepIndicator({ currentStep, onStepClick }: StepIndicato
             </button>
             {i < steps.length - 1 && (
               <div className={`mx-2 h-px w-12 ${i < currentIndex ? 'bg-primary' : 'bg-black/10'}`} />
-
             )}
           </div>
         );

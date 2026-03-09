@@ -1,9 +1,9 @@
 'use client';
 
 import { use, useState } from 'react';
-import AppHeader from '@/shared/AppHeader';
-import StepIndicator from '@/shared/StepIndicator';
-import type { WizardStep } from '@/shared/StepIndicator';
+import AppHeader from '../_components/AppHeader';
+import StepIndicator from './_components/StepIndicator';
+import type { WizardStep } from './_components/StepIndicator';
 import UploadStep from './_components/UploadStep';
 import ManualInputStep from './_components/ManualInputStep';
 import ReviewStep from './_components/ReviewStep';

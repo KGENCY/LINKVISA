@@ -1,4 +1,4 @@
-import UploadCloudIcon from "@/shared/icons/UploadCloudIcon";
+import UploadCloudIcon from "./UploadCloudIcon";
 
 const flowSteps = [
   { step: "1", label: "서류 업로드", desc: "파일을 드래그하거나 선택" },

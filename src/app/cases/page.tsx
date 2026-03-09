@@ -1,7 +1,7 @@
 'use client';
 
-import AppHeader from '@/shared/AppHeader';
-import PageHeadline from '@/shared/PageHeadline';
+import AppHeader from './_components/AppHeader';
+import PageHeadline from './_components/PageHeadline';
 import CaseCard from './_components/CaseCard';
 import NewCaseButton from './_components/NewCaseButton';
 import NewCaseModal from './_components/NewCaseModal';
