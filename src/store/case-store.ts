@@ -1,0 +1,131 @@
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+import type { Case, CaseDocument, CaseStatus, FileHandle } from '@/types/case';
+import { getDocumentsForVisa } from '@/lib/document-registry';
+import { idbStorage } from '@/lib/idb-storage';
+
+interface CaseStore {
+  cases: Case[];
+  activeCaseId: string | null;
+  isNewCaseModalOpen: boolean;
+
+  openNewCaseModal: () => void;
+  closeNewCaseModal: () => void;
+
+  createCase: (foreignerName: string, companyName: string, visaType: string) => string;
+  getCase: (id: string) => Case | undefined;
+  updateCaseStatus: (id: string, status: CaseStatus) => void;
+
+  uploadFile: (caseId: string, documentId: string, file: FileHandle) => void;
+  setOcrResult: (caseId: string, documentId: string, ocrResult: Record<string, string>) => void;
+  setAiContent: (caseId: string, documentId: string, content: string) => void;
+  updateDocumentStatus: (caseId: string, documentId: string, status: CaseDocument['status']) => void;
+}
+
+export const useCaseStore = create<CaseStore>()(
+  persist(
+    (set, get) => ({
+      cases: [],
+      activeCaseId: null,
+      isNewCaseModalOpen: false,
+
+      openNewCaseModal: () => set({ isNewCaseModalOpen: true }),
+      closeNewCaseModal: () => set({ isNewCaseModalOpen: false }),
+
+      createCase: (foreignerName, companyName, visaType) => {
+        const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        const docs = getDocumentsForVisa(visaType);
+        const documents: CaseDocument[] = docs.map((d) => ({
+          id: `${id}-${d.id}`,
+          typeId: d.id,
+          status: 'pending',
+        }));
+
+        const newCase: Case = {
+          id,
+          foreignerName,
+          companyName,
+          visaType,
+          status: 'documents-pending',
+          documents,
+          createdAt: new Date().toISOString(),
+        };
+
+        set((state) => ({
+          cases: [...state.cases, newCase],
+          activeCaseId: id,
+          isNewCaseModalOpen: false,
+        }));
+
+        return id;
+      },
+
+      getCase: (id) => get().cases.find((c) => c.id === id),
+
+      updateCaseStatus: (id, status) =>
+        set((state) => ({
+          cases: state.cases.map((c) => (c.id === id ? { ...c, status } : c)),
+        })),
+
+      uploadFile: (caseId, documentId, file) =>
+        set((state) => ({
+          cases: state.cases.map((c) =>
+            c.id === caseId
+              ? {
+                  ...c,
+                  documents: c.documents.map((d) =>
+                    d.id === documentId ? { ...d, file, status: 'uploaded' as const } : d
+                  ),
+                }
+              : c
+          ),
+        })),
+
+      setOcrResult: (caseId, documentId, ocrResult) =>
+        set((state) => ({
+          cases: state.cases.map((c) =>
+            c.id === caseId
+              ? {
+                  ...c,
+                  documents: c.documents.map((d) =>
+                    d.id === documentId ? { ...d, ocrResult, status: 'ocr-complete' as const } : d
+                  ),
+                }
+              : c
+          ),
+        })),
+
+      setAiContent: (caseId, documentId, content) =>
+        set((state) => ({
+          cases: state.cases.map((c) =>
+            c.id === caseId
+              ? {
+                  ...c,
+                  documents: c.documents.map((d) =>
+                    d.id === documentId ? { ...d, aiContent: content, status: 'complete' as const } : d
+                  ),
+                }
+              : c
+          ),
+        })),
+
+      updateDocumentStatus: (caseId, documentId, status) =>
+        set((state) => ({
+          cases: state.cases.map((c) =>
+            c.id === caseId
+              ? {
+                  ...c,
+                  documents: c.documents.map((d) =>
+                    d.id === documentId ? { ...d, status } : d
+                  ),
+                }
+              : c
+          ),
+        })),
+    }),
+    {
+      name: 'linkvisa-cases',
+      storage: idbStorage,
+    }
+  )
+);

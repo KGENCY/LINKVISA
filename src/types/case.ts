@@ -1,0 +1,40 @@
+export type DocumentCategory = 'foreigner' | 'company' | 'generated';
+export type DocumentSource = 'upload' | 'ocr' | 'ai-generate';
+export type DocumentStatus = 'pending' | 'uploaded' | 'ocr-processing' | 'ocr-complete' | 'ai-generating' | 'complete' | 'error';
+export type CaseStatus = 'draft' | 'documents-pending' | 'ocr-in-progress' | 'generation-ready' | 'complete';
+
+export interface DocumentTypeDef {
+  id: string;
+  label: string;
+  category: DocumentCategory;
+  source: DocumentSource;
+  step: 'upload' | 'ocr' | 'generate' | 'output';
+  ocrFields?: string[];
+  requiredForVisas: string[];
+}
+
+export interface FileHandle {
+  name: string;
+  size: number;
+  type: string;
+  dataUrl: string;
+}
+
+export interface CaseDocument {
+  id: string;
+  typeId: string;
+  status: DocumentStatus;
+  file?: FileHandle;
+  ocrResult?: Record<string, string>;
+  aiContent?: string;
+}
+
+export interface Case {
+  id: string;
+  foreignerName: string;
+  companyName: string;
+  visaType: string;
+  status: CaseStatus;
+  documents: CaseDocument[];
+  createdAt: string;
+}

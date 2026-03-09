@@ -1,37 +1,75 @@
-import AppHeader from "@/shared/AppHeader";
-import PageHeadline from "@/shared/PageHeadline";
-import DocumentColumn from "@/app/_components/case-detail/DocumentColumn";
-import CaseActions from "@/app/_components/case-detail/CaseActions";
-import { foreignerDocs, companyDocs } from "./_data/mockDocuments";
+'use client';
 
-export default async function CaseDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+import { use, useState } from 'react';
+import AppHeader from '@/shared/AppHeader';
+import StepIndicator from '@/shared/StepIndicator';
+import UploadStep from '@/app/_components/workspace/UploadStep';
+import ReviewStep from '@/app/_components/workspace/ReviewStep';
+import OutputStep from '@/app/_components/workspace/OutputStep';
+import { useCaseStore } from '@/store/case-store';
+import { visaTypes } from '@/lib/document-registry';
+
+type WizardStep = 'upload' | 'review' | 'output';
+
+export default function CaseWorkspacePage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params);
+  const caseData = useCaseStore((s) => s.getCase(id));
+  const [step, setStep] = useState<WizardStep>('upload');
+
+  if (!caseData) {
+    return (
+      <div className="min-h-screen bg-[#fafafa]">
+        <AppHeader />
+        <main className="mx-auto max-w-4xl px-6 py-10">
+          <p className="text-black/40">케이스를 찾을 수 없습니다.</p>
+        </main>
+      </div>
+    );
+  }
+
+  const visaLabel = visaTypes.find((v) => v.code === caseData.visaType);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-[#fafafa]">
       <AppHeader />
-      <main className="mx-auto max-w-5xl px-6 py-10">
-        <div className="mb-2 text-sm text-black/40">
-          케이스 #{id} · Nguyen Van A · E-7
+      <main className="mx-auto max-w-4xl px-6 py-8">
+        {/* Case header */}
+        <div className="mb-6 flex items-center gap-4">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-lg font-bold text-primary">
+            {caseData.foreignerName.charAt(0)}
+          </div>
+          <div>
+            <h1 className="text-lg font-bold text-black/80">
+              {caseData.foreignerName}
+              <span className="ml-2 text-sm font-normal text-black/40">· {caseData.companyName}</span>
+            </h1>
+            <div className="flex items-center gap-2 mt-0.5">
+              <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+                {caseData.visaType}
+              </span>
+              {visaLabel && (
+                <span className="text-xs text-black/30">{visaLabel.label} · {visaLabel.desc}</span>
+              )}
+            </div>
+          </div>
         </div>
-        <PageHeadline
-          title={"외국인 서류 / 회사 서류\n여기서 한 번에 받으세요"}
+
+        {/* Step indicator */}
+        <StepIndicator
+          currentStep={step}
+          onStepClick={(s) => setStep(s)}
         />
 
-        <div className="grid gap-6 md:grid-cols-2">
-          <DocumentColumn
-            title="외국인 서류"
-            docs={foreignerDocs}
-            addLabel="+ 선택서류 추가"
-          />
-          <DocumentColumn
-            title="회사 서류"
-            docs={companyDocs}
-            addLabel="+ 커스텀 서류 추가"
-          />
-        </div>
-
-        <CaseActions caseId={id} />
+        {/* Step content */}
+        {step === 'upload' && (
+          <UploadStep caseData={caseData} onNext={() => setStep('review')} />
+        )}
+        {step === 'review' && (
+          <ReviewStep caseData={caseData} onNext={() => setStep('output')} onPrev={() => setStep('upload')} />
+        )}
+        {step === 'output' && (
+          <OutputStep caseData={caseData} onPrev={() => setStep('review')} />
+        )}
       </main>
     </div>
   );
