@@ -6,7 +6,6 @@ import ManualFieldInput from './ManualFieldInput';
 
 interface ManualFieldSectionProps {
   label: string;
-  desc?: string;
   fields: ManualFieldDef[];
   values: Record<string, string>;
   defaultOpen: boolean;
@@ -16,7 +15,6 @@ interface ManualFieldSectionProps {
 
 export default function ManualFieldSection({
   label,
-  desc,
   fields,
   values,
   defaultOpen,
@@ -33,7 +31,7 @@ export default function ManualFieldSection({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between px-5 py-4 text-left hover:bg-black/[0.01] transition-colors"
+        className="flex w-full items-center justify-between px-6 py-5 text-left hover:bg-black/[0.01] transition-colors"
       >
         <div className="flex items-center gap-3 flex-1 min-w-0">
           <svg
@@ -45,45 +43,42 @@ export default function ManualFieldSection({
           >
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
           </svg>
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-black/70">{label}</span>
-              <span className="text-xs text-black/30">
-                {filledCount}/{fields.length}
+          <div className="flex items-center gap-2.5">
+            <span className="text-base font-bold text-black/80">{label}</span>
+            <span className="text-sm text-black/35">
+              {filledCount}/{fields.length}
+            </span>
+            {allFilled && (
+              <span className="rounded-full bg-green-50 px-2.5 py-0.5 text-xs font-medium text-green-600">
+                완료
               </span>
-              {allFilled && (
-                <span className="rounded-full bg-green-50 px-2 py-0.5 text-[10px] font-medium text-green-600">
-                  완료
-                </span>
-              )}
-              {badge && !allFilled && (
-                <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
-                  {badge}
-                </span>
-              )}
-            </div>
-            {desc && (
-              <p className="mt-0.5 text-xs text-black/30 truncate">{desc}</p>
+            )}
+            {badge && !allFilled && (
+              <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+                {badge}
+              </span>
             )}
           </div>
         </div>
       </button>
 
       {open && (
-        <div className="border-t border-black/5 px-5 py-4 space-y-4">
-          {fields.map((field) => (
-            <div key={field.id}>
-              <label className="mb-1.5 block text-xs font-medium text-black/50">
-                {field.label}
-                {field.required && <span className="ml-0.5 text-red-400">*</span>}
-              </label>
-              <ManualFieldInput
-                field={field}
-                value={values[field.id] ?? ''}
-                onChange={(v) => onChange(field.id, v)}
-              />
-            </div>
-          ))}
+        <div className="border-t border-black/5 px-6 py-5">
+          <div className="grid grid-cols-2 gap-x-5 gap-y-5">
+            {fields.map((field) => (
+              <div key={field.id} className={field.halfWidth ? 'col-span-1' : 'col-span-2'}>
+                <label className="mb-2 block text-sm font-semibold text-black/60">
+                  {field.label}
+                  {field.required && <span className="ml-0.5 text-red-400">*</span>}
+                </label>
+                <ManualFieldInput
+                  field={field}
+                  value={values[field.id] ?? ''}
+                  onChange={(v) => onChange(field.id, v)}
+                />
+              </div>
+            ))}
+          </div>
         </div>
       )}
     </div>

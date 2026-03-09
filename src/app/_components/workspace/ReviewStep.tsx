@@ -136,32 +136,23 @@ export default function ReviewStep({ caseData, onNext, onPrev }: ReviewStepProps
           </p>
         </div>
 
-        {/* No documents warning */}
-        <div className="mb-6 rounded-xl border-2 border-dashed border-amber-300 bg-amber-50/50 p-8 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-amber-100">
-            <svg className="h-7 w-7 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
-            </svg>
-          </div>
-          <h3 className="mb-2 text-base font-bold text-amber-800">
+        {/* No documents */}
+        <div className="mb-6 rounded-xl border border-black/6 bg-black/[0.02] p-10 text-center">
+          <p className="mb-6 text-sm text-black/40">
             업로드된 서류가 없습니다
-          </h3>
-          <p className="mb-5 text-sm text-amber-700/70">
-            서류를 업로드해야 OCR 추출 및 자동 작성이 가능합니다.<br/>
-            서류를 먼저 업로드하거나, 추가 정보를 직접 입력하세요.
           </p>
           <div className="flex items-center justify-center gap-3">
             <button
               onClick={onPrev}
-              className="rounded-xl bg-amber-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-amber-700 transition-colors"
+              className="rounded-xl bg-primary px-6 py-2.5 text-sm font-semibold text-white hover:bg-primary-dark transition-colors"
             >
-              ← 서류 업로드하러 가기
+              ← 서류 업로드
             </button>
             <button
               onClick={onNext}
               className="rounded-xl border border-black/10 px-6 py-2.5 text-sm font-medium text-black/50 hover:bg-black/3 transition-colors"
             >
-              건너뛰고 추가 정보 입력 →
+              건너뛰기 →
             </button>
           </div>
         </div>

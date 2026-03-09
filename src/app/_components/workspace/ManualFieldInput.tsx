@@ -10,7 +10,7 @@ interface ManualFieldInputProps {
 
 export default function ManualFieldInput({ field, value, onChange }: ManualFieldInputProps) {
   const baseClass =
-    'w-full rounded-lg border border-black/10 bg-white px-3 py-2.5 text-sm text-black/80 placeholder:text-black/25 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors';
+    'w-full rounded-lg border border-black/10 bg-white px-4 py-3 text-base text-black/80 placeholder:text-black/25 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors';
 
   switch (field.fieldType) {
     case 'text':
@@ -63,11 +63,11 @@ export default function ManualFieldInput({ field, value, onChange }: ManualField
 
     case 'radio':
       return (
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-5 pt-1">
           {field.options?.map((opt) => (
             <label
               key={opt.value}
-              className="flex cursor-pointer items-center gap-2 text-sm text-black/70"
+              className="flex cursor-pointer items-center gap-2 text-base text-black/70"
             >
               <input
                 type="radio"

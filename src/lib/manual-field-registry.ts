@@ -1,25 +1,7 @@
 import type { ManualFieldDef } from '@/types/case';
 
 export const manualFieldRegistry: ManualFieldDef[] = [
-  // ── 통합신청서 관련 (여권·사업자등록증에서 추출 불가능한 항목) ──
-  {
-    id: 'applicant_name_kr',
-    label: '성명(한글)',
-    section: 'unified_app',
-    fieldType: 'text',
-    required: true,
-    requiredForVisas: [],
-    placeholder: '예: 응우옌반아',
-  },
-  {
-    id: 'applicant_address_kr',
-    label: '한국 내 체류지 주소',
-    section: 'unified_app',
-    fieldType: 'text',
-    required: true,
-    requiredForVisas: [],
-    placeholder: '예: 서울특별시 강남구 테헤란로 123',
-  },
+  // ── 통합신청서 관련 ──
   {
     id: 'applicant_phone_kr',
     label: '연락처 (한국)',
@@ -28,6 +10,7 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     required: true,
     requiredForVisas: [],
     placeholder: '예: 010-1234-5678',
+    halfWidth: true,
   },
   {
     id: 'entry_date',
@@ -36,6 +19,7 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     fieldType: 'date',
     required: true,
     requiredForVisas: [],
+    halfWidth: true,
   },
   {
     id: 'stay_duration',
@@ -45,6 +29,7 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     required: true,
     requiredForVisas: [],
     placeholder: '예: 1년, 6개월',
+    halfWidth: true,
   },
   {
     id: 'annual_income',
@@ -54,10 +39,11 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     required: false,
     requiredForVisas: [],
     placeholder: '예: 3600',
+    halfWidth: true,
   },
   {
     id: 'refund_bank_account',
-    label: '환불용 계좌번호 (외국인등록 재발급 시)',
+    label: '환불용 계좌번호',
     section: 'unified_app',
     fieldType: 'text',
     required: false,
@@ -77,9 +63,10 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     defaultValue: '초청인',
     required: false,
     requiredForVisas: [],
+    halfWidth: true,
   },
 
-  // ── 고용사유서 관련 (회사 재무/인력 현황 — 사업자등록증에 없는 변동 데이터) ──
+  // ── 고용사유서 관련 ──
   {
     id: 'company_capital',
     label: '자본금 (백만원)',
@@ -88,6 +75,7 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     required: true,
     requiredForVisas: ['E-7'],
     placeholder: '예: 500',
+    halfWidth: true,
   },
   {
     id: 'company_revenue',
@@ -97,6 +85,7 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     required: true,
     requiredForVisas: ['E-7'],
     placeholder: '예: 2000',
+    halfWidth: true,
   },
   {
     id: 'company_debt',
@@ -106,6 +95,7 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     required: false,
     requiredForVisas: ['E-7'],
     placeholder: '예: 300',
+    halfWidth: true,
   },
   {
     id: 'company_profit',
@@ -115,6 +105,7 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     required: false,
     requiredForVisas: ['E-7'],
     placeholder: '예: 150',
+    halfWidth: true,
   },
   {
     id: 'employee_count',
@@ -124,6 +115,7 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     required: true,
     requiredForVisas: ['E-7'],
     placeholder: '예: 45',
+    halfWidth: true,
   },
   {
     id: 'foreign_expert_count',
@@ -133,45 +125,10 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     required: true,
     requiredForVisas: ['E-7'],
     placeholder: '예: 3',
-  },
-  {
-    id: 'company_intro',
-    label: '회사 및 사업(업무) 소개',
-    section: 'employment_reason',
-    fieldType: 'textarea',
-    required: true,
-    requiredForVisas: ['E-7'],
-    placeholder: '주요 사업 분야, 제품/서비스 등을 간략히 기재',
-  },
-  {
-    id: 'hire_reason',
-    label: '고용사유 (전문인력의 기술과 업무 연관성)',
-    section: 'employment_reason',
-    fieldType: 'textarea',
-    required: true,
-    requiredForVisas: ['E-7'],
-    placeholder: '외국인력 도입 업무와의 연관성, 국내인력 채용 노력 등을 기재',
-  },
-  {
-    id: 'tech_effect',
-    label: '기술도입 및 전문외국인력 고용 효과',
-    section: 'employment_reason',
-    fieldType: 'textarea',
-    required: false,
-    requiredForVisas: ['E-7'],
-    placeholder: '도입기술 분야, 희소성, 전문성, 기대효과 등',
-  },
-  {
-    id: 'utilization_plan',
-    label: '활용계획',
-    section: 'employment_reason',
-    fieldType: 'textarea',
-    required: false,
-    requiredForVisas: ['E-7'],
-    placeholder: '향후 인력 활용 계획',
+    halfWidth: true,
   },
 
-  // ── 신원보증서 관련 (보증인 정보 — 업로드 서류에 전혀 없는 제3자 정보) ──
+  // ── 신원보증서 관련 (보증인 개인 정보만 — 회사 정보는 사업자등록증에서 추출) ──
   {
     id: 'guarantor_name',
     label: '신원보증인 성명',
@@ -180,6 +137,7 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     required: true,
     requiredForVisas: ['E-7'],
     placeholder: '예: 김철수',
+    halfWidth: true,
   },
   {
     id: 'guarantor_relation',
@@ -194,15 +152,7 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     ],
     required: true,
     requiredForVisas: ['E-7'],
-  },
-  {
-    id: 'guarantor_workplace',
-    label: '보증인 근무처',
-    section: 'guarantor',
-    fieldType: 'text',
-    required: true,
-    requiredForVisas: ['E-7'],
-    placeholder: '예: (주)테크솔루션',
+    halfWidth: true,
   },
   {
     id: 'guarantor_position',
@@ -212,15 +162,7 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     required: true,
     requiredForVisas: ['E-7'],
     placeholder: '예: 대표이사',
-  },
-  {
-    id: 'guarantor_workplace_address',
-    label: '보증인 근무처 주소',
-    section: 'guarantor',
-    fieldType: 'text',
-    required: false,
-    requiredForVisas: ['E-7'],
-    placeholder: '예: 서울특별시 강남구 역삼로 123',
+    halfWidth: true,
   },
   {
     id: 'guarantor_phone',
@@ -230,9 +172,10 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     required: false,
     requiredForVisas: ['E-7'],
     placeholder: '예: 02-1234-5678',
+    halfWidth: true,
   },
 
-  // ── 거주숙소 확인서 관련 (숙소 제공자 정보 — 별도 인물/기관 정보) ──
+  // ── 거주숙소 확인서 관련 ──
   {
     id: 'landlord_name',
     label: '숙소 제공자 성명',
@@ -241,6 +184,7 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     required: true,
     requiredForVisas: ['E-7'],
     placeholder: '예: 박영희 / (주)테크솔루션',
+    halfWidth: true,
   },
   {
     id: 'landlord_nationality',
@@ -250,6 +194,7 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     required: false,
     requiredForVisas: ['E-7'],
     placeholder: '예: 대한민국',
+    halfWidth: true,
   },
   {
     id: 'landlord_relation',
@@ -263,6 +208,7 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     ],
     required: true,
     requiredForVisas: ['E-7'],
+    halfWidth: true,
   },
   {
     id: 'ownership_type',
@@ -276,6 +222,7 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     ],
     required: true,
     requiredForVisas: ['E-7'],
+    halfWidth: true,
   },
   {
     id: 'residence_type',
@@ -290,6 +237,7 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     ],
     required: true,
     requiredForVisas: ['E-7'],
+    halfWidth: true,
   },
   {
     id: 'residence_start_date',
@@ -298,6 +246,7 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     fieldType: 'date',
     required: false,
     requiredForVisas: ['E-7'],
+    halfWidth: true,
   },
 
   // ── 기타 (기본값 자동 설정) ──
@@ -313,6 +262,7 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     defaultValue: '아니오',
     required: false,
     requiredForVisas: [],
+    halfWidth: true,
   },
   {
     id: 'deportation_history',
@@ -326,6 +276,7 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     defaultValue: '아니오',
     required: false,
     requiredForVisas: [],
+    halfWidth: true,
   },
   {
     id: 'previous_visit',
@@ -339,6 +290,7 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     defaultValue: '아니오',
     required: false,
     requiredForVisas: [],
+    halfWidth: true,
   },
   {
     id: 'stay_experience',
@@ -352,40 +304,36 @@ export const manualFieldRegistry: ManualFieldDef[] = [
     defaultValue: '아니오',
     required: false,
     requiredForVisas: [],
+    halfWidth: true,
   },
 ];
 
 export const sectionMeta: Record<
   ManualFieldDef['section'],
-  { label: string; defaultOpen: boolean; visaFilter?: string[]; desc?: string }
+  { label: string; defaultOpen: boolean; visaFilter?: string[] }
 > = {
   unified_app: {
     label: '통합신청서',
     defaultOpen: true,
-    desc: '여권·사업자등록증에서 뽑을 수 없는 정보',
   },
   employment_reason: {
-    label: '고용사유서 (활용계획서)',
+    label: '고용사유서 수치 정보',
     defaultOpen: true,
     visaFilter: ['E-7'],
-    desc: '회사 재무·인력 현황 및 고용사유 서술',
   },
   guarantor: {
     label: '신원보증서',
     defaultOpen: true,
     visaFilter: ['E-7'],
-    desc: '신원보증인(제3자) 정보 — 업로드 서류에 없음',
   },
   residence: {
     label: '거주숙소 확인서',
     defaultOpen: true,
     visaFilter: ['E-7'],
-    desc: '숙소 제공자 및 주거 정보',
   },
   other: {
     label: '기타',
     defaultOpen: false,
-    desc: '기본값이 자동 설정되어 있습니다',
   },
 };
 

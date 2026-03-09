@@ -20,6 +20,7 @@ interface CaseStore {
   setManualField: (caseId: string, fieldId: string, value: string) => void;
   setManualFields: (caseId: string, fields: Record<string, string>) => void;
 
+  addCustomDocument: (caseId: string, label: string, category: 'foreigner' | 'company') => void;
   uploadFile: (caseId: string, documentId: string, file: FileHandle) => void;
   setOcrResult: (caseId: string, documentId: string, ocrResult: Record<string, string>) => void;
   setAiContent: (caseId: string, documentId: string, content: string) => void;
@@ -88,6 +89,30 @@ export const useCaseStore = create<CaseStore>()(
       updateCaseStatus: (id, status) =>
         set((state) => ({
           cases: state.cases.map((c) => (c.id === id ? { ...c, status } : c)),
+        })),
+
+      addCustomDocument: (caseId, label, category) =>
+        set((state) => ({
+          cases: state.cases.map((c) => {
+            if (c.id !== caseId) return c;
+            const customId = `custom-${Date.now().toString(36)}`;
+            const newDoc: CaseDocument = {
+              id: `${caseId}-${customId}`,
+              typeId: customId,
+              status: 'pending',
+            };
+            // Register custom doc type in documentRegistry
+            const { documentRegistry } = require('@/lib/document-registry');
+            documentRegistry.push({
+              id: customId,
+              label,
+              category,
+              source: 'upload',
+              step: 'upload',
+              requiredForVisas: [c.visaType],
+            });
+            return { ...c, documents: [...c.documents, newDoc] };
+          }),
         })),
 
       uploadFile: (caseId, documentId, file) =>

@@ -39,6 +39,7 @@ export interface ManualFieldDef {
   required: boolean;
   requiredForVisas: string[];
   placeholder?: string;
+  halfWidth?: boolean;
 }
 
 export interface Case {
