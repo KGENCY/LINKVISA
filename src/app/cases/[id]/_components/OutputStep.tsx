@@ -1,10 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { documentRegistry } from '@/lib/document-registry';
+import { resolveDocsWithType } from '@/lib/document-registry';
 import type { Case, CaseDocument, DocumentTypeDef } from '@/types/case';
-
-type DocWithType = { caseDoc: CaseDocument; docType: DocumentTypeDef };
 
 interface OutputStepProps {
   caseData: Case;
@@ -92,12 +90,7 @@ function OutputDocCard({
 }
 
 export default function OutputStep({ caseData, onPrev }: OutputStepProps) {
-  const docsWithType = caseData.documents
-    .map((cd) => ({
-      caseDoc: cd,
-      docType: documentRegistry.find((d) => d.id === cd.typeId),
-    }))
-    .filter((d): d is DocWithType => !!d.docType);
+  const docsWithType = resolveDocsWithType(caseData);
 
   const totalDocs = docsWithType.length;
   const completeDocs = docsWithType.filter(

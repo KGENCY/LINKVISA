@@ -7,13 +7,6 @@ const mockOcrResults: Record<string, Record<string, string>> = {
     '여권번호': 'C1234567',
     '여권만료일': '2028-03-15',
   },
-  resume: {
-    '성명': 'NGUYEN VAN A',
-    '학력': '하노이 공과대학교 컴퓨터공학 학사',
-    '경력사항': '(주)베트남테크 소프트웨어 개발자 3년',
-    '자격증': 'AWS Solutions Architect',
-    '기술스택': 'Java, Spring Boot, React, PostgreSQL',
-  },
   degree_cert: {
     '성명': 'NGUYEN VAN A',
     '학교명': 'Hanoi University of Science and Technology',

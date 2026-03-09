@@ -4,10 +4,10 @@ import { use, useState } from 'react';
 import AppHeader from '@/shared/AppHeader';
 import StepIndicator from '@/shared/StepIndicator';
 import type { WizardStep } from '@/shared/StepIndicator';
-import UploadStep from '@/app/_components/workspace/UploadStep';
-import ManualInputStep from '@/app/_components/workspace/ManualInputStep';
-import ReviewStep from '@/app/_components/workspace/ReviewStep';
-import OutputStep from '@/app/_components/workspace/OutputStep';
+import UploadStep from './_components/UploadStep';
+import ManualInputStep from './_components/ManualInputStep';
+import ReviewStep from './_components/ReviewStep';
+import OutputStep from './_components/OutputStep';
 import { useCaseStore } from '@/store/case-store';
 import { visaTypes } from '@/lib/document-registry';
 

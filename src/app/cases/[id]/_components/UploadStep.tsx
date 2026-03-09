@@ -2,11 +2,9 @@
 
 import { useCallback, useState } from 'react';
 import { useCaseStore } from '@/store/case-store';
-import { documentRegistry } from '@/lib/document-registry';
+import { documentRegistry, resolveDocsWithType } from '@/lib/document-registry';
 import { readFileAsDataUrl, formatFileSize } from '@/lib/file-utils';
-import type { Case, DocumentTypeDef, CaseDocument } from '@/types/case';
-
-type DocWithType = { caseDoc: CaseDocument; docType: DocumentTypeDef };
+import type { Case, DocWithType, DocumentTypeDef, CaseDocument } from '@/types/case';
 
 interface UploadStepProps {
   caseData: Case;
@@ -224,12 +222,7 @@ export default function UploadStep({ caseData, onNext }: UploadStepProps) {
 
   const [addModalCategory, setAddModalCategory] = useState<'foreigner' | 'company' | null>(null);
 
-  const docsWithType = caseData.documents
-    .map((cd) => ({
-      caseDoc: cd,
-      docType: documentRegistry.find((d) => d.id === cd.typeId),
-    }))
-    .filter((d): d is DocWithType => !!d.docType && d.docType.source === 'upload');
+  const docsWithType = resolveDocsWithType(caseData).filter((d) => d.docType.source === 'upload');
 
   const foreignerDocs = docsWithType.filter((d) => d.docType.category === 'foreigner');
   const companyDocs = docsWithType.filter((d) => d.docType.category === 'company');

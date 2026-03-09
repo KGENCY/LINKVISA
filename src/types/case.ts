@@ -52,3 +52,5 @@ export interface Case {
   manualFields: Record<string, string>;
   createdAt: string;
 }
+
+export type DocWithType = { caseDoc: CaseDocument; docType: DocumentTypeDef };

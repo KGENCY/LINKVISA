@@ -1,4 +1,4 @@
-import type { DocumentTypeDef } from '@/types/case';
+import type { DocumentTypeDef, Case, DocWithType } from '@/types/case';
 
 const ALL_VISAS = ['E-7', 'E-9', 'D-10', 'D-2', 'F-6', 'F-2', 'H-2'];
 
@@ -210,5 +210,14 @@ export const visaTypes = [
 
 export function getDocumentsForVisa(visaCode: string): DocumentTypeDef[] {
   return documentRegistry.filter((d) => d.requiredForVisas.includes(visaCode));
+}
+
+export function resolveDocsWithType(caseData: Case): DocWithType[] {
+  return caseData.documents
+    .map((cd) => ({
+      caseDoc: cd,
+      docType: documentRegistry.find((d) => d.id === cd.typeId),
+    }))
+    .filter((d): d is DocWithType => !!d.docType);
 }
 

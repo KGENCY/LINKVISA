@@ -7,7 +7,6 @@ import { idbStorage } from '@/lib/idb-storage';
 
 interface CaseStore {
   cases: Case[];
-  activeCaseId: string | null;
   isNewCaseModalOpen: boolean;
 
   openNewCaseModal: () => void;
@@ -32,7 +31,6 @@ export const useCaseStore = create<CaseStore>()(
   persist(
     (set, get) => ({
       cases: [],
-      activeCaseId: null,
       isNewCaseModalOpen: false,
 
       openNewCaseModal: () => set({ isNewCaseModalOpen: true }),
@@ -60,7 +58,6 @@ export const useCaseStore = create<CaseStore>()(
 
         set((state) => ({
           cases: [...state.cases, newCase],
-          activeCaseId: id,
           isNewCaseModalOpen: false,
         }));
 
@@ -175,7 +172,6 @@ export const useCaseStore = create<CaseStore>()(
       deleteCase: (id) =>
         set((state) => ({
           cases: state.cases.filter((c) => c.id !== id),
-          activeCaseId: state.activeCaseId === id ? null : state.activeCaseId,
         })),
     }),
     {

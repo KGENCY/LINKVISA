@@ -2,11 +2,11 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { useCaseStore } from '@/store/case-store';
-import { documentRegistry } from '@/lib/document-registry';
+import { resolveDocsWithType } from '@/lib/document-registry';
 import { runMockOcr } from '@/lib/mock-ocr';
 import { runMockAiGenerate } from '@/lib/mock-ai-generate';
 import AutoFillShowcase from './AutoFillShowcase';
-import type { Case, DocumentTypeDef } from '@/types/case';
+import type { Case } from '@/types/case';
 
 interface ReviewStepProps {
   caseData: Case;
@@ -14,15 +14,8 @@ interface ReviewStepProps {
   onPrev: () => void;
 }
 
-type DocWithType = { caseDoc: Case['documents'][number]; docType: DocumentTypeDef };
-
 function useDocsWithType(caseData: Case) {
-  const all = caseData.documents
-    .map((cd) => ({
-      caseDoc: cd,
-      docType: documentRegistry.find((d) => d.id === cd.typeId),
-    }))
-    .filter((d): d is DocWithType => !!d.docType);
+  const all = resolveDocsWithType(caseData);
 
   const ocrDocs = all.filter(
     (d) => d.docType.source === 'upload' && d.docType.ocrFields && d.docType.ocrFields.length > 0
@@ -45,11 +38,8 @@ export default function ReviewStep({ caseData, onNext, onPrev }: ReviewStepProps
   const { ocrDocs, formGenDocs, aiDocs } = useDocsWithType(caseData);
 
   // Check if any upload documents have files
-  const uploadDocs = caseData.documents.filter((d) => {
-    const def = documentRegistry.find((r) => r.id === d.typeId);
-    return def && def.source === 'upload';
-  });
-  const hasAnyUpload = uploadDocs.some((d) => d.file);
+  const allDocs = resolveDocsWithType(caseData);
+  const hasAnyUpload = allDocs.some((d) => d.docType.source === 'upload' && d.caseDoc.file);
 
   // Process documents in background while showcase is playing
   useEffect(() => {

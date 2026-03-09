@@ -2,9 +2,9 @@
 
 import AppHeader from '@/shared/AppHeader';
 import PageHeadline from '@/shared/PageHeadline';
-import CaseCard from '@/app/_components/cases/CaseCard';
-import NewCaseButton from '@/app/_components/cases/NewCaseButton';
-import NewCaseModal from '@/app/_components/cases/NewCaseModal';
+import CaseCard from './_components/CaseCard';
+import NewCaseButton from './_components/NewCaseButton';
+import NewCaseModal from './_components/NewCaseModal';
 import { useCaseStore } from '@/store/case-store';
 
 export default function CaseListPage() {
