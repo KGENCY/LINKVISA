@@ -1,5 +1,5 @@
 export type DocumentCategory = 'foreigner' | 'company' | 'generated';
-export type DocumentSource = 'upload' | 'ocr' | 'ai-generate';
+export type DocumentSource = 'upload' | 'ocr' | 'ai-generate' | 'form-generate';
 export type DocumentStatus = 'pending' | 'uploaded' | 'ocr-processing' | 'ocr-complete' | 'ai-generating' | 'complete' | 'error';
 export type CaseStatus = 'draft' | 'documents-pending' | 'ocr-in-progress' | 'generation-ready' | 'complete';
 

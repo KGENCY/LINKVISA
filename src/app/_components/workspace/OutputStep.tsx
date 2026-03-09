@@ -134,7 +134,7 @@ export default function OutputStep({ caseData, onPrev }: OutputStepProps) {
           onClick={onPrev}
           className="rounded-xl border border-black/10 px-6 py-3 text-sm font-medium text-black/50 hover:bg-black/3"
         >
-          ← 자동 작성 확인
+          ← 추가 정보 입력
         </button>
         <button className="rounded-xl bg-primary px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/25 hover:bg-primary-dark">
           전체 다운로드 (ZIP)

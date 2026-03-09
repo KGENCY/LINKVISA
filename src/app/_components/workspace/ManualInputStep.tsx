@@ -70,7 +70,7 @@ export default function ManualInputStep({ caseData, onNext, onPrev }: ManualInpu
           />
         </div>
         <p className="mt-2 text-xs text-black/30">
-          OCR로 추출되지 않는 정보를 직접 입력합니다. 기타 항목은 기본값이 자동 설정되어 있습니다.
+          AI가 자동으로 채우지 못한 항목을 직접 입력해 주세요. 기타 항목은 기본값이 자동 설정되어 있습니다.
         </p>
       </div>
 
@@ -98,7 +98,7 @@ export default function ManualInputStep({ caseData, onNext, onPrev }: ManualInpu
           onClick={onPrev}
           className="rounded-xl border border-black/10 px-6 py-3 text-sm font-medium text-black/50 hover:bg-black/3"
         >
-          ← 서류 업로드
+          ← 자동 작성 확인
         </button>
         <button
           onClick={onNext}
@@ -109,7 +109,7 @@ export default function ManualInputStep({ caseData, onNext, onPrev }: ManualInpu
               : 'bg-black/5 text-black/30 cursor-not-allowed'
           }`}
         >
-          다음: 자동 작성 →
+          다음: 공문서 완성 →
         </button>
       </div>
     </div>

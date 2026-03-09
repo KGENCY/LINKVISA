@@ -1,42 +1,99 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import type { CaseDocument, DocumentTypeDef } from '@/types/case';
 
 /**
  * AI 문서 생성 과정을 타이핑 애니메이션으로 보여주는 컴포넌트
- * 실제 공문서 용지 느낌 + 타자기 효과
+ * 가변 속도 타이핑 + 줄 완성 하이라이트 + 스파클 커서
  */
 
-function TypewriterText({ text, speed = 15 }: { text: string; speed?: number }) {
+function TypewriterText({ text, baseSpeed = 12 }: { text: string; baseSpeed?: number }) {
   const [displayed, setDisplayed] = useState('');
   const [done, setDone] = useState(false);
+  const [lastCompletedLine, setLastCompletedLine] = useState(-1);
   const containerRef = useRef<HTMLDivElement>(null);
+  const indexRef = useRef(0);
+  const rafRef = useRef<number>(0);
+  const lastTimeRef = useRef(0);
+
+  const getSpeed = useCallback((char: string, pos: number, fullText: string) => {
+    // Start of line: slower (thinking effect)
+    if (pos > 0 && fullText[pos - 1] === '\n') return baseSpeed * 4;
+    // Spaces: faster
+    if (char === ' ') return baseSpeed * 0.5;
+    // Punctuation: pause
+    if ('.。,，:：'.includes(char)) return baseSpeed * 3;
+    // Normal
+    return baseSpeed;
+  }, [baseSpeed]);
 
   useEffect(() => {
+    indexRef.current = 0;
     setDisplayed('');
     setDone(false);
-    let i = 0;
-    const interval = setInterval(() => {
-      i++;
-      setDisplayed(text.slice(0, i));
-      // Auto-scroll to bottom
-      if (containerRef.current) {
-        containerRef.current.scrollTop = containerRef.current.scrollHeight;
-      }
+    setLastCompletedLine(-1);
+    lastTimeRef.current = 0;
+
+    const animate = (timestamp: number) => {
+      if (!lastTimeRef.current) lastTimeRef.current = timestamp;
+      const elapsed = timestamp - lastTimeRef.current;
+      const i = indexRef.current;
+
       if (i >= text.length) {
-        clearInterval(interval);
         setDone(true);
+        return;
       }
-    }, speed);
-    return () => clearInterval(interval);
-  }, [text, speed]);
+
+      const speed = getSpeed(text[i], i, text);
+      if (elapsed >= speed) {
+        indexRef.current = i + 1;
+        lastTimeRef.current = timestamp;
+        const newText = text.slice(0, i + 1);
+        setDisplayed(newText);
+
+        // Track completed lines
+        if (text[i] === '\n') {
+          const lineCount = newText.split('\n').length - 1;
+          setLastCompletedLine(lineCount);
+          setTimeout(() => setLastCompletedLine(-1), 600);
+        }
+
+        if (containerRef.current) {
+          containerRef.current.scrollTop = containerRef.current.scrollHeight;
+        }
+      }
+
+      rafRef.current = requestAnimationFrame(animate);
+    };
+
+    rafRef.current = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, [text, getSpeed]);
+
+  const lines = displayed.split('\n');
 
   return (
     <div ref={containerRef} className="max-h-[400px] overflow-y-auto">
       <pre className="whitespace-pre-wrap text-sm leading-relaxed text-black/80 font-sans">
-        {displayed}
-        {!done && <span className="inline-block w-0.5 h-4 bg-primary animate-pulse ml-0.5 align-text-bottom" />}
+        {lines.map((line, idx) => (
+          <span
+            key={idx}
+            className={`transition-colors duration-500 ${
+              idx === lastCompletedLine ? 'bg-primary/8' : ''
+            }`}
+          >
+            {line}
+            {idx < lines.length - 1 ? '\n' : ''}
+          </span>
+        ))}
+        {!done && (
+          <span className="inline-flex items-center ml-0.5 align-text-bottom">
+            <svg className="h-4 w-4 text-primary animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+            </svg>
+          </span>
+        )}
       </pre>
     </div>
   );
@@ -144,7 +201,7 @@ export default function AiGenerationPreview({
         {hasContent && showTypewriter && caseDoc.aiContent && (
           <TypewriterText
             text={caseDoc.aiContent}
-            speed={12}
+            baseSpeed={12}
           />
         )}
 
