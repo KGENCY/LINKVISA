@@ -224,22 +224,20 @@ function CardStatus({
 }) {
   if (isDone) {
     return (
-      <div className="flex items-center gap-2 rounded-full bg-primary/10 border border-primary/20 px-4 py-2 check-success">
+      <div className="flex items-center rounded-full bg-primary/10 border border-primary/20 p-2 check-success">
         <svg className="h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
         </svg>
-        <span className="text-sm font-bold text-primary">완료</span>
       </div>
     );
   }
 
   if (isActive) {
     return (
-      <div className="flex items-center gap-3 bg-primary/5 rounded-full px-4 py-2">
+      <div className="flex items-center bg-primary/5 rounded-full p-2">
         <div className="relative h-5 w-5">
           <div className="absolute inset-0 rounded-full border-2 border-primary/20 border-t-primary animate-spin" />
         </div>
-        <span className="text-sm font-bold text-primary">작성 중</span>
       </div>
     );
   }
