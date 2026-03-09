@@ -105,14 +105,3 @@ export function getDocumentsForVisa(visaCode: string): DocumentTypeDef[] {
   return documentRegistry.filter((d) => d.requiredForVisas.includes(visaCode));
 }
 
-export function getDocumentsForStep(step: DocumentTypeDef['step']): DocumentTypeDef[] {
-  return documentRegistry.filter((d) => d.step === step);
-}
-
-export function getUploadDocumentsForVisa(visaCode: string): DocumentTypeDef[] {
-  return getDocumentsForVisa(visaCode).filter((d) => d.source === 'upload');
-}
-
-export function getGenerateDocumentsForVisa(visaCode: string): DocumentTypeDef[] {
-  return getDocumentsForVisa(visaCode).filter((d) => d.source === 'ai-generate');
-}

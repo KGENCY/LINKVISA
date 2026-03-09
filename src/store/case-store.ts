@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { persist, createJSONStorage } from 'zustand/middleware';
 import type { Case, CaseDocument, CaseStatus, FileHandle } from '@/types/case';
 import { getDocumentsForVisa } from '@/lib/document-registry';
 import { getDefaultValues } from '@/lib/manual-field-registry';
@@ -148,7 +148,7 @@ export const useCaseStore = create<CaseStore>()(
     }),
     {
       name: 'linkvisa-cases',
-      storage: idbStorage,
+      storage: createJSONStorage(() => idbStorage),
     }
   )
 );

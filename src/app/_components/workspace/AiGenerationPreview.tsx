@@ -141,9 +141,9 @@ export default function AiGenerationPreview({
         {isGenerating && !hasContent && <SkeletonLines />}
 
         {/* Typewriter content */}
-        {hasContent && showTypewriter && (
+        {hasContent && showTypewriter && caseDoc.aiContent && (
           <TypewriterText
-            text={caseDoc.aiContent!}
+            text={caseDoc.aiContent}
             speed={12}
           />
         )}

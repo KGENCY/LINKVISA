@@ -1,18 +1,36 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useCaseStore } from '@/store/case-store';
 import { documentRegistry } from '@/lib/document-registry';
 import { runMockOcr } from '@/lib/mock-ocr';
 import { runMockAiGenerate } from '@/lib/mock-ai-generate';
 import OfficialFormPreview from './OfficialFormPreview';
 import AiGenerationPreview from './AiGenerationPreview';
-import type { Case } from '@/types/case';
+import type { Case, DocumentTypeDef } from '@/types/case';
 
 interface ReviewStepProps {
   caseData: Case;
   onNext: () => void;
   onPrev: () => void;
+}
+
+type DocWithType = { caseDoc: Case['documents'][number]; docType: DocumentTypeDef };
+
+function useDocsWithType(caseData: Case) {
+  const all = caseData.documents
+    .map((cd) => ({
+      caseDoc: cd,
+      docType: documentRegistry.find((d) => d.id === cd.typeId),
+    }))
+    .filter((d): d is DocWithType => !!d.docType);
+
+  const ocrDocs = all.filter(
+    (d) => d.docType.source === 'upload' && d.docType.ocrFields && d.docType.ocrFields.length > 0
+  );
+  const aiDocs = all.filter((d) => d.docType.source === 'ai-generate');
+
+  return { ocrDocs, aiDocs };
 }
 
 export default function ReviewStep({ caseData, onNext, onPrev }: ReviewStepProps) {
@@ -22,17 +40,7 @@ export default function ReviewStep({ caseData, onNext, onPrev }: ReviewStepProps
   const setOcrResult = useCaseStore((s) => s.setOcrResult);
   const setAiContent = useCaseStore((s) => s.setAiContent);
 
-  const docsWithType = caseData.documents
-    .map((cd) => ({
-      caseDoc: cd,
-      docType: documentRegistry.find((d) => d.id === cd.typeId),
-    }))
-    .filter((d) => d.docType);
-
-  const ocrDocs = docsWithType.filter(
-    (d) => d.docType!.source === 'upload' && d.docType!.ocrFields && d.docType!.ocrFields.length > 0
-  );
-  const aiDocs = docsWithType.filter((d) => d.docType!.source === 'ai-generate');
+  const { ocrDocs, aiDocs } = useDocsWithType(caseData);
 
   const ocrDoneCount = ocrDocs.filter((d) => d.caseDoc.ocrResult).length;
   const aiDoneCount = aiDocs.filter((d) => d.caseDoc.aiContent).length;
@@ -44,40 +52,41 @@ export default function ReviewStep({ caseData, onNext, onPrev }: ReviewStepProps
   const doneSteps = ocrDoneCount + aiDoneCount;
   const progress = totalSteps > 0 ? Math.round((doneSteps / totalSteps) * 100) : 0;
 
-  const processAll = useCallback(async () => {
-    // Process OCR docs with staggered timing
-    for (const d of ocrDocs.filter((d) => !d.caseDoc.ocrResult && d.caseDoc.file)) {
-      setProcessingIds((prev) => new Set([...prev, d.caseDoc.id]));
-      const result = await runMockOcr(d.docType!.id);
-      setOcrResult(caseData.id, d.caseDoc.id, result);
-      setProcessingIds((prev) => {
-        const next = new Set(prev);
-        next.delete(d.caseDoc.id);
-        return next;
-      });
-      // Small delay between docs for visual effect
-      await new Promise((r) => setTimeout(r, 400));
-    }
-
-    // Then generate AI docs sequentially for visual effect
-    for (const d of aiDocs.filter((d) => !d.caseDoc.aiContent)) {
-      setGeneratingIds((prev) => new Set([...prev, d.caseDoc.id]));
-      const content = await runMockAiGenerate(d.docType!.id, '', caseData.manualFields);
-      setAiContent(caseData.id, d.caseDoc.id, content);
-      setGeneratingIds((prev) => {
-        const next = new Set(prev);
-        next.delete(d.caseDoc.id);
-        return next;
-      });
-    }
-  }, [caseData.id, ocrDocs, aiDocs, setOcrResult, setAiContent]);
-
   useEffect(() => {
-    if (!autoProcessedRef.current) {
-      autoProcessedRef.current = true;
-      processAll();
-    }
-  }, [processAll]);
+    if (autoProcessedRef.current) return;
+    autoProcessedRef.current = true;
+
+    const caseId = caseData.id;
+    const manualFields = caseData.manualFields;
+
+    (async () => {
+      // Process OCR docs with staggered timing
+      for (const d of ocrDocs.filter((d) => !d.caseDoc.ocrResult && d.caseDoc.file)) {
+        setProcessingIds((prev) => new Set([...prev, d.caseDoc.id]));
+        const result = await runMockOcr(d.docType.id);
+        setOcrResult(caseId, d.caseDoc.id, result);
+        setProcessingIds((prev) => {
+          const next = new Set(prev);
+          next.delete(d.caseDoc.id);
+          return next;
+        });
+        await new Promise((r) => setTimeout(r, 400));
+      }
+
+      // Then generate AI docs sequentially
+      for (const d of aiDocs.filter((d) => !d.caseDoc.aiContent)) {
+        setGeneratingIds((prev) => new Set([...prev, d.caseDoc.id]));
+        const content = await runMockAiGenerate(d.docType.id, '', manualFields);
+        setAiContent(caseId, d.caseDoc.id, content);
+        setGeneratingIds((prev) => {
+          const next = new Set(prev);
+          next.delete(d.caseDoc.id);
+          return next;
+        });
+      }
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const isWorking = processingIds.size > 0 || generatingIds.size > 0;
 
@@ -170,7 +179,7 @@ export default function ReviewStep({ caseData, onNext, onPrev }: ReviewStepProps
             {aiDocs.map(({ caseDoc, docType }) => (
               <AiGenerationPreview
                 key={caseDoc.id}
-                docType={docType!}
+                docType={docType}
                 caseDoc={caseDoc}
                 isGenerating={generatingIds.has(caseDoc.id)}
               />

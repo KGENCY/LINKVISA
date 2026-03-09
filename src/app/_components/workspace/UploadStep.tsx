@@ -6,6 +6,8 @@ import { documentRegistry } from '@/lib/document-registry';
 import { readFileAsDataUrl, formatFileSize } from '@/lib/file-utils';
 import type { Case, DocumentTypeDef, CaseDocument } from '@/types/case';
 
+type DocWithType = { caseDoc: CaseDocument; docType: DocumentTypeDef };
+
 interface UploadStepProps {
   caseData: Case;
   onNext: () => void;
@@ -76,9 +78,9 @@ function DocumentSlot({
         </div>
         <div className="min-w-0 flex-1">
           <div className="text-sm font-medium text-black/80">{docType.label}</div>
-          {hasFile ? (
+          {hasFile && caseDoc.file ? (
             <div className="text-xs text-primary/70">
-              {caseDoc.file!.name} ({formatFileSize(caseDoc.file!.size)})
+              {caseDoc.file.name} ({formatFileSize(caseDoc.file.size)})
             </div>
           ) : (
             <div className="text-xs text-black/30">드래그 또는 클릭하여 업로드</div>
@@ -111,10 +113,10 @@ export default function UploadStep({ caseData, onNext }: UploadStepProps) {
       caseDoc: cd,
       docType: documentRegistry.find((d) => d.id === cd.typeId),
     }))
-    .filter((d) => d.docType && d.docType.source === 'upload');
+    .filter((d): d is DocWithType => !!d.docType && d.docType.source === 'upload');
 
-  const foreignerDocs = docsWithType.filter((d) => d.docType!.category === 'foreigner');
-  const companyDocs = docsWithType.filter((d) => d.docType!.category === 'company');
+  const foreignerDocs = docsWithType.filter((d) => d.docType.category === 'foreigner');
+  const companyDocs = docsWithType.filter((d) => d.docType.category === 'company');
 
   const totalUpload = docsWithType.length;
   const doneUpload = docsWithType.filter((d) => d.caseDoc.file).length;
@@ -162,7 +164,7 @@ export default function UploadStep({ caseData, onNext }: UploadStepProps) {
           </div>
           <div className="space-y-3">
             {foreignerDocs.map(({ caseDoc, docType }) => (
-              <DocumentSlot key={caseDoc.id} docType={docType!} caseDoc={caseDoc} caseId={caseData.id} />
+              <DocumentSlot key={caseDoc.id} docType={docType} caseDoc={caseDoc} caseId={caseData.id} />
             ))}
           </div>
         </div>
@@ -186,7 +188,7 @@ export default function UploadStep({ caseData, onNext }: UploadStepProps) {
           </div>
           <div className="space-y-3">
             {companyDocs.map(({ caseDoc, docType }) => (
-              <DocumentSlot key={caseDoc.id} docType={docType!} caseDoc={caseDoc} caseId={caseData.id} />
+              <DocumentSlot key={caseDoc.id} docType={docType} caseDoc={caseDoc} caseId={caseData.id} />
             ))}
           </div>
         </div>

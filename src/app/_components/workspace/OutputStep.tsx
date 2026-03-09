@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { documentRegistry } from '@/lib/document-registry';
 import type { Case, CaseDocument, DocumentTypeDef } from '@/types/case';
 
+type DocWithType = { caseDoc: CaseDocument; docType: DocumentTypeDef };
+
 interface OutputStepProps {
   caseData: Case;
   onPrev: () => void;
@@ -95,7 +97,7 @@ export default function OutputStep({ caseData, onPrev }: OutputStepProps) {
       caseDoc: cd,
       docType: documentRegistry.find((d) => d.id === cd.typeId),
     }))
-    .filter((d) => d.docType);
+    .filter((d): d is DocWithType => !!d.docType);
 
   const totalDocs = docsWithType.length;
   const completeDocs = docsWithType.filter(
@@ -122,7 +124,7 @@ export default function OutputStep({ caseData, onPrev }: OutputStepProps) {
       {/* Document list */}
       <div className="space-y-3">
         {docsWithType.map(({ caseDoc, docType }) => (
-          <OutputDocCard key={caseDoc.id} docType={docType!} caseDoc={caseDoc} />
+          <OutputDocCard key={caseDoc.id} docType={docType} caseDoc={caseDoc} />
         ))}
       </div>
 
