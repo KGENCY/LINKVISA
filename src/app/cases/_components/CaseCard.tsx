@@ -70,7 +70,7 @@ export default function CaseCard({ caseData }: { caseData: Case }) {
               <div
                 className={`h-1.5 w-full rounded-full transition-all ${
                   isDone
-                    ? 'bg-primary-dark'
+                    ? 'bg-primary'
                     : isActive
                       ? 'bg-primary/40'
                       : 'bg-black/[0.06]'
@@ -79,9 +79,9 @@ export default function CaseCard({ caseData }: { caseData: Case }) {
               <span
                 className={`text-[13px] leading-tight text-center transition-colors ${
                   isDone
-                    ? 'text-primary-dark font-semibold'
+                    ? 'text-primary font-semibold'
                     : isActive
-                      ? 'text-primary-dark/60 font-medium'
+                      ? 'text-primary/60 font-medium'
                       : 'text-black/25'
                 }`}
               >

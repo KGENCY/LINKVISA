@@ -46,12 +46,12 @@ export default function AutoFillShowcase({ onComplete, onPrev }: AutoFillShowcas
   return (
     <div>
       {/* 제목 */}
-      <div className="mb-6">
+      <div className="mb-10">
         <h2 className="text-2xl font-bold text-black/85">업로드된 서류에서 추출한 정보로 양식을 채우고 있습니다!</h2>
       </div>
 
       {/* 서류 진행 박스 */}
-      <div className="flex gap-3 mb-6">
+      <div className="flex gap-3 mb-10">
         {PHASE_LABELS.map((label, idx) => {
           const isCompleted = idx < currentPhase || (idx === currentPhase && showComplete);
           const isCurrent = idx === currentPhase && !showComplete;
@@ -76,9 +76,6 @@ export default function AutoFillShowcase({ onComplete, onPrev }: AutoFillShowcas
                 <div className="h-4 w-4 rounded-full border-2 border-white/40 border-t-white animate-spin flex-shrink-0" />
               )}
               <span>{label}</span>
-              {isCompleted && (
-                <span className="ml-1 text-xs font-bold bg-primary/15 text-primary rounded-md px-2 py-0.5">완료</span>
-              )}
             </div>
           );
         })}
@@ -107,7 +104,7 @@ export default function AutoFillShowcase({ onComplete, onPrev }: AutoFillShowcas
       )}
 
       {/* 하단 네비게이션 */}
-      <div className="mt-8 flex justify-between items-center">
+      <div className="mt-14 flex justify-between items-center">
         {onPrev ? (
           <button
             onClick={onPrev}
