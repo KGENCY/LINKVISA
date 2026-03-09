@@ -4,8 +4,8 @@ import { useState, useEffect, useRef } from 'react';
 import type { CaseDocument } from '@/types/case';
 
 /**
- * 공문서 양식에 OCR 데이터가 채워지는 것을 시각적으로 보여주는 컴포넌트
- * 사증발급인정서 스타일의 폼 UI + WOW 순차 채움 애니메이션
+ * 공문서 양식에 데이터가 채워지는 것을 시각적으로 보여주는 컴포넌트
+ * 폼 UI + WOW 순차 채움 애니메이션
  */
 
 interface FormField {
@@ -21,103 +21,6 @@ interface FormSection {
 
 // 각 서류 타입별 공문서 양식 정의
 const formTemplates: Record<string, { title: string; subtitle?: string; sections: FormSection[] }> = {
-  passport: {
-    title: '사증발급인정 신청서',
-    subtitle: 'APPLICATION FOR CONFIRMATION OF VISA ISSUANCE',
-    sections: [
-      {
-        title: '신청인 인적사항',
-        fields: [
-          { label: '성 명 (영문)', key: '성명(영문)', colSpan: 2 },
-          { label: '성 별', key: '성별' },
-          { label: '생년월일', key: '생년월일' },
-          { label: '국 적', key: '국적' },
-          { label: '여권번호', key: '여권번호' },
-          { label: '여권만료일', key: '여권만료일' },
-        ],
-      },
-    ],
-  },
-  resume: {
-    title: '사증발급인정 신청서',
-    subtitle: 'APPLICATION FOR CONFIRMATION OF VISA ISSUANCE',
-    sections: [
-      {
-        title: '학력 및 경력사항',
-        fields: [
-          { label: '성 명', key: '성명', colSpan: 2 },
-          { label: '최종학력', key: '학력', colSpan: 2 },
-          { label: '경력사항', key: '경력사항', colSpan: 2 },
-          { label: '자격증', key: '자격증' },
-          { label: '기술스택', key: '기술스택' },
-        ],
-      },
-    ],
-  },
-  degree_cert: {
-    title: '사증발급인정 신청서',
-    subtitle: 'APPLICATION FOR CONFIRMATION OF VISA ISSUANCE',
-    sections: [
-      {
-        title: '학위 정보',
-        fields: [
-          { label: '성 명', key: '성명', colSpan: 2 },
-          { label: '학교명', key: '학교명', colSpan: 2 },
-          { label: '학 위', key: '학위' },
-          { label: '전 공', key: '전공' },
-          { label: '졸업일자', key: '졸업일자', colSpan: 2 },
-        ],
-      },
-    ],
-  },
-  business_reg: {
-    title: '사증발급인정 신청서',
-    subtitle: 'APPLICATION FOR CONFIRMATION OF VISA ISSUANCE',
-    sections: [
-      {
-        title: '초청 단체(기업) 정보',
-        fields: [
-          { label: '상 호', key: '상호', colSpan: 2 },
-          { label: '대표자', key: '대표자' },
-          { label: '사업자등록번호', key: '사업자등록번호' },
-          { label: '소재지', key: '사업장소재지', colSpan: 2 },
-          { label: '업 태', key: '업태' },
-          { label: '종 목', key: '종목' },
-        ],
-      },
-    ],
-  },
-  employment_contract: {
-    title: '사증발급인정 신청서',
-    subtitle: 'APPLICATION FOR CONFIRMATION OF VISA ISSUANCE',
-    sections: [
-      {
-        title: '고용 계약 정보',
-        fields: [
-          { label: '근로자명', key: '근로자명', colSpan: 2 },
-          { label: '직 위', key: '직위' },
-          { label: '계약기간', key: '계약기간' },
-          { label: '급 여', key: '급여' },
-          { label: '근무지', key: '근무지' },
-        ],
-      },
-    ],
-  },
-  marriage_cert: {
-    title: '사증발급인정 신청서',
-    subtitle: 'APPLICATION FOR CONFIRMATION OF VISA ISSUANCE',
-    sections: [
-      {
-        title: '혼인관계 정보',
-        fields: [
-          { label: '성 명', key: '성명', colSpan: 2 },
-          { label: '배우자 성명', key: '배우자성명', colSpan: 2 },
-          { label: '혼인일자', key: '혼인일자' },
-          { label: '등록기준지', key: '등록기준지' },
-        ],
-      },
-    ],
-  },
   // === E-7 신규 서류 4종 ===
   unified_application: {
     title: '통합신청서',
