@@ -25,6 +25,7 @@ interface CaseStore {
   setOcrResult: (caseId: string, documentId: string, ocrResult: Record<string, string>) => void;
   setAiContent: (caseId: string, documentId: string, content: string) => void;
   updateDocumentStatus: (caseId: string, documentId: string, status: CaseDocument['status']) => void;
+  deleteCase: (id: string) => void;
 }
 
 export const useCaseStore = create<CaseStore>()(
@@ -169,6 +170,12 @@ export const useCaseStore = create<CaseStore>()(
                 }
               : c
           ),
+        })),
+
+      deleteCase: (id) =>
+        set((state) => ({
+          cases: state.cases.filter((c) => c.id !== id),
+          activeCaseId: state.activeCaseId === id ? null : state.activeCaseId,
         })),
     }),
     {

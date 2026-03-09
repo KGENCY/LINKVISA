@@ -10,7 +10,11 @@ export const TIMING = {
   AI_CHAR_SPEED: 35,
   AI_START_DELAY: 2000,
   COMPLETE_DELAY: 800,
+  CHUNK_TRANSITION: 600,
 } as const;
+
+/** 청크 사이즈 (한 번에 보여줄 필드 수) */
+export const CHUNK_SIZE = 4;
 
 /** 페이즈별 라벨 */
 export const PHASE_LABELS = [
@@ -29,16 +33,11 @@ export const SHOWCASE_DOCUMENTS: DocumentDef[][] = [
       icon: 'form',
       fields: [
         { label: '성명(영문)', value: 'JOHN SMITH' },
-        { label: '성별', value: '남' },
         { label: '생년월일', value: '1990-05-15' },
         { label: '국적', value: '미국' },
         { label: '여권번호', value: 'M12345678' },
-        { label: '여권만료일', value: '2030-12-31' },
         { label: '체류자격', value: 'E-7 (전문인력)' },
-        { label: '체류기간', value: '1년' },
         { label: '초청기관명', value: '(주)테크솔루션' },
-        { label: '사업자등록번호', value: '123-45-67890' },
-        { label: '대표자', value: '김대표' },
         { label: '직위', value: 'Senior Developer' },
         { label: '급여', value: '60,000,000원' },
       ],
@@ -49,9 +48,6 @@ export const SHOWCASE_DOCUMENTS: DocumentDef[][] = [
       subtitle: 'FOREIGNER OCCUPATION REPORT',
       icon: 'form',
       fields: [
-        { label: '성명(영문)', value: 'JOHN SMITH' },
-        { label: '국적', value: '미국' },
-        { label: '체류자격', value: 'E-7' },
         { label: '직업분류', value: '컴퓨터 시스템 설계 및 분석' },
         { label: '근무처 명칭', value: '(주)테크솔루션' },
         { label: '근무처 소재지', value: '서울특별시 강남구 테헤란로 123' },
@@ -65,9 +61,6 @@ export const SHOWCASE_DOCUMENTS: DocumentDef[][] = [
       subtitle: 'IDENTITY GUARANTEE LETTER',
       icon: 'form',
       fields: [
-        { label: '피보증인 성명', value: 'JOHN SMITH' },
-        { label: '피보증인 국적', value: '미국' },
-        { label: '피보증인 생년월일', value: '1990-05-15' },
         { label: '보증인 성명', value: '김대표' },
         { label: '보증인 관계', value: '고용주' },
         { label: '보증기간', value: '2024-01-01 ~ 2025-12-31' },
@@ -80,13 +73,10 @@ export const SHOWCASE_DOCUMENTS: DocumentDef[][] = [
       subtitle: 'RESIDENCE CONFIRMATION',
       icon: 'form',
       fields: [
-        { label: '외국인 성명', value: 'JOHN SMITH' },
-        { label: '외국인 국적', value: '미국' },
         { label: '숙소유형', value: '원룸' },
         { label: '숙소주소', value: '서울특별시 강남구 역삼동 123-45' },
         { label: '제공자 성명', value: '박주인' },
         { label: '제공자 관계', value: '임대인' },
-        { label: '제공기간', value: '2024-01-01 ~ 2025-12-31' },
       ],
     },
   ],

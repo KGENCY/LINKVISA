@@ -147,3 +147,19 @@ body {
 .progress-glow {
   animation: progressGlow 2s ease-in-out infinite;
 }
+
+/* 청크 교체 애니메이션 */
+@keyframes chunkFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-chunk-fade-in {
+  animation: chunkFadeIn 0.4s ease-out;
+}

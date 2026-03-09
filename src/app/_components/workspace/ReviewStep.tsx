@@ -147,7 +147,7 @@ export default function ReviewStep({ caseData, onNext, onPrev }: ReviewStepProps
 
   // Show the fullscreen showcase
   if (showShowcase) {
-    return <AutoFillShowcase onComplete={handleShowcaseComplete} />;
+    return <AutoFillShowcase onComplete={handleShowcaseComplete} onPrev={onPrev} />;
   }
 
   // This state should not normally be reached since we navigate to next step after showcase

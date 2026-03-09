@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback, memo } from 'react';
-import { TIMING, AI_CONTENT } from './constants';
+import { useState, useEffect, useRef, useCallback, useMemo, memo } from 'react';
+import { TIMING, AI_CONTENT, CHUNK_SIZE } from './constants';
 import type { DocumentDef } from './types';
 import AnimatedField from './AnimatedField';
 import AiTypingContent from './AiTypingContent';
@@ -23,13 +23,25 @@ export default memo(function DocumentCard({
   cardIndex,
 }: DocumentCardProps) {
   const [completedFields, setCompletedFields] = useState(0);
+  const [activeChunkIndex, setActiveChunkIndex] = useState(0);
+  const [isChunkTransitioning, setIsChunkTransitioning] = useState(false);
   const [aiStarted, setAiStarted] = useState(false);
+  const [aiDone, setAiDone] = useState(false);
   const hasCalledCompleteRef = useRef(false);
 
   const totalFields = doc.fields.length;
   const isAiDoc = doc.icon === 'ai';
   const progress = totalFields > 0 ? (completedFields / totalFields) * 100 : 0;
-  const isDone = totalFields > 0 && completedFields >= totalFields;
+  const isDone = isAiDoc ? aiDone : (totalFields > 0 && completedFields >= totalFields);
+
+  // Split fields into chunks of CHUNK_SIZE
+  const chunks = useMemo(() => {
+    const result: typeof doc.fields[] = [];
+    for (let i = 0; i < doc.fields.length; i += CHUNK_SIZE) {
+      result.push(doc.fields.slice(i, i + CHUNK_SIZE));
+    }
+    return result;
+  }, [doc.fields]);
 
   useEffect(() => {
     if (isActive && isAiDoc && !aiStarted) {
@@ -38,18 +50,35 @@ export default memo(function DocumentCard({
     }
   }, [isActive, isAiDoc, startDelay, aiStarted]);
 
-  const handleFieldComplete = useCallback(() => {
+  const handleChunkFieldComplete = useCallback((chunkIdx: number) => {
     setCompletedFields(prev => {
       const next = prev + 1;
+      const fieldsBeforeChunk = chunkIdx * CHUNK_SIZE;
+      const completedInChunk = next - fieldsBeforeChunk;
+
+      if (
+        chunks[chunkIdx] &&
+        completedInChunk >= chunks[chunkIdx].length &&
+        chunkIdx + 1 < chunks.length
+      ) {
+        // Transition to next chunk
+        setIsChunkTransitioning(true);
+        setTimeout(() => {
+          setActiveChunkIndex(chunkIdx + 1);
+          setIsChunkTransitioning(false);
+        }, TIMING.CHUNK_TRANSITION);
+      }
+
       if (next >= totalFields && !hasCalledCompleteRef.current) {
         hasCalledCompleteRef.current = true;
         setTimeout(onComplete, TIMING.COMPLETE_DELAY);
       }
       return next;
     });
-  }, [totalFields, onComplete]);
+  }, [totalFields, onComplete, chunks]);
 
   const handleAiComplete = useCallback(() => {
+    setAiDone(true);
     if (!hasCalledCompleteRef.current) {
       hasCalledCompleteRef.current = true;
       onComplete();
@@ -97,7 +126,7 @@ export default memo(function DocumentCard({
             <div
               className={`h-full rounded-full transition-all duration-500 ${
                 isDone
-                  ? 'bg-gradient-to-r from-green-400 to-green-500'
+                  ? 'bg-primary'
                   : 'bg-gradient-to-r from-blue-500 to-primary progress-glow'
               }`}
               style={{ width: `${progress}%` }}
@@ -107,7 +136,7 @@ export default memo(function DocumentCard({
       </div>
 
       {/* 본문 */}
-      <div className="p-5 max-h-[400px] overflow-y-auto">
+      <div className="p-5">
         {isAiDoc ? (
           <div className="min-h-[260px]">
             {aiStarted && doc.id in AI_CONTENT ? (
@@ -117,16 +146,45 @@ export default memo(function DocumentCard({
             )}
           </div>
         ) : (
-          <div className="space-y-2.5">
-            {doc.fields.map((field, idx) => (
-              <AnimatedField
-                key={field.label}
-                field={field}
-                delay={startDelay + TIMING.FIELD_START_DELAY + idx * TIMING.FIELD_DELAY}
-                onComplete={handleFieldComplete}
-              />
-            ))}
-          </div>
+          <>
+            <div
+              className={`space-y-2.5 transition-opacity duration-300 ${
+                isChunkTransitioning ? 'opacity-0' : 'opacity-100 animate-chunk-fade-in'
+              }`}
+              key={activeChunkIndex}
+            >
+              {chunks[activeChunkIndex]?.map((field, localIdx) => (
+                <AnimatedField
+                  key={`${activeChunkIndex}-${field.label}`}
+                  field={field}
+                  delay={
+                    activeChunkIndex === 0
+                      ? startDelay + TIMING.FIELD_START_DELAY + localIdx * TIMING.FIELD_DELAY
+                      : 300 + localIdx * TIMING.FIELD_DELAY
+                  }
+                  onComplete={() => handleChunkFieldComplete(activeChunkIndex)}
+                />
+              ))}
+            </div>
+
+            {/* 청크 인디케이터 */}
+            {chunks.length > 1 && (
+              <div className="flex justify-center gap-1.5 mt-3">
+                {chunks.map((_, idx) => (
+                  <div
+                    key={idx}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      idx === activeChunkIndex
+                        ? 'w-6 bg-primary'
+                        : idx < activeChunkIndex
+                          ? 'w-1.5 bg-primary/60'
+                          : 'w-1.5 bg-black/10'
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>
@@ -166,24 +224,22 @@ function CardStatus({
 }) {
   if (isDone) {
     return (
-      <div className="flex items-center gap-2 rounded-full bg-green-50 border border-green-200 px-4 py-2 check-success">
-        <svg className="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+      <div className="flex items-center gap-2 rounded-full bg-primary/10 border border-primary/20 px-4 py-2 check-success">
+        <svg className="h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
         </svg>
-        <span className="text-sm font-bold text-green-600">완료</span>
+        <span className="text-sm font-bold text-primary">완료</span>
       </div>
     );
   }
 
-  if (isActive && !isAiDoc) {
+  if (isActive) {
     return (
       <div className="flex items-center gap-3 bg-primary/5 rounded-full px-4 py-2">
         <div className="relative h-5 w-5">
           <div className="absolute inset-0 rounded-full border-2 border-primary/20 border-t-primary animate-spin" />
         </div>
-        <span className="text-sm font-bold text-primary">
-          {completedFields} / {totalFields}
-        </span>
+        <span className="text-sm font-bold text-primary">작성 중</span>
       </div>
     );
   }

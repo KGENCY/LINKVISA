@@ -8,7 +8,7 @@ export default function NewCaseButton() {
   return (
     <button
       onClick={openModal}
-      className="shrink-0 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-white hover:bg-primary-dark transition-colors"
+      className="shrink-0 rounded-xl bg-primary px-8 py-4 text-[17px] font-semibold text-white hover:bg-primary-dark transition-colors"
     >
       + 새 케이스 만들기
     </button>
