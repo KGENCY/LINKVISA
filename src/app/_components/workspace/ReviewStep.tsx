@@ -62,7 +62,7 @@ export default function ReviewStep({ caseData, onNext, onPrev }: ReviewStepProps
     // Then generate AI docs sequentially for visual effect
     for (const d of aiDocs.filter((d) => !d.caseDoc.aiContent)) {
       setGeneratingIds((prev) => new Set([...prev, d.caseDoc.id]));
-      const content = await runMockAiGenerate(d.docType!.id, '');
+      const content = await runMockAiGenerate(d.docType!.id, '', caseData.manualFields);
       setAiContent(caseData.id, d.caseDoc.id, content);
       setGeneratingIds((prev) => {
         const next = new Set(prev);

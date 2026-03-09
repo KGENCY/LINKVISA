@@ -1,14 +1,17 @@
 'use client';
 
-const steps = [
+export type WizardStep = 'upload' | 'manual-input' | 'review' | 'output';
+
+const steps: { key: WizardStep; label: string; desc: string }[] = [
   { key: 'upload', label: '서류 업로드', desc: '사업체·외국인 서류' },
+  { key: 'manual-input', label: '추가 정보 입력', desc: '직접 입력 항목' },
   { key: 'review', label: '자동 작성 확인', desc: 'OCR + AI 생성' },
   { key: 'output', label: '공문서 완성', desc: '다운로드' },
 ];
 
 interface StepIndicatorProps {
-  currentStep: 'upload' | 'review' | 'output';
-  onStepClick?: (step: 'upload' | 'review' | 'output') => void;
+  currentStep: WizardStep;
+  onStepClick?: (step: WizardStep) => void;
 }
 
 export default function StepIndicator({ currentStep, onStepClick }: StepIndicatorProps) {
@@ -26,7 +29,7 @@ export default function StepIndicator({ currentStep, onStepClick }: StepIndicato
             <button
               type="button"
               disabled={!isClickable}
-              onClick={() => isClickable && onStepClick(step.key as 'upload' | 'review' | 'output')}
+              onClick={() => isClickable && onStepClick(step.key)}
               className={`flex items-center gap-3 rounded-xl px-4 py-3 transition-all ${
                 isActive
                   ? 'bg-primary/10 ring-2 ring-primary/30'

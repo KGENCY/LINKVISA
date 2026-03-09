@@ -29,6 +29,18 @@ export interface CaseDocument {
   aiContent?: string;
 }
 
+export interface ManualFieldDef {
+  id: string;
+  label: string;
+  section: 'applicant' | 'entry' | 'reason' | 'family' | 'other';
+  fieldType: 'text' | 'date' | 'select' | 'textarea' | 'radio';
+  options?: { value: string; label: string }[];
+  defaultValue?: string;
+  required: boolean;
+  requiredForVisas: string[];
+  placeholder?: string;
+}
+
 export interface Case {
   id: string;
   foreignerName: string;
@@ -36,5 +48,6 @@ export interface Case {
   visaType: string;
   status: CaseStatus;
   documents: CaseDocument[];
+  manualFields: Record<string, string>;
   createdAt: string;
 }

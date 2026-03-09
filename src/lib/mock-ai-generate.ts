@@ -1,14 +1,22 @@
-const templates: Record<string, (context: string) => string> = {
-  employment_reason: (context) => `고 용 사 유 서
+type TemplateInput = { context: string; manualFields?: Record<string, string> };
+
+const templates: Record<string, (input: TemplateInput) => string> = {
+  employment_reason: ({ context, manualFields }) => {
+    const reason = manualFields?.application_reason || context || '고도의 기술력을 갖춘 해외 전문인력의 채용이 필요한 상황입니다.';
+    const nameKr = manualFields?.applicant_name_kr || '';
+    const duration = manualFields?.stay_duration || '';
+    const entryDate = manualFields?.entry_date || '';
+
+    return `고 용 사 유 서
 
 1. 고용 외국인 인적사항
-   - 성명: NGUYEN VAN A
+   - 성명: NGUYEN VAN A${nameKr ? ` (${nameKr})` : ''}
    - 국적: 베트남
    - 생년월일: 1990년 5월 12일
-   - 체류자격: E-7 (특정활동)
+   - 체류자격: E-7 (특정활동)${entryDate ? `\n   - 입국 예정일: ${entryDate}` : ''}${duration ? `\n   - 체류 예정 기간: ${duration}` : ''}
 
 2. 고용 사유
-   당사는 소프트웨어 개발 전문기업으로서, ${context || '고도의 기술력을 갖춘 해외 전문인력의 채용이 필요한 상황입니다.'}
+   당사는 소프트웨어 개발 전문기업으로서, ${reason}
 
    상기 외국인은 컴퓨터공학 학사 학위를 보유하고 있으며, 3년 이상의 소프트웨어 개발 실무 경험을 갖추고 있어 당사의 기술 개발 역량 강화에 크게 기여할 것으로 판단됩니다.
 
@@ -23,9 +31,13 @@ const templates: Record<string, (context: string) => string> = {
 위와 같은 사유로 상기 외국인의 고용이 필요함을 확인합니다.
 
 작성일: ${new Date().toISOString().slice(0, 10)}
-(주)링크비자 대표이사 김대표`,
+(주)링크비자 대표이사 김대표`;
+  },
 
-  job_description: (context) => `직 무 기 술 서
+  job_description: ({ context, manualFields }) => {
+    const address = manualFields?.applicant_address_kr || '서울특별시 강남구 테헤란로 123';
+
+    return `직 무 기 술 서
 
 1. 직무명: 소프트웨어 엔지니어 (Software Engineer)
 
@@ -48,19 +60,28 @@ const templates: Record<string, (context: string) => string> = {
    - 언어: 영어 의사소통 가능
 
 6. 근무 조건
-   - 근무지: 서울특별시 강남구 테헤란로 123
+   - 근무지: ${address}
    - 근무시간: 주 5일, 09:00~18:00
    - 급여: 연봉 48,000,000원
 
 작성일: ${new Date().toISOString().slice(0, 10)}
-(주)링크비자`,
+(주)링크비자`;
+  },
 };
 
-export function runMockAiGenerate(documentTypeId: string, context: string): Promise<string> {
+export function runMockAiGenerate(
+  documentTypeId: string,
+  context: string,
+  manualFields?: Record<string, string>
+): Promise<string> {
   return new Promise((resolve) => {
     setTimeout(() => {
       const template = templates[documentTypeId];
-      resolve(template ? template(context) : `[${documentTypeId}] 문서가 생성되었습니다.\n\n${context}`);
+      resolve(
+        template
+          ? template({ context, manualFields })
+          : `[${documentTypeId}] 문서가 생성되었습니다.\n\n${context}`
+      );
     }, 2000);
   });
 }

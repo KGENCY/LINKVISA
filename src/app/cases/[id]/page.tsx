@@ -3,13 +3,13 @@
 import { use, useState } from 'react';
 import AppHeader from '@/shared/AppHeader';
 import StepIndicator from '@/shared/StepIndicator';
+import type { WizardStep } from '@/shared/StepIndicator';
 import UploadStep from '@/app/_components/workspace/UploadStep';
+import ManualInputStep from '@/app/_components/workspace/ManualInputStep';
 import ReviewStep from '@/app/_components/workspace/ReviewStep';
 import OutputStep from '@/app/_components/workspace/OutputStep';
 import { useCaseStore } from '@/store/case-store';
 import { visaTypes } from '@/lib/document-registry';
-
-type WizardStep = 'upload' | 'review' | 'output';
 
 export default function CaseWorkspacePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -62,10 +62,13 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
 
         {/* Step content */}
         {step === 'upload' && (
-          <UploadStep caseData={caseData} onNext={() => setStep('review')} />
+          <UploadStep caseData={caseData} onNext={() => setStep('manual-input')} />
+        )}
+        {step === 'manual-input' && (
+          <ManualInputStep caseData={caseData} onNext={() => setStep('review')} onPrev={() => setStep('upload')} />
         )}
         {step === 'review' && (
-          <ReviewStep caseData={caseData} onNext={() => setStep('output')} onPrev={() => setStep('upload')} />
+          <ReviewStep caseData={caseData} onNext={() => setStep('output')} onPrev={() => setStep('manual-input')} />
         )}
         {step === 'output' && (
           <OutputStep caseData={caseData} onPrev={() => setStep('review')} />

@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { Case, CaseDocument, CaseStatus, FileHandle } from '@/types/case';
 import { getDocumentsForVisa } from '@/lib/document-registry';
+import { getDefaultValues } from '@/lib/manual-field-registry';
 import { idbStorage } from '@/lib/idb-storage';
 
 interface CaseStore {
@@ -15,6 +16,9 @@ interface CaseStore {
   createCase: (foreignerName: string, companyName: string, visaType: string) => string;
   getCase: (id: string) => Case | undefined;
   updateCaseStatus: (id: string, status: CaseStatus) => void;
+
+  setManualField: (caseId: string, fieldId: string, value: string) => void;
+  setManualFields: (caseId: string, fields: Record<string, string>) => void;
 
   uploadFile: (caseId: string, documentId: string, file: FileHandle) => void;
   setOcrResult: (caseId: string, documentId: string, ocrResult: Record<string, string>) => void;
@@ -48,6 +52,7 @@ export const useCaseStore = create<CaseStore>()(
           visaType,
           status: 'documents-pending',
           documents,
+          manualFields: getDefaultValues(visaType),
           createdAt: new Date().toISOString(),
         };
 
@@ -61,6 +66,24 @@ export const useCaseStore = create<CaseStore>()(
       },
 
       getCase: (id) => get().cases.find((c) => c.id === id),
+
+      setManualField: (caseId, fieldId, value) =>
+        set((state) => ({
+          cases: state.cases.map((c) =>
+            c.id === caseId
+              ? { ...c, manualFields: { ...c.manualFields, [fieldId]: value } }
+              : c
+          ),
+        })),
+
+      setManualFields: (caseId, fields) =>
+        set((state) => ({
+          cases: state.cases.map((c) =>
+            c.id === caseId
+              ? { ...c, manualFields: { ...c.manualFields, ...fields } }
+              : c
+          ),
+        })),
 
       updateCaseStatus: (id, status) =>
         set((state) => ({
