@@ -1,10 +1,10 @@
 'use client';
 
-import AppHeader from './_components/AppHeader';
-import PageHeadline from './_components/PageHeadline';
-import CaseCard from './_components/CaseCard';
-import NewCaseButton from './_components/NewCaseButton';
-import NewCaseModal from './_components/NewCaseModal';
+import AppHeader from './_components/shared/AppHeader';
+import PageHeadline from './_components/dashboard/PageHeadline';
+import CaseCard from './_components/dashboard/CaseCard';
+import NewCaseButton from './_components/dashboard/NewCaseButton';
+import NewCaseModal from './_components/dashboard/NewCaseModal';
 import { useCaseStore } from '@/store/case-store';
 
 export default function CaseListPage() {

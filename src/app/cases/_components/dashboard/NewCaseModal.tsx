@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import ModalOverlay from './ModalOverlay';
+import ModalOverlay from '../shared/ModalOverlay';
 import { useCaseStore } from '@/store/case-store';
 import { visaTypes } from '@/lib/document-registry';
 

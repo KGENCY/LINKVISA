@@ -1,13 +1,13 @@
 'use client';
 
 import { use, useState } from 'react';
-import AppHeader from '../_components/AppHeader';
-import StepIndicator from './_components/StepIndicator';
-import type { WizardStep } from './_components/StepIndicator';
-import UploadStep from './_components/UploadStep';
-import ManualInputStep from './_components/ManualInputStep';
-import ReviewStep from './_components/ReviewStep';
-import OutputStep from './_components/OutputStep';
+import AppHeader from '../_components/shared/AppHeader';
+import StepIndicator from './_components/shared/StepIndicator';
+import type { WizardStep } from './_components/shared/StepIndicator';
+import UploadStep from './_components/step1-upload/UploadStep';
+import ReviewStep from './_components/step2-review/ReviewStep';
+import ManualInputStep from './_components/step3-manual/ManualInputStep';
+import OutputStep from './_components/step4-output/OutputStep';
 import { useCaseStore } from '@/store/case-store';
 import { visaTypes } from '@/lib/document-registry';
 
