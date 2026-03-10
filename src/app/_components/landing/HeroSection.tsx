@@ -12,7 +12,7 @@ export default function HeroSection() {
       </p>
       <div className="mt-8 flex items-center justify-center gap-4">
         <Link
-          href="/cases"
+          href="/cases?newCase=1"
           className="rounded-lg bg-primary px-6 py-3 text-base font-medium text-white hover:bg-primary-dark"
         >
           무료로 시작하기

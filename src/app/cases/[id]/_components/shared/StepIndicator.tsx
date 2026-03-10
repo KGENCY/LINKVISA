@@ -2,9 +2,8 @@
 
 export type WizardStep = 'upload' | 'manual-input' | 'review' | 'output';
 
-const steps: { key: WizardStep; label: string }[] = [
+const publicSteps: { key: Exclude<WizardStep, 'review'>; label: string }[] = [
   { key: 'upload', label: '서류 업로드' },
-  { key: 'review', label: '자동 작성 확인' },
   { key: 'manual-input', label: '추가 정보 입력' },
   { key: 'output', label: '공문서 완성' },
 ];
@@ -15,14 +14,17 @@ interface StepIndicatorProps {
 }
 
 export default function StepIndicator({ currentStep, onStepClick }: StepIndicatorProps) {
-  const currentIndex = steps.findIndex((s) => s.key === currentStep);
+  const visualCurrentStep =
+    currentStep === 'review' ? 'upload' : currentStep;
+  const currentIndex = publicSteps.findIndex((s) => s.key === visualCurrentStep);
 
   return (
     <div className="mb-8 flex items-center justify-center">
-      {steps.map((step, i) => {
+      {publicSteps.map((step, i) => {
         const isActive = i === currentIndex;
         const isDone = i < currentIndex;
         const isClickable = isDone && onStepClick;
+        const showReviewProgress = currentStep === 'review' && i === 0;
 
         return (
           <div key={step.key} className="flex items-center">
@@ -63,8 +65,14 @@ export default function StepIndicator({ currentStep, onStepClick }: StepIndicato
                 {step.label}
               </span>
             </button>
-            {i < steps.length - 1 && (
-              <div className={`mx-2 h-px w-12 ${i < currentIndex ? 'bg-primary' : 'bg-black/10'}`} />
+            {i < publicSteps.length - 1 && (
+              <div className="mx-2 flex h-10 w-20 items-center justify-center">
+                <div
+                  className={`h-px w-full ${
+                    i < currentIndex || showReviewProgress ? 'bg-primary' : 'bg-black/10'
+                  }`}
+                />
+              </div>
             )}
           </div>
         );

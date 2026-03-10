@@ -68,7 +68,7 @@ export default function CaseWorkspacePage({ params }: { params: Promise<{ id: st
           <ReviewStep caseData={caseData} onNext={() => setStep('manual-input')} onPrev={() => setStep('upload')} />
         )}
         {step === 'manual-input' && (
-          <ManualInputStep caseData={caseData} onNext={() => setStep('output')} onPrev={() => setStep('review')} />
+          <ManualInputStep caseData={caseData} onNext={() => setStep('output')} onPrev={() => setStep('upload')} />
         )}
         {step === 'output' && (
           <OutputStep caseData={caseData} onPrev={() => setStep('manual-input')} />

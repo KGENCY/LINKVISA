@@ -105,7 +105,7 @@ export default function ManualInputStep({ caseData, onNext, onPrev }: ManualInpu
           onClick={onPrev}
           className="rounded-xl border border-black/10 px-6 py-3 text-base font-medium text-black/50 hover:bg-black/3"
         >
-          ← 자동 작성 확인
+          ← 서류 업로드 수정
         </button>
         <button
           onClick={onNext}

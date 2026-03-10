@@ -12,7 +12,7 @@ export default function LandingNav() {
           로그인
         </Link>
         <Link
-          href="/cases"
+          href="/cases?newCase=1"
           className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary-dark"
         >
           무료로 시작하기

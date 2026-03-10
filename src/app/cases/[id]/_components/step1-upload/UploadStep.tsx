@@ -364,7 +364,7 @@ export default function UploadStep({ caseData, onNext }: UploadStepProps) {
                 : 'bg-primary/80 text-white hover:bg-primary'
             }`}
           >
-            다음: 자동 작성 확인 →
+            다음: 추가 정보 입력 →
           </button>
         </div>
       </div>
