@@ -3,38 +3,42 @@ import HeroDemo from "./HeroDemo";
 
 export default function HeroSection() {
   return (
-    <section className="relative overflow-hidden pb-8 pt-12 md:pt-20">
-      {/* 배경 도트 패턴 */}
-      <div className="dot-pattern pointer-events-none absolute inset-0 opacity-50" />
+    <section className="relative overflow-hidden" style={{ height: 'calc(100vh - 64px)' }}>
+      {/* 배경 */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary-light/15 via-white to-blue-50/30" />
+      <div className="dot-pattern pointer-events-none absolute inset-0 opacity-30" />
+      <div className="pointer-events-none absolute -top-32 -right-32 h-80 w-80 rounded-full bg-primary/[0.04]" />
+      <div className="pointer-events-none absolute -bottom-20 -left-20 h-60 w-60 rounded-full bg-primary/[0.03]" />
 
-      <div className="relative mx-auto max-w-6xl px-6">
-        {/* Text */}
-        <div className="mb-12 text-center md:mb-16">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/10 bg-primary-light/20 px-4 py-1.5">
-            <span className="h-2 w-2 rounded-full bg-primary animate-[subtlePulse_2s_ease-in-out_infinite]" />
-            <span className="text-sm font-medium text-primary">행정사를 위한 업무 자동화</span>
+      <div className="relative mx-auto flex h-full max-w-7xl items-center px-6">
+        <div className="grid w-full grid-cols-1 items-center gap-8 md:grid-cols-[1fr_1.1fr] md:gap-12">
+          {/* Left */}
+          <div className="text-center md:text-left">
+            <h1 className="text-[32px] font-extrabold leading-[1.3] tracking-tight text-black md:text-[42px]">
+              반복되는 비자 서류 업무,<br />
+              <span className="text-primary">링크비자</span>가 처리할게요!
+            </h1>
+
+            <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-black/50 md:mx-0 md:text-lg">
+              출입국 인증대행 행정사들을 위한<br className="hidden md:block" />
+              단 하나의 업무도구
+            </p>
+
+            <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row md:items-start">
+              <Link
+                href="/cases?newCase=1"
+                className="cta-btn inline-flex items-center justify-center rounded-2xl bg-primary px-10 py-4 text-lg font-semibold text-white shadow-lg shadow-primary/20"
+              >
+                무료로 시작하기
+              </Link>
+              <span className="self-center text-sm text-black/35">회원가입 없이 바로 시작</span>
+            </div>
           </div>
-          <h1 className="text-[40px] font-bold leading-tight text-black md:text-[48px]">
-            반복되는 비자 서류 업무,<br />
-            링크비자가 처리할게요!
-          </h1>
-          <p className="mx-auto mt-4 max-w-lg text-base text-black/50 md:text-lg">
-            출입국 인증대행 행정사들을 위한 단 하나의 업무도구
-          </p>
-        </div>
 
-        {/* Demo */}
-        <HeroDemo />
-
-        {/* CTA */}
-        <div className="mt-12 text-center md:mt-16">
-          <Link
-            href="/cases?newCase=1"
-            className="cta-btn inline-flex items-center justify-center rounded-2xl bg-primary px-10 py-4 text-lg font-semibold text-white"
-          >
-            무료로 시작하기
-          </Link>
-          <p className="mt-3 text-sm text-black/40">회원가입 없이 바로 시작</p>
+          {/* Right */}
+          <div className="relative">
+            <HeroDemo />
+          </div>
         </div>
       </div>
     </section>
