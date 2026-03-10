@@ -13,13 +13,13 @@ export default function HeroSection() {
       <div className="relative mx-auto flex h-full max-w-7xl items-center px-6">
         <div className="grid w-full grid-cols-1 items-center gap-8 md:grid-cols-[1fr_1.1fr] md:gap-12">
           {/* Left */}
-          <div className="text-center md:text-left">
+          <div className="text-center md:pl-16 md:text-left">
             <h1 className="text-[32px] font-extrabold leading-[1.3] tracking-tight text-black md:text-[42px]">
               반복되는 비자 서류 업무,<br />
               <span className="text-primary">링크비자</span>가 처리할게요!
             </h1>
 
-            <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-black/50 md:mx-0 md:text-lg">
+            <p className="mx-auto mt-5 max-w-md text-[17px] leading-[1.7] font-medium text-black/45 md:mx-0 md:text-[19px]">
               출입국 인증대행 행정사들을 위한<br className="hidden md:block" />
               단 하나의 업무도구
             </p>
@@ -31,7 +31,6 @@ export default function HeroSection() {
               >
                 무료로 시작하기
               </Link>
-              <span className="self-center text-sm text-black/35">회원가입 없이 바로 시작</span>
             </div>
           </div>
 
