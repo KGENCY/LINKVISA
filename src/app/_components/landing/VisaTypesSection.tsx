@@ -40,12 +40,18 @@ export default function VisaTypesSection() {
         {visaTypes.map((visa, idx) => (
           <span
             key={visa}
-            className="rounded-xl border border-primary/10 bg-primary-light/20 px-6 py-3 text-lg font-bold text-primary transition-all duration-500"
+            className={`rounded-xl border border-primary/10 bg-white px-7 py-3.5 text-lg font-bold text-primary shadow-sm transition-all duration-500 hover:border-primary/25 hover:shadow-md hover:-translate-y-1 cursor-default ${
+              visible ? 'opacity-100 scale-100' : 'opacity-0 scale-90'
+            }`}
             style={{ transitionDelay: visible ? `${idx * 80}ms` : '0ms' }}
           >
             {visa}
           </span>
         ))}
+      </div>
+
+      <div className={`mt-8 text-center transition-all duration-700 delay-500 ${visible ? 'opacity-100' : 'opacity-0'}`}>
+        <span className="text-sm text-black/30">+ 더 많은 비자 유형 지원 예정</span>
       </div>
     </section>
   );

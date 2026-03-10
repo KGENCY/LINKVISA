@@ -63,21 +63,32 @@ export default function FlowStepsSection() {
         복잡한 설정이나 학습 없이, 세 단계면 됩니다
       </p>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-4">
         {steps.map((step, idx) => (
-          <div
-            key={step.number}
-            className={`rounded-2xl border border-black/5 bg-white p-8 text-center shadow-sm transition-all duration-700 ${
-              visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-            }`}
-            style={{ transitionDelay: visible ? `${idx * 150}ms` : '0ms' }}
-          >
-            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-light/40">
-              {step.icon}
+          <div key={step.number} className="flex items-center">
+            <div
+              className={`card-hover flex-1 rounded-2xl border border-black/[0.06] bg-white p-8 text-center shadow-sm transition-all duration-700 ${
+                visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+              }`}
+              style={{ transitionDelay: visible ? `${idx * 150}ms` : '0ms' }}
+            >
+              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-primary/10 bg-primary-light/30">
+                {step.icon}
+              </div>
+              <div className="mb-2 inline-flex items-center rounded-full bg-primary/[0.06] px-3 py-0.5 text-xs font-bold text-primary">
+                Step {step.number}
+              </div>
+              <h3 className="mb-2 text-xl font-bold text-black">{step.title}</h3>
+              <p className="text-base text-black/50">{step.desc}</p>
             </div>
-            <div className="mb-2 text-sm font-bold text-primary">Step {step.number}</div>
-            <h3 className="mb-2 text-xl font-bold text-black">{step.title}</h3>
-            <p className="text-base text-black/50">{step.desc}</p>
+            {/* 화살표 구분선 (마지막 제외) */}
+            {idx < steps.length - 1 && (
+              <div className="hidden shrink-0 px-2 text-black/15 md:block">
+                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </svg>
+              </div>
+            )}
           </div>
         ))}
       </div>

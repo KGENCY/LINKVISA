@@ -74,8 +74,8 @@ export default function HeroDemo() {
   }, [phase, currentFieldIndex, typingText]);
 
   return (
-    <div className="mx-auto w-full max-w-4xl">
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+    <div className="mx-auto w-full max-w-4xl rounded-3xl border border-black/[0.06] bg-white p-4 shadow-[0_2px_32px_rgba(0,0,0,0.04)] md:p-6">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
         {/* Left: Upload Zone */}
         <div className="flex flex-col items-center justify-center">
           <div
@@ -84,7 +84,7 @@ export default function HeroDemo() {
                 ? 'border-primary bg-primary-light/30'
                 : phase === 'dragging'
                   ? 'border-primary bg-primary-light/20'
-                  : 'border-black/15 bg-white'
+                  : 'border-black/10 bg-black/[0.01]'
             }`}
           >
             {/* Passport card */}
@@ -152,10 +152,10 @@ export default function HeroDemo() {
         {/* Right: Form Output */}
         <div className="flex flex-col">
           <div
-            className={`rounded-2xl border bg-white p-6 shadow-sm transition-all duration-500 md:p-8 ${
+            className={`rounded-2xl border bg-white p-6 transition-all duration-500 md:p-8 ${
               phase === 'filling' || phase === 'done'
-                ? 'border-black/10 opacity-100'
-                : 'border-black/5 opacity-40'
+                ? 'border-primary/15 opacity-100 shadow-[0_4px_20px_rgba(36,99,235,0.05)]'
+                : 'border-black/[0.06] opacity-40'
             }`}
           >
             {/* Document header */}
