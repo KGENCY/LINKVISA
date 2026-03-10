@@ -335,7 +335,6 @@ export default function UploadStep({ caseData, onNext }: UploadStepProps) {
       {/* Add document modal */}
       {addModalCategory && (
         <AddDocumentModal
-          category={addModalCategory}
           onAdd={handleAddCustom}
           onClose={() => setAddModalCategory(null)}
         />

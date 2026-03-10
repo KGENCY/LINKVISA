@@ -41,7 +41,7 @@ export default memo(function DocumentCard({
       result.push(doc.fields.slice(i, i + CHUNK_SIZE));
     }
     return result;
-  }, [doc.fields]);
+  }, [doc]);
 
   useEffect(() => {
     if (isActive && isAiDoc && !aiStarted) {
@@ -115,9 +115,6 @@ export default memo(function DocumentCard({
           <CardStatus
             isDone={isDone}
             isActive={isActive}
-            isAiDoc={isAiDoc}
-            completedFields={completedFields}
-            totalFields={totalFields}
           />
         </div>
 
@@ -212,15 +209,9 @@ function CardIcon({ isAi }: { isAi: boolean }) {
 function CardStatus({
   isDone,
   isActive,
-  isAiDoc,
-  completedFields,
-  totalFields,
 }: {
   isDone: boolean;
   isActive: boolean;
-  isAiDoc: boolean;
-  completedFields: number;
-  totalFields: number;
 }) {
   if (isDone) {
     return (
