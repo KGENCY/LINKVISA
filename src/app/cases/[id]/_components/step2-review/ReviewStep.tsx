@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useCaseStore } from '@/store/case-store';
 import { resolveDocsWithType } from '@/lib/document-registry';
 import { runMockOcr } from '@/lib/mock-ocr';
@@ -22,23 +22,17 @@ function useDocsWithType(caseData: Case) {
   );
   const formGenDocs = all.filter((d) => d.docType.source === 'form-generate');
   const aiDocs = all.filter((d) => d.docType.source === 'ai-generate');
+  const hasAnyUpload = all.some((d) => d.docType.source === 'upload' && d.caseDoc.file);
 
-  return { ocrDocs, formGenDocs, aiDocs };
+  return { ocrDocs, formGenDocs, aiDocs, hasAnyUpload };
 }
 
 export default function ReviewStep({ caseData, onNext, onPrev }: ReviewStepProps) {
-  const [processingIds, setProcessingIds] = useState<Set<string>>(new Set());
-  const [formGenProcessingIds, setFormGenProcessingIds] = useState<Set<string>>(new Set());
-  const [generatingIds, setGeneratingIds] = useState<Set<string>>(new Set());
   const autoProcessedRef = useRef(false);
   const setOcrResult = useCaseStore((s) => s.setOcrResult);
   const setAiContent = useCaseStore((s) => s.setAiContent);
 
-  const { ocrDocs, formGenDocs, aiDocs } = useDocsWithType(caseData);
-
-  // Check if any upload documents have files
-  const allDocs = resolveDocsWithType(caseData);
-  const hasAnyUpload = allDocs.some((d) => d.docType.source === 'upload' && d.caseDoc.file);
+  const { ocrDocs, formGenDocs, aiDocs, hasAnyUpload } = useDocsWithType(caseData);
 
   // Process documents in background while showcase is playing
   useEffect(() => {
@@ -51,51 +45,27 @@ export default function ReviewStep({ caseData, onNext, onPrev }: ReviewStepProps
     (async () => {
       // 1. Process OCR docs with staggered timing
       for (const d of ocrDocs.filter((d) => !d.caseDoc.ocrResult && d.caseDoc.file)) {
-        setProcessingIds((prev) => new Set([...prev, d.caseDoc.id]));
         const result = await runMockOcr(d.docType.id);
         setOcrResult(caseId, d.caseDoc.id, result);
-        setProcessingIds((prev) => {
-          const next = new Set(prev);
-          next.delete(d.caseDoc.id);
-          return next;
-        });
         await new Promise((r) => setTimeout(r, 400));
       }
 
       // 2. Process form-generate docs (통합신청서, 직업신고서, 신원보증서, 거주숙소 확인서)
       for (const d of formGenDocs.filter((d) => !d.caseDoc.ocrResult)) {
-        setFormGenProcessingIds((prev) => new Set([...prev, d.caseDoc.id]));
         const result = await runMockOcr(d.docType.id);
         setOcrResult(caseId, d.caseDoc.id, result);
-        setFormGenProcessingIds((prev) => {
-          const next = new Set(prev);
-          next.delete(d.caseDoc.id);
-          return next;
-        });
         await new Promise((r) => setTimeout(r, 600));
       }
 
       // 3. Then generate AI docs sequentially
       for (const d of aiDocs.filter((d) => !d.caseDoc.aiContent)) {
-        setGeneratingIds((prev) => new Set([...prev, d.caseDoc.id]));
         const content = await runMockAiGenerate(d.docType.id, '', manualFields);
         setAiContent(caseId, d.caseDoc.id, content);
-        setGeneratingIds((prev) => {
-          const next = new Set(prev);
-          next.delete(d.caseDoc.id);
-          return next;
-        });
       }
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Handle showcase complete → go to next step
-  const handleShowcaseComplete = () => {
-    onNext();
-  };
-
-  // No documents warning
   if (!hasAnyUpload) {
     return (
       <div>
@@ -133,5 +103,5 @@ export default function ReviewStep({ caseData, onNext, onPrev }: ReviewStepProps
     );
   }
 
-  return <AutoFillShowcase onComplete={handleShowcaseComplete} onPrev={onPrev} />;
+  return <AutoFillShowcase onComplete={onNext} onPrev={onPrev} />;
 }

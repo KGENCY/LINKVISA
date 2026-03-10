@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useInViewAnimation } from './useInViewAnimation';
 
 const steps = [
   {
@@ -36,26 +36,10 @@ const steps = [
 ];
 
 export default function FlowStepsSection() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
+  const { ref, visible } = useInViewAnimation();
 
   return (
-    <section ref={sectionRef} className="mx-auto max-w-5xl px-6 py-24 md:py-32">
+    <section ref={ref} className="mx-auto max-w-5xl px-6 py-24 md:py-32">
       <h2 className="mb-4 text-center text-3xl font-bold text-black md:text-4xl">
         이게 전부입니다
       </h2>

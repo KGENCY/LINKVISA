@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from 'react';
 import { useCaseStore } from '@/store/case-store';
-import { documentRegistry, resolveDocsWithType } from '@/lib/document-registry';
+import { resolveDocsWithType } from '@/lib/document-registry';
 import { readFileAsDataUrl, formatFileSize } from '@/lib/file-utils';
 import type { Case, DocWithType, DocumentTypeDef, CaseDocument } from '@/types/case';
 
@@ -168,11 +168,9 @@ function CollapsibleSection({
 }
 
 function AddDocumentModal({
-  category,
   onAdd,
   onClose,
 }: {
-  category: 'foreigner' | 'company';
   onAdd: (label: string) => void;
   onClose: () => void;
 }) {
@@ -193,7 +191,7 @@ function AddDocumentModal({
             }
           }}
           placeholder="서류 이름 입력 (예: 자격증 사본)"
-          className="w-full rounded-lg border border-black/10 bg-white px-4 py-3 text-[15px] text-black/80 placeholder:text-black/25 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
+          className={INPUT_CLASS}
         />
         <div className="mt-4 flex justify-end gap-2">
           <button
@@ -214,6 +212,9 @@ function AddDocumentModal({
     </div>
   );
 }
+
+const INPUT_CLASS =
+  'w-full rounded-lg border border-black/10 bg-white px-4 py-3 text-[15px] text-black/80 placeholder:text-black/25 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors';
 
 export default function UploadStep({ caseData, onNext }: UploadStepProps) {
   const setManualField = useCaseStore((s) => s.setManualField);
@@ -263,7 +264,7 @@ export default function UploadStep({ caseData, onNext }: UploadStepProps) {
                 value={caseData.manualFields?.specialist_major ?? ''}
                 onChange={(e) => setManualField(caseData.id, 'specialist_major', e.target.value)}
                 placeholder="예: 전자공학, 컴퓨터공학"
-                className="w-full rounded-lg border border-black/10 bg-white px-4 py-3 text-[15px] text-black/80 placeholder:text-black/25 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
+                className={INPUT_CLASS}
               />
             </div>
             <div>
@@ -273,7 +274,7 @@ export default function UploadStep({ caseData, onNext }: UploadStepProps) {
                 value={specialistRole}
                 onChange={(e) => setManualField(caseData.id, 'specialist_role', e.target.value)}
                 placeholder="예: 소프트웨어 개발자, 용접 기능사"
-                className="w-full rounded-lg border border-black/10 bg-white px-4 py-3 text-[15px] text-black/80 placeholder:text-black/25 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
+                className={INPUT_CLASS}
               />
             </div>
             <div>
@@ -283,7 +284,7 @@ export default function UploadStep({ caseData, onNext }: UploadStepProps) {
                 value={caseData.manualFields?.specialist_duty ?? ''}
                 onChange={(e) => setManualField(caseData.id, 'specialist_duty', e.target.value)}
                 placeholder="예: 백엔드 개발, CAD 설계"
-                className="w-full rounded-lg border border-black/10 bg-white px-4 py-3 text-[15px] text-black/80 placeholder:text-black/25 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
+                className={INPUT_CLASS}
               />
             </div>
           </div>

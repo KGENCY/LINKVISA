@@ -11,8 +11,8 @@ interface AutoFillShowcaseProps {
 
 export default function AutoFillShowcase({ onComplete, onPrev }: AutoFillShowcaseProps) {
   const [currentPhase, setCurrentPhase] = useState(0);
-  const [, setPhaseCompleted] = useState<Record<number, number>>({});
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const phaseCompletedRef = useRef<Record<number, number>>({});
   const hasTransitionedRef = useRef<Record<number, boolean>>({});
   const hasCompletedRef = useRef(false);
 
@@ -23,28 +23,24 @@ export default function AutoFillShowcase({ onComplete, onPrev }: AutoFillShowcas
   }, [onComplete]);
 
   const handleDocComplete = useCallback((phaseIdx: number) => {
-    setPhaseCompleted(prev => {
-      const current = prev[phaseIdx] || 0;
-      const newCompleted = { ...prev, [phaseIdx]: current + 1 };
-      const docsInPhase = SHOWCASE_DOCUMENTS[phaseIdx].length;
+    const current = phaseCompletedRef.current[phaseIdx] || 0;
+    phaseCompletedRef.current[phaseIdx] = current + 1;
+    const docsInPhase = SHOWCASE_DOCUMENTS[phaseIdx].length;
 
-      if (newCompleted[phaseIdx] >= docsInPhase) {
-        if (phaseIdx < SHOWCASE_DOCUMENTS.length - 1) {
-          if (!hasTransitionedRef.current[phaseIdx]) {
-            hasTransitionedRef.current[phaseIdx] = true;
-            setIsTransitioning(true);
-            setTimeout(() => {
-              setCurrentPhase(phaseIdx + 1);
-              setIsTransitioning(false);
-            }, TIMING.PHASE_TRANSITION);
-          }
-        } else {
-          setTimeout(completeShowcase, TIMING.COMPLETE_DELAY);
+    if (phaseCompletedRef.current[phaseIdx] >= docsInPhase) {
+      if (phaseIdx < SHOWCASE_DOCUMENTS.length - 1) {
+        if (!hasTransitionedRef.current[phaseIdx]) {
+          hasTransitionedRef.current[phaseIdx] = true;
+          setIsTransitioning(true);
+          setTimeout(() => {
+            setCurrentPhase(phaseIdx + 1);
+            setIsTransitioning(false);
+          }, TIMING.PHASE_TRANSITION);
         }
+      } else {
+        setTimeout(completeShowcase, TIMING.COMPLETE_DELAY);
       }
-
-      return newCompleted;
-    });
+    }
   }, [completeShowcase]);
 
   return (

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useInViewAnimation } from './useInViewAnimation';
 
 const comparisons = [
   { before: '수기로 20장 작성', after: '파일 올리면 자동 완성' },
@@ -9,26 +9,10 @@ const comparisons = [
 ];
 
 export default function BeforeAfterSection() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
+  const { ref, visible } = useInViewAnimation();
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-black/[0.02] py-24 md:py-32">
+    <section ref={ref} className="relative overflow-hidden bg-black/[0.02] py-24 md:py-32">
       <div className="dot-pattern pointer-events-none absolute inset-0 opacity-30" />
       <div className="relative mx-auto max-w-4xl px-6">
         <h2 className="mb-4 text-center text-3xl font-bold text-black md:text-4xl">
