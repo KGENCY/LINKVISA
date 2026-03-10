@@ -7,9 +7,16 @@ interface ModalOverlayProps {
   onClose: () => void;
   children: React.ReactNode;
   title?: string;
+  size?: 'md' | 'lg' | 'xl';
 }
 
-export default function ModalOverlay({ isOpen, onClose, children, title }: ModalOverlayProps) {
+const sizeClasses: Record<string, string> = {
+  md: 'max-w-lg',
+  lg: 'max-w-2xl',
+  xl: 'max-w-3xl',
+};
+
+export default function ModalOverlay({ isOpen, onClose, children, title, size = 'md' }: ModalOverlayProps) {
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -33,7 +40,7 @@ export default function ModalOverlay({ isOpen, onClose, children, title }: Modal
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative w-full max-w-lg rounded-2xl bg-white p-8 shadow-xl mx-4">
+      <div className={`relative w-full ${sizeClasses[size]} rounded-2xl bg-white p-8 shadow-xl mx-4`}>
         {title && (
           <h2 className="mb-6 text-xl font-bold">{title}</h2>
         )}

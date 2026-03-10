@@ -13,7 +13,7 @@ export default function LandingNav() {
             로그인
           </Link>
           <Link
-            href="/cases?newCase=1"
+            href="/cases/new"
             className="cta-btn rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white"
           >
             무료로 시작하기

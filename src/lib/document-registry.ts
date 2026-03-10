@@ -198,15 +198,94 @@ export const documentRegistry: DocumentTypeDef[] = [
   },
 ];
 
-export const visaTypes = [
-  { code: 'E-7', label: '특정활동', desc: '전문인력 취업' },
-  { code: 'E-9', label: '비전문취업', desc: '제조·건설 등' },
-  { code: 'D-10', label: '구직', desc: '구직활동 체류' },
-  { code: 'D-2', label: '유학', desc: '유학 체류' },
+export interface VisaSubtype {
+  code: string;
+  label: string;
+  desc: string;
+}
+
+export interface VisaTypeDef {
+  code: string;
+  label: string;
+  desc: string;
+  subtypes?: VisaSubtype[];
+}
+
+export const visaTypes: VisaTypeDef[] = [
+  {
+    code: 'E-7', label: '특정활동', desc: '전문인력 취업',
+    subtypes: [
+      { code: 'E-7-1', label: '전문인력', desc: '경영·전문직·연구' },
+      { code: 'E-7-2', label: '준전문인력', desc: '사무·서비스직' },
+      { code: 'E-7-3', label: '일반기능인력', desc: '기능직·기술직' },
+      { code: 'E-7-4', label: '숙련기능인력', desc: '점수제 (제조·건설·농업)' },
+    ],
+  },
+  {
+    code: 'E-9', label: '비전문취업', desc: '제조·건설·농축산',
+    subtypes: [
+      { code: 'E-9-1', label: '제조업', desc: '' },
+      { code: 'E-9-2', label: '건설업', desc: '' },
+      { code: 'E-9-3', label: '농업', desc: '' },
+      { code: 'E-9-4', label: '어업', desc: '' },
+      { code: 'E-9-5', label: '서비스업', desc: '' },
+    ],
+  },
+  {
+    code: 'D-2', label: '유학', desc: '대학·대학원',
+    subtypes: [
+      { code: 'D-2-1', label: '전문학사', desc: '전문대' },
+      { code: 'D-2-2', label: '학사', desc: '대학교' },
+      { code: 'D-2-3', label: '석사', desc: '대학원' },
+      { code: 'D-2-4', label: '박사', desc: '대학원' },
+      { code: 'D-2-6', label: '교환학생', desc: '' },
+      { code: 'D-2-7', label: '정부초청', desc: 'KGSP' },
+    ],
+  },
+  {
+    code: 'D-10', label: '구직', desc: '구직활동·창업준비',
+    subtypes: [
+      { code: 'D-10-1', label: '구직', desc: '일반 구직활동' },
+      { code: 'D-10-2', label: '창업준비', desc: '기술창업 준비' },
+    ],
+  },
+  { code: 'F-2', label: '거주', desc: '장기거주',
+    subtypes: [
+      { code: 'F-2-1', label: '일반거주', desc: '' },
+      { code: 'F-2-7', label: '점수제', desc: '우수인재 점수제' },
+      { code: 'F-2-99', label: '기타거주', desc: '' },
+    ],
+  },
   { code: 'F-6', label: '결혼이민', desc: '배우자 초청' },
-  { code: 'F-2', label: '거주', desc: '장기거주 자격' },
-  { code: 'H-2', label: '방문취업', desc: '동포 취업' },
+  {
+    code: 'H-2', label: '방문취업', desc: '동포 취업',
+    subtypes: [
+      { code: 'H-2-1', label: '연고방문', desc: '장기체류자 가족' },
+      { code: 'H-2-5', label: '방문취업', desc: '일반 동포' },
+    ],
+  },
 ];
+
+export const applicationTypes = [
+  { id: '외국인등록', label: '외국인 등록' },
+  { id: '등록증재발급', label: '등록증 재발급' },
+  { id: '체류기간연장허가', label: '체류기간 연장허가' },
+  { id: '체류자격변경허가', label: '체류자격 변경허가' },
+  { id: '체류자격부여', label: '체류자격 부여' },
+  { id: '근무처변경추가', label: '근무처 변경·추가허가/신고' },
+  { id: '체류지변경신고', label: '체류지 변경신고' },
+  { id: '등록사항변경신고', label: '등록사항 변경신고' },
+] as const;
+
+export const visaEntityConfig: Record<string, { label: string; placeholder: string } | null> = {
+  'E-7': { label: '회사명을 입력해 주세요', placeholder: '예: (주)링크비자' },
+  'E-9': { label: '회사명을 입력해 주세요', placeholder: '예: (주)링크비자' },
+  'H-2': { label: '회사명을 입력해 주세요', placeholder: '예: (주)링크비자' },
+  'D-2': { label: '학교명을 입력해 주세요', placeholder: '예: 서울대학교' },
+  'F-6': { label: '배우자 이름을 입력해 주세요', placeholder: '예: 김영희' },
+  'D-10': null,
+  'F-2': null,
+};
 
 export function getDocumentsForVisa(visaCode: string): DocumentTypeDef[] {
   return documentRegistry.filter((d) => d.requiredForVisas.includes(visaCode));

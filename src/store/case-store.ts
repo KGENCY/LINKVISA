@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import type { Case, CaseDocument, CaseStatus, DocumentTypeDef, FileHandle } from '@/types/case';
+import type { ApplicationType, Case, CaseDocument, CaseStatus, DocumentTypeDef, FileHandle } from '@/types/case';
 import { getDocumentsForVisa } from '@/lib/document-registry';
 import { getDefaultValues } from '@/lib/manual-field-registry';
 import { idbStorage } from '@/lib/idb-storage';
@@ -12,7 +12,7 @@ interface CaseStore {
   openNewCaseModal: () => void;
   closeNewCaseModal: () => void;
 
-  createCase: (foreignerName: string, companyName: string, visaType: string) => string;
+  createCase: (foreignerName: string, companyName: string, visaType: string, applicationType?: ApplicationType) => string;
   getCase: (id: string) => Case | undefined;
   updateCaseStatus: (id: string, status: CaseStatus) => void;
 
@@ -36,7 +36,7 @@ export const useCaseStore = create<CaseStore>()(
       openNewCaseModal: () => set({ isNewCaseModalOpen: true }),
       closeNewCaseModal: () => set({ isNewCaseModalOpen: false }),
 
-      createCase: (foreignerName, companyName, visaType) => {
+      createCase: (foreignerName, companyName, visaType, applicationType?) => {
         const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
         const docs = getDocumentsForVisa(visaType);
         const documents: CaseDocument[] = docs.map((d) => ({
@@ -50,6 +50,7 @@ export const useCaseStore = create<CaseStore>()(
           foreignerName,
           companyName,
           visaType,
+          applicationType,
           status: 'documents-pending',
           documents,
           manualFields: getDefaultValues(visaType),

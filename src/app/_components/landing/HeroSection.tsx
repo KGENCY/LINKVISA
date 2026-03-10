@@ -26,7 +26,7 @@ export default function HeroSection() {
 
             <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row md:items-start">
               <Link
-                href="/cases?newCase=1"
+                href="/cases/new"
                 className="cta-btn inline-flex items-center justify-center rounded-2xl bg-primary px-10 py-4 text-lg font-semibold text-white shadow-lg shadow-primary/20"
               >
                 무료로 시작하기

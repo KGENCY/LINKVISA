@@ -25,7 +25,7 @@ export default function CTASection() {
           지금 시작하세요
         </h2>
         <Link
-          href="/cases?newCase=1"
+          href="/cases/new"
           className="cta-btn inline-flex items-center justify-center gap-2 rounded-2xl bg-primary px-10 py-4 text-lg font-semibold text-white"
         >
           무료로 시작하기
