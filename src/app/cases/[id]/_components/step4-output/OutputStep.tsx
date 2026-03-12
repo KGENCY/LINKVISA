@@ -12,12 +12,52 @@ interface OutputStepProps {
   onPrev: () => void;
 }
 
+const EXAMPLE_GENERATED: { docType: DocumentTypeDef; caseDoc: CaseDocument } = {
+  docType: {
+    id: 'unified_application',
+    label: '통합신청서',
+    category: 'generated',
+    source: 'form-generate',
+    step: 'generate',
+    requiredForVisas: ['E-7'],
+  },
+  caseDoc: {
+    id: 'example-unified',
+    typeId: 'unified_application',
+    status: 'complete',
+    ocrResult: {
+      '신청종류': '사증발급인정(E-7)',
+      '성명(영문)': 'NGUYEN VAN A',
+      '성별': '남',
+      '생년월일': '1990-05-12',
+      '국적': '베트남',
+      '여권번호': 'C1234567',
+      '여권만료일': '2028-03-15',
+      '체류자격': 'E-7(특정활동)',
+      '체류기간': '2년',
+      '입국예정일': '2024-04-01',
+      '입국목적': '취업(소프트웨어 개발)',
+      '체류예정지': '서울특별시 강남구 테헤란로 123',
+      '초청기관명': '(주)링크비자',
+      '사업자등록번호': '123-45-67890',
+      '대표자': '김대표',
+      '소재지': '서울특별시 강남구 테헤란로 123',
+      '업종': '소프트웨어 개발',
+      '연락처': '02-1234-5678',
+      '직위': '소프트웨어 엔지니어',
+      '급여': '월 4,000,000원',
+    },
+  },
+};
+
 export default function OutputStep({ caseData, onPrev }: OutputStepProps) {
   const docsWithType = resolveDocsWithType(caseData);
 
-  const generatedDocs = docsWithType.filter(
+  const realGeneratedDocs = docsWithType.filter(
     (d) => d.docType.source === 'form-generate' || d.docType.source === 'ai-generate'
   );
+  const generatedDocs =
+    realGeneratedDocs.length > 0 ? realGeneratedDocs : [EXAMPLE_GENERATED];
   const uploadedDocs = docsWithType.filter(
     (d) => d.docType.source === 'upload' || d.docType.source === 'ocr'
   );
@@ -48,7 +88,7 @@ export default function OutputStep({ caseData, onPrev }: OutputStepProps) {
               : 'text-black/40 hover:text-black/60'
           }`}
         >
-          작성 서류
+          작성된 서류
           <span
             className={`ml-2 inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-xs font-bold ${
               activeTab === 'generated'
@@ -80,7 +120,7 @@ export default function OutputStep({ caseData, onPrev }: OutputStepProps) {
         </button>
       </div>
 
-      {/* 작성 서류 탭 */}
+      {/* 작성된 서류 탭 */}
       {activeTab === 'generated' && (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {generatedDocs.map(({ caseDoc, docType }, i) => (
