@@ -40,11 +40,8 @@ export default function StepVisaType({ value, onSelect }: StepVisaTypeProps) {
   return (
     <div>
       <h1 className="text-2xl font-bold text-black/90">
-        비자 유형을 선택해 주세요
+        희망하는 비자를 선택해 주세요
       </h1>
-      <p className="mt-2 text-base leading-relaxed text-black/45">
-        대분류를 먼저 선택하면 세부 유형이 나타납니다
-      </p>
 
       {/* 대분류 */}
       <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
