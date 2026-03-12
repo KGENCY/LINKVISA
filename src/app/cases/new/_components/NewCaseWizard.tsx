@@ -22,10 +22,6 @@ function needsEntityStep(visaCode: string): boolean {
   return visaEntityConfig[base] !== null && visaEntityConfig[base] !== undefined;
 }
 
-function isD2Visa(visaCode: string): boolean {
-  return getBaseVisaCode(visaCode) === 'D-2';
-}
-
 export default function NewCaseWizard() {
   const router = useRouter();
   const createCase = useCaseStore((s) => s.createCase);
@@ -37,11 +33,7 @@ export default function NewCaseWizard() {
   const [foreignerName, setForeignerName] = useState('');
   const [entityName, setEntityName] = useState('');
 
-  // D-2: 3단계 (신청유형 → 비자 → 학교명)
-  // Entity 있는 비자: 4단계 (신청유형 → 비자 → 외국인명 → 사업체/학교명)
-  // Entity 없는 비자: 3단계 (신청유형 → 비자 → 외국인명)
-  const isD2 = visaType ? isD2Visa(visaType) : false;
-  const totalSteps = isD2 ? 3 : (visaType && needsEntityStep(visaType) ? 4 : 3);
+  const totalSteps = visaType && needsEntityStep(visaType) ? 4 : 3;
 
   const goForward = useCallback(() => {
     setDirection('forward');
@@ -63,19 +55,11 @@ export default function NewCaseWizard() {
     setTimeout(() => goForward(), 300);
   }, [goForward]);
 
-  // D-2: 학교명 입력 후 바로 케이스 생성 (외국인명은 학생이 링크로 입력)
-  const handleD2CreateCase = useCallback(() => {
-    if (!entityName.trim() || !visaType) return;
-
-    const baseVisa = getBaseVisaCode(visaType);
-    const id = createCase('', entityName.trim(), baseVisa, applicationType ?? undefined);
-    router.push(`/cases/${id}`);
-  }, [entityName, visaType, applicationType, createCase, router]);
-
   const handleCreateCase = useCallback(() => {
     if (!foreignerName.trim() || !visaType) return;
 
     const baseVisa = getBaseVisaCode(visaType);
+    // For document registry matching, use the base visa code
     const companyName = entityName.trim() || '';
     const id = createCase(foreignerName.trim(), companyName, baseVisa, applicationType ?? undefined);
     router.push(`/cases/${id}`);
@@ -102,20 +86,7 @@ export default function NewCaseWizard() {
       {step === 2 && (
         <StepVisaType value={visaType} onSelect={handleVisaSelect} />
       )}
-
-      {/* D-2: 3단계에서 학교명 입력 후 바로 생성 */}
-      {step === 3 && isD2 && entityConfig && (
-        <StepEntityName
-          label={entityConfig.label}
-          placeholder={entityConfig.placeholder}
-          value={entityName}
-          onChange={setEntityName}
-          onSubmit={handleD2CreateCase}
-        />
-      )}
-
-      {/* 일반 비자: 3단계 외국인명 */}
-      {step === 3 && !isD2 && (
+      {step === 3 && (
         <StepForeignerName
           value={foreignerName}
           onChange={setForeignerName}
@@ -123,9 +94,7 @@ export default function NewCaseWizard() {
           onSubmit={handleNameNext}
         />
       )}
-
-      {/* 일반 비자: 4단계 사업체/배우자명 */}
-      {step === 4 && !isD2 && entityConfig && (
+      {step === 4 && entityConfig && (
         <StepEntityName
           label={entityConfig.label}
           placeholder={entityConfig.placeholder}

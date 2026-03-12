@@ -51,34 +51,14 @@ export default function CaseCard({ caseData }: { caseData: Case }) {
       </button>
 
       <div className="text-[30px] font-bold tracking-tight text-black/85 mb-2 pr-8">
-        {caseData.visaType === 'D-2' ? caseData.companyName : caseData.foreignerName}
+        {caseData.foreignerName}
       </div>
 
-      <div className="flex items-center gap-2.5 text-[20px] text-black/45 mb-4">
-        {caseData.visaType === 'D-2' ? (
-          <span className="text-primary-dark/70 font-medium">D-2 유학</span>
-        ) : (
-          <>
-            <span>{caseData.companyName}</span>
-            <span className="text-black/15">|</span>
-            <span className="text-primary-dark/70 font-medium">{caseData.visaType}</span>
-          </>
-        )}
+      <div className="flex items-center gap-2.5 text-[20px] text-black/45 mb-6">
+        <span>{caseData.companyName}</span>
+        <span className="text-black/15">|</span>
+        <span className="text-primary-dark/70 font-medium">{caseData.visaType}</span>
       </div>
-
-      {/* D-2 학생 제출 상태 */}
-      {caseData.visaType === 'D-2' && (
-        <div className={`mb-4 flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
-          caseData.studentSubmission
-            ? 'bg-green-50 text-green-600'
-            : 'bg-amber-50 text-amber-600'
-        }`}>
-          <div className={`h-2 w-2 rounded-full ${
-            caseData.studentSubmission ? 'bg-green-500' : 'bg-amber-400'
-          }`} />
-          {caseData.studentSubmission ? '학생 서류 제출 완료' : '학생 제출 대기 중'}
-        </div>
-      )}
 
       {/* 4-step progress */}
       <div className="flex items-center gap-1.5">

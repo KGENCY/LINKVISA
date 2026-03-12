@@ -4,7 +4,6 @@ import { useCallback, useState } from 'react';
 import { useCaseStore } from '@/store/case-store';
 import { resolveDocsWithType } from '@/lib/document-registry';
 import { readFileAsDataUrl, formatFileSize } from '@/lib/file-utils';
-import { D2_STUDENT_DOC_IDS } from '@/lib/document-registry';
 import type { Case, DocWithType, DocumentTypeDef, CaseDocument } from '@/types/case';
 
 interface UploadStepProps {
@@ -226,15 +225,7 @@ export default function UploadStep({ caseData, onNext }: UploadStepProps) {
 
   const docsWithType = resolveDocsWithType(caseData).filter((d) => d.docType.source === 'upload');
 
-  const isD2 = caseData.visaType === 'D-2';
-
-  // D-2: 학생이 제출하는 서류는 학생 제출 영역으로 분리
-  const foreignerDocs = isD2
-    ? docsWithType.filter((d) => d.docType.category === 'foreigner' && !D2_STUDENT_DOC_IDS.includes(d.docType.id))
-    : docsWithType.filter((d) => d.docType.category === 'foreigner');
-  const studentDocs = isD2
-    ? docsWithType.filter((d) => D2_STUDENT_DOC_IDS.includes(d.docType.id))
-    : [];
+  const foreignerDocs = docsWithType.filter((d) => d.docType.category === 'foreigner');
   const companyDocs = docsWithType.filter((d) => d.docType.category === 'company');
 
   const doneUpload = docsWithType.filter((d) => d.caseDoc.file).length;
@@ -311,97 +302,34 @@ export default function UploadStep({ caseData, onNext }: UploadStepProps) {
       )}
 
       {/* Two column upload */}
-      <div className={`grid gap-6 ${isD2 ? '' : 'md:grid-cols-2'}`}>
-        {/* D-2: 학생 제출 서류 (학생 링크로 자동 수집) */}
-        {isD2 && studentDocs.length > 0 && (
-          <div className="rounded-xl border border-black/5 bg-white shadow-sm">
-            <div className="flex w-full items-center gap-2.5 p-5">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
-                </svg>
-              </div>
-              <h3 className="text-[15px] font-bold text-black/70">학생 제출 서류</h3>
-              <span className="ml-auto mr-2 text-sm text-black/30">
-                {studentDocs.filter((d) => d.caseDoc.file).length}/{studentDocs.length}
-              </span>
-            </div>
-            <div className="space-y-3 px-5 pb-5">
-              {studentDocs.map(({ caseDoc, docType }) => (
-                <div key={caseDoc.id} className={`rounded-xl border p-4 ${
-                  caseDoc.file
-                    ? 'border-green-200 bg-green-50/50'
-                    : 'border-black/8 bg-black/[0.02]'
-                }`}>
-                  <div className="flex items-center gap-3">
-                    <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
-                      caseDoc.file ? 'bg-green-100 text-green-600' : 'bg-black/5 text-black/25'
-                    }`}>
-                      {caseDoc.file ? (
-                        <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                        </svg>
-                      ) : (
-                        <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                        </svg>
-                      )}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="text-[15px] font-semibold text-black/80">{docType.label}</div>
-                      <div className="text-sm text-black/35">
-                        {caseDoc.file ? `${caseDoc.file.name} (${formatFileSize(caseDoc.file.size)})` : '학생 제출 대기'}
-                      </div>
-                    </div>
-                    {caseDoc.file && (
-                      <span className="rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-600">제출됨</span>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+      <div className="grid gap-6 md:grid-cols-2">
+        <CollapsibleSection
+          title="외국인 서류"
+          icon={
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0" />
+            </svg>
+          }
+          iconBg="bg-blue-50"
+          iconColor="text-blue-500"
+          docs={foreignerDocs}
+          caseId={caseData.id}
+          onAddCustom={() => setAddModalCategory('foreigner')}
+        />
 
-        {/* 학교 제출 서류 (행정사가 업로드) */}
-        {foreignerDocs.length > 0 && (
-          <CollapsibleSection
-            title={isD2 ? '학교 제출 서류' : '외국인 서류'}
-            icon={
-              isD2 ? (
-                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342" />
-                </svg>
-              ) : (
-                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0" />
-                </svg>
-              )
-            }
-            iconBg={isD2 ? 'bg-emerald-50' : 'bg-blue-50'}
-            iconColor={isD2 ? 'text-emerald-500' : 'text-blue-500'}
-            docs={foreignerDocs}
-            caseId={caseData.id}
-            onAddCustom={() => setAddModalCategory('foreigner')}
-          />
-        )}
-
-        {/* 사업체 서류 (D-2가 아닌 경우만) */}
-        {!isD2 && companyDocs.length > 0 && (
-          <CollapsibleSection
-            title="사업체 서류"
-            icon={
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 21h19.5M3.75 3v18m16.5-18v18M5.25 3h13.5M5.25 21V10.5m0 0h4.5m-4.5 0V3m13.5 7.5V3m0 7.5h-4.5m4.5 0V21" />
-              </svg>
-            }
-            iconBg="bg-emerald-50"
-            iconColor="text-emerald-500"
-            docs={companyDocs}
-            caseId={caseData.id}
-            onAddCustom={() => setAddModalCategory('company')}
-          />
-        )}
+        <CollapsibleSection
+          title="사업체 서류"
+          icon={
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 21h19.5M3.75 3v18m16.5-18v18M5.25 3h13.5M5.25 21V10.5m0 0h4.5m-4.5 0V3m13.5 7.5V3m0 7.5h-4.5m4.5 0V21" />
+            </svg>
+          }
+          iconBg="bg-emerald-50"
+          iconColor="text-emerald-500"
+          docs={companyDocs}
+          caseId={caseData.id}
+          onAddCustom={() => setAddModalCategory('company')}
+        />
       </div>
 
       {/* Add document modal */}

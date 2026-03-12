@@ -74,37 +74,13 @@ export const documentRegistry: DocumentTypeDef[] = [
 
   /* ── 사업체 서류 (업로드) ── */
   {
-    id: 'id_photo',
-    label: '증명사진 (3.5x4.5)',
-    category: 'foreigner',
-    source: 'upload',
-    step: 'upload',
-    requiredForVisas: ['D-2'],
-  },
-  {
-    id: 'financial_proof',
-    label: '재정입증서류 (잔고증명 등)',
-    category: 'foreigner',
-    source: 'upload',
-    step: 'upload',
-    requiredForVisas: ['D-2'],
-  },
-  {
-    id: 'health_cert',
-    label: '건강진단서',
-    category: 'foreigner',
-    source: 'upload',
-    step: 'upload',
-    requiredForVisas: ['D-2'],
-  },
-  {
     id: 'business_reg',
     label: '사업자등록증',
     category: 'company',
     source: 'upload',
     step: 'ocr',
     ocrFields: ['상호', '대표자', '사업자등록번호', '사업장소재지', '업태', '종목'],
-    requiredForVisas: ['E-7', 'E-9', 'D-10', 'F-6', 'F-2', 'H-2'],
+    requiredForVisas: ALL_VISAS,
   },
   {
     id: 'corp_registry',
@@ -311,40 +287,8 @@ export const visaEntityConfig: Record<string, { label: string; placeholder: stri
   'F-2': null,
 };
 
-// D-2 학생이 직접 제출해야 하는 서류 ID 목록
-export const D2_STUDENT_DOC_IDS = [
-  'passport',
-  'id_photo',
-  'transcript',
-  'financial_proof',
-  'health_cert',
-];
-
-export interface StudentFieldDef {
-  id: string;
-  label: string;
-  placeholder: string;
-  type: 'text' | 'date' | 'tel' | 'email';
-  required: boolean;
-}
-
-export const D2_STUDENT_FIELDS: StudentFieldDef[] = [
-  { id: 'student_name_en', label: 'Full Name (English)', placeholder: 'e.g. NGUYEN VAN A', type: 'text', required: true },
-  { id: 'student_name_kr', label: '한국어 이름 (있는 경우)', placeholder: '예: 응우옌반아', type: 'text', required: false },
-  { id: 'student_birth', label: '생년월일', placeholder: '', type: 'date', required: true },
-  { id: 'student_nationality', label: '국적', placeholder: 'e.g. Vietnam', type: 'text', required: true },
-  { id: 'student_phone', label: '연락처', placeholder: '010-0000-0000', type: 'tel', required: true },
-  { id: 'student_email', label: '이메일', placeholder: 'email@example.com', type: 'email', required: true },
-  { id: 'student_passport_no', label: '여권번호', placeholder: 'e.g. M12345678', type: 'text', required: true },
-  { id: 'student_address_kr', label: '국내 거주지 주소', placeholder: '서울시 관악구 ...', type: 'text', required: false },
-];
-
 export function getDocumentsForVisa(visaCode: string): DocumentTypeDef[] {
   return documentRegistry.filter((d) => d.requiredForVisas.includes(visaCode));
-}
-
-export function getStudentDocuments(): DocumentTypeDef[] {
-  return documentRegistry.filter((d) => D2_STUDENT_DOC_IDS.includes(d.id));
 }
 
 export function resolveDocsWithType(caseData: Case): DocWithType[] {
