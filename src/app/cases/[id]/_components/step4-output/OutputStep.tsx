@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { resolveDocsWithType } from '@/lib/document-registry';
 import type { Case, CaseDocument, DocumentTypeDef } from '@/types/case';
 import GeneratedDocCard from './GeneratedDocCard';
-import DocumentInspectModal from './DocumentInspectModal';
-import UploadedDocsChecklist from './UploadedDocsChecklist';
+import DocumentEditModal from './DocumentEditModal';
+import UploadedDocCard from './UploadedDocCard';
 
 interface OutputStepProps {
   caseData: Case;
@@ -22,26 +22,66 @@ export default function OutputStep({ caseData, onPrev }: OutputStepProps) {
     (d) => d.docType.source === 'upload' || d.docType.source === 'ocr'
   );
 
-  const [inspectDoc, setInspectDoc] = useState<{ docType: DocumentTypeDef; caseDoc: CaseDocument } | null>(null);
+  const [activeTab, setActiveTab] = useState<'generated' | 'uploaded'>('generated');
+  const [editDoc, setEditDoc] = useState<{
+    docType: DocumentTypeDef;
+    caseDoc: CaseDocument;
+  } | null>(null);
 
   return (
     <div>
-      {/* A. 페이지 헤더 */}
-      <div className="mb-6 flex items-center justify-between">
-        <div>
-          <h2 className="text-2xl font-bold text-black/85">공문서 완성</h2>
-          <p className="mt-1 text-sm text-black/40">
-            작성된 서류를 확인하고 다운로드하세요
-          </p>
-        </div>
+      {/* 헤더 */}
+      <div className="mb-8 flex items-center gap-3">
+        <h2 className="text-2xl font-bold text-black/85">공문서 완성</h2>
         <span className="rounded-full bg-green-50 px-3 py-1 text-sm font-semibold text-green-600">
-          {generatedDocs.length}건 완성
+          {generatedDocs.length}건 작성 완료
         </span>
       </div>
 
-      {/* B. 작성 완료 서류 (메인 영역) */}
-      <div className="mb-8">
-        <h3 className="mb-4 text-base font-bold text-black/70">작성 완료된 서류</h3>
+      {/* 탭 */}
+      <div className="mb-6 flex rounded-2xl bg-black/[0.03] p-1">
+        <button
+          onClick={() => setActiveTab('generated')}
+          className={`flex-1 rounded-xl px-5 py-3 text-[15px] font-semibold transition-all ${
+            activeTab === 'generated'
+              ? 'bg-white text-black/85 shadow-sm'
+              : 'text-black/40 hover:text-black/60'
+          }`}
+        >
+          작성 서류
+          <span
+            className={`ml-2 inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-xs font-bold ${
+              activeTab === 'generated'
+                ? 'bg-primary/10 text-primary'
+                : 'bg-black/5 text-black/30'
+            }`}
+          >
+            {generatedDocs.length}
+          </span>
+        </button>
+        <button
+          onClick={() => setActiveTab('uploaded')}
+          className={`flex-1 rounded-xl px-5 py-3 text-[15px] font-semibold transition-all ${
+            activeTab === 'uploaded'
+              ? 'bg-white text-black/85 shadow-sm'
+              : 'text-black/40 hover:text-black/60'
+          }`}
+        >
+          제출 서류
+          <span
+            className={`ml-2 inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-xs font-bold ${
+              activeTab === 'uploaded'
+                ? 'bg-primary/10 text-primary'
+                : 'bg-black/5 text-black/30'
+            }`}
+          >
+            {uploadedDocs.length}
+          </span>
+        </button>
+      </div>
+
+      {/* 작성 서류 탭 */}
+      {activeTab === 'generated' && (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {generatedDocs.map(({ caseDoc, docType }, i) => (
             <GeneratedDocCard
@@ -49,24 +89,31 @@ export default function OutputStep({ caseData, onPrev }: OutputStepProps) {
               docType={docType}
               caseDoc={caseDoc}
               index={i}
-              onInspect={() => setInspectDoc({ docType, caseDoc })}
+              onInspect={() => setEditDoc({ docType, caseDoc })}
             />
           ))}
         </div>
-      </div>
+      )}
 
-      {/* C. 제출 서류 목록 */}
-      {uploadedDocs.length > 0 && (
-        <div className="mb-8">
-          <UploadedDocsChecklist docs={uploadedDocs} />
+      {/* 제출 서류 탭 */}
+      {activeTab === 'uploaded' && (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {uploadedDocs.map(({ caseDoc, docType }, i) => (
+            <UploadedDocCard
+              key={caseDoc.id}
+              docType={docType}
+              caseDoc={caseDoc}
+              index={i}
+            />
+          ))}
         </div>
       )}
 
-      {/* D. 하단 액션 바 */}
-      <div className="flex items-center justify-between">
+      {/* 하단 액션 바 */}
+      <div className="mt-10 flex items-center justify-between">
         <button
           onClick={onPrev}
-          className="rounded-xl border border-black/10 px-6 py-3 text-sm font-medium text-black/50 hover:bg-black/3"
+          className="rounded-xl border border-black/10 px-6 py-3 text-sm font-medium text-black/50 hover:bg-black/[0.03]"
         >
           ← 추가 정보 입력
         </button>
@@ -75,12 +122,13 @@ export default function OutputStep({ caseData, onPrev }: OutputStepProps) {
         </button>
       </div>
 
-      {/* 검수 모달 */}
-      <DocumentInspectModal
-        isOpen={!!inspectDoc}
-        onClose={() => setInspectDoc(null)}
-        docType={inspectDoc?.docType ?? null}
-        caseDoc={inspectDoc?.caseDoc ?? null}
+      {/* 수정/확인 모달 */}
+      <DocumentEditModal
+        isOpen={!!editDoc}
+        onClose={() => setEditDoc(null)}
+        docType={editDoc?.docType ?? null}
+        caseDoc={editDoc?.caseDoc ?? null}
+        caseId={caseData.id}
       />
     </div>
   );
