@@ -7,7 +7,7 @@ export default function LandingNav() {
         <span className="text-xl font-bold text-primary">LinkVisa</span>
         <div className="flex items-center gap-4">
           <Link
-            href="/cases"
+            href="/cases/new"
             className="text-sm font-medium text-black/60 transition-colors hover:text-black"
           >
             로그인
