@@ -11,9 +11,14 @@ export default function HeroSection() {
       <div className="pointer-events-none absolute -bottom-20 -left-20 h-60 w-60 rounded-full bg-primary/[0.03]" />
 
       <div className="relative mx-auto flex h-full max-w-7xl items-center px-6">
-        <div className="grid w-full grid-cols-1 items-center gap-8 md:grid-cols-[1fr_1.1fr] md:gap-12">
-          {/* Left */}
-          <div className="text-center md:pl-16 md:text-left">
+        <div className="grid w-full grid-cols-1 items-center gap-8 md:grid-cols-[1.1fr_1fr] md:gap-12">
+          {/* Left: 애니메이션 */}
+          <div className="relative order-2 md:order-1">
+            <HeroDemo />
+          </div>
+
+          {/* Right: 텍스트 */}
+          <div className="order-1 text-center md:order-2 md:pr-16 md:text-left">
             <h1 className="text-[32px] font-extrabold leading-[1.3] tracking-tight text-black md:text-[42px]">
               반복되는 비자 서류 업무,<br />
               <span className="text-primary">링크비자</span>가 처리할게요!
@@ -32,11 +37,6 @@ export default function HeroSection() {
                 무료로 시작하기
               </Link>
             </div>
-          </div>
-
-          {/* Right */}
-          <div className="relative">
-            <HeroDemo />
           </div>
         </div>
       </div>
