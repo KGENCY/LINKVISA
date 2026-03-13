@@ -129,7 +129,13 @@ function DocumentSlot({
           )}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="text-[17px] font-semibold text-black/85">{docType.label}</div>
+          <div className="text-[17px] font-semibold text-black/85 leading-snug">
+            {(() => {
+              const m = docType.label.match(/^(.+?)\s*(\(.+\))$/);
+              if (m) return <>{m[1]}<br /><span className="text-[15px] font-medium text-black/45">{m[2]}</span></>;
+              return docType.label;
+            })()}
+          </div>
           {hasFile && caseDoc.file && (
             <div className="text-sm text-primary/70">
               {caseDoc.file.name} ({formatFileSize(caseDoc.file.size)})
@@ -157,7 +163,7 @@ function DocumentSlot({
   );
 }
 
-function CollapsibleSection({
+function ProviderColumn({
   title,
   icon,
   iconBg,
@@ -165,7 +171,6 @@ function CollapsibleSection({
   docs,
   caseId,
   onAddCustom,
-  defaultOpen = true,
 }: {
   title: string;
   icon: React.ReactNode;
@@ -174,51 +179,37 @@ function CollapsibleSection({
   docs: DocWithType[];
   caseId: string;
   onAddCustom: () => void;
-  defaultOpen?: boolean;
 }) {
-  const [isOpen, setIsOpen] = useState(defaultOpen);
   const doneCount = docs.filter((d) => d.caseDoc.file).length;
 
   return (
-    <div className="rounded-xl border border-black/5 bg-white shadow-sm">
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex w-full items-center gap-2.5 p-5 text-left"
-      >
+    <div className="flex h-full flex-col rounded-2xl border border-black/5 bg-white shadow-sm">
+      {/* Header */}
+      <div className="flex items-center gap-2.5 border-b border-black/5 px-5 py-4">
         <div className={`flex h-7 w-7 items-center justify-center rounded-lg ${iconBg} ${iconColor}`}>
           {icon}
         </div>
         <h3 className="text-[15px] font-bold text-black/70">{title}</h3>
-        <span className="ml-auto mr-2 text-sm text-black/30">
+        <span className="ml-auto text-sm font-medium text-black/30">
           {doneCount}/{docs.length}
         </span>
-        <svg
-          className={`h-4 w-4 text-black/30 transition-transform ${isOpen ? 'rotate-180' : ''}`}
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          strokeWidth={2}
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-        </svg>
-      </button>
+      </div>
 
-      {isOpen && (
-        <div className="space-y-3 px-5 pb-5">
-          {docs.map(({ caseDoc, docType }) => (
-            <DocumentSlot key={caseDoc.id} docType={docType} caseDoc={caseDoc} caseId={caseId} />
-          ))}
-          <button
-            onClick={onAddCustom}
-            className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-black/8 py-3 text-[14px] font-medium text-black/30 hover:border-primary/30 hover:text-primary/60 transition-all"
-          >
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-            </svg>
-            서류 직접 추가
-          </button>
-        </div>
-      )}
+      {/* Document list */}
+      <div className="flex flex-1 flex-col gap-3 p-4">
+        {docs.map(({ caseDoc, docType }) => (
+          <DocumentSlot key={caseDoc.id} docType={docType} caseDoc={caseDoc} caseId={caseId} />
+        ))}
+        <button
+          onClick={onAddCustom}
+          className="mt-auto flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-black/8 py-3 text-[14px] font-medium text-black/30 hover:border-primary/30 hover:text-primary/60 transition-all"
+        >
+          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          서류 직접 추가
+        </button>
+      </div>
     </div>
   );
 }
@@ -428,55 +419,67 @@ export default function UploadStep({ caseData, onNext }: UploadStepProps) {
         </div>
       )}
 
-      {/* Provider-based document groups */}
-      <div className="space-y-4">
-        {/* D-2: 학생 제출 서류 */}
-        {isD2 && studentDocs.length > 0 && (
+      {/* D-2: 학생 제출 서류 (full width) */}
+      {isD2 && studentDocs.length > 0 && (
+        <div className="mb-4">
           <StudentDocSection docs={studentDocs} caseId={caseData.id} />
-        )}
+        </div>
+      )}
 
-        {/* Provider별 서류 그룹 */}
-        {providerGroups.map(({ provider, docs }) => {
-          if (docs.length === 0) return null;
-          const styles = getProviderStyles(provider.color);
-          return (
-            <CollapsibleSection
-              key={provider.id}
-              title={provider.label}
-              icon={<ProviderIcon icon={provider.icon} />}
-              iconBg={styles.iconBg}
-              iconColor={styles.iconColor}
-              docs={docs}
-              caseId={caseData.id}
-              onAddCustom={() => setAddModalProvider(provider)}
-            />
-          );
-        })}
-
-        {/* Provider에 매핑되지 않은 커스텀 서류 */}
-        {unmappedDocs.length > 0 && (
-          <CollapsibleSection
-            title="기타 서류"
-            icon={
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
-              </svg>
-            }
-            iconBg="bg-slate-100"
-            iconColor="text-slate-500"
-            docs={unmappedDocs}
-            caseId={caseData.id}
-            onAddCustom={() => setAddModalProvider(providers[0] ?? {
-              id: 'fallback',
-              label: '기타',
-              icon: 'briefcase' as ProviderIcon,
-              color: 'slate' as const,
-              defaultCategory: 'foreigner' as const,
-              docTypeIds: [],
+      {/* Provider-based document groups — horizontal grid */}
+      {(() => {
+        const activeGroups = providerGroups.filter(({ docs }) => docs.length > 0);
+        const totalColumns = activeGroups.length + (unmappedDocs.length > 0 ? 1 : 0);
+        const gridClass =
+          totalColumns === 1
+            ? 'grid grid-cols-1'
+            : totalColumns === 2
+              ? 'grid grid-cols-1 md:grid-cols-2'
+              : 'grid grid-cols-1 md:grid-cols-3';
+        return (
+          <div className={`${gridClass} gap-4 items-start`}>
+            {activeGroups.map(({ provider, docs }) => {
+              const styles = getProviderStyles(provider.color);
+              return (
+                <ProviderColumn
+                  key={provider.id}
+                  title={provider.label}
+                  icon={<ProviderIcon icon={provider.icon} />}
+                  iconBg={styles.iconBg}
+                  iconColor={styles.iconColor}
+                  docs={docs}
+                  caseId={caseData.id}
+                  onAddCustom={() => setAddModalProvider(provider)}
+                />
+              );
             })}
-          />
-        )}
-      </div>
+
+            {/* Provider에 매핑되지 않은 커스텀 서류 */}
+            {unmappedDocs.length > 0 && (
+              <ProviderColumn
+                title="기타 서류"
+                icon={
+                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                  </svg>
+                }
+                iconBg="bg-slate-100"
+                iconColor="text-slate-500"
+                docs={unmappedDocs}
+                caseId={caseData.id}
+                onAddCustom={() => setAddModalProvider(providers[0] ?? {
+                  id: 'fallback',
+                  label: '기타',
+                  icon: 'briefcase' as ProviderIcon,
+                  color: 'slate' as const,
+                  defaultCategory: 'foreigner' as const,
+                  docTypeIds: [],
+                })}
+              />
+            )}
+          </div>
+        );
+      })()}
 
       {/* Add document modal */}
       {addModalProvider && (
