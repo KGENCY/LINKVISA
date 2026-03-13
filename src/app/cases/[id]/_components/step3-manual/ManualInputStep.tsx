@@ -38,7 +38,9 @@ export default function ManualInputStep({ caseData, onNext, onPrev }: ManualInpu
   const requiredFields = fields.filter((f) => f.required);
   const filledRequired = requiredFields.filter((f) => values[f.id]?.trim()).length;
   const totalFilled = fields.filter((f) => values[f.id]?.trim()).length;
-  const canProceed = filledRequired === requiredFields.length;
+  // DEV: 연락처만 입력하면 다음으로 진행 가능 (개발 편의용)
+  const hasPhone = !!(values['applicant_phone_kr']?.trim() || values['guarantor_phone']?.trim());
+  const canProceed = hasPhone || filledRequired === requiredFields.length;
 
   const handleChange = (fieldId: string, value: string) => {
     setManualField(caseData.id, fieldId, value);

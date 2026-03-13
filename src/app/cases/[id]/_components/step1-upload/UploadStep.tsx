@@ -170,7 +170,9 @@ function ProviderColumn({
   iconColor,
   docs,
   caseId,
+  providerId,
   onAddCustom,
+  onCopyLink,
 }: {
   title: string;
   icon: React.ReactNode;
@@ -178,22 +180,73 @@ function ProviderColumn({
   iconColor: string;
   docs: DocWithType[];
   caseId: string;
+  providerId: string;
   onAddCustom: () => void;
+  onCopyLink: (providerId: string) => void;
 }) {
+  const [copied, setCopied] = useState(false);
   const doneCount = docs.filter((d) => d.caseDoc.file).length;
 
+  const handleCopy = () => {
+    onCopyLink(providerId);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const linkUrl = typeof window !== 'undefined'
+    ? `${window.location.origin}/submit/${caseId}/${providerId}`
+    : `/submit/${caseId}/${providerId}`;
+
   return (
-    <div className="flex h-full flex-col rounded-2xl border border-black/5 bg-white shadow-sm">
-      {/* Header */}
-      <div className="flex items-center gap-2.5 border-b border-black/5 px-5 py-4">
-        <div className={`flex h-7 w-7 items-center justify-center rounded-lg ${iconBg} ${iconColor}`}>
-          {icon}
+    <div className="flex h-full flex-col">
+      {/* 요청 링크 복사 카드 */}
+      <div className={`mb-3 flex items-center gap-3 rounded-xl border px-4 py-3 transition-all ${
+        copied
+          ? 'border-green-200 bg-green-50'
+          : 'border-primary/10 bg-primary/[0.02] hover:border-primary/20 hover:bg-primary/[0.04]'
+      }`}>
+        <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
+          copied ? 'bg-green-100 text-green-600' : 'bg-primary/10 text-primary'
+        }`}>
+          {copied ? (
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          ) : (
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+            </svg>
+          )}
         </div>
-        <h3 className="text-[15px] font-bold text-black/70">{title}</h3>
-        <span className="ml-auto text-sm font-medium text-black/30">
-          {doneCount}/{docs.length}
-        </span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[13px] font-medium text-black/60">
+            {linkUrl}
+          </p>
+        </div>
+        <button
+          onClick={handleCopy}
+          className={`shrink-0 rounded-lg px-3 py-1.5 text-[13px] font-semibold transition-all ${
+            copied
+              ? 'bg-green-500 text-white'
+              : 'bg-primary text-white hover:bg-primary-dark'
+          }`}
+        >
+          {copied ? '복사됨' : '링크 복사'}
+        </button>
       </div>
+
+      {/* Card */}
+      <div className="flex flex-1 flex-col rounded-2xl border border-black/5 bg-white shadow-sm">
+        {/* Header */}
+        <div className="flex items-center gap-2.5 border-b border-black/5 px-5 py-4">
+          <div className={`flex h-7 w-7 items-center justify-center rounded-lg ${iconBg} ${iconColor}`}>
+            {icon}
+          </div>
+          <h3 className="text-[15px] font-bold text-black/70">{title}</h3>
+          <span className="ml-auto text-sm font-medium text-black/30">
+            {doneCount}/{docs.length}
+          </span>
+        </div>
 
       {/* Document list */}
       <div className="flex flex-1 flex-col gap-3 p-4">
@@ -209,6 +262,7 @@ function ProviderColumn({
           </svg>
           서류 직접 추가
         </button>
+      </div>
       </div>
     </div>
   );
@@ -315,15 +369,55 @@ function AddDocumentModal({
 const INPUT_CLASS =
   'w-full rounded-lg border border-black/10 bg-white px-4 py-3 text-[15px] text-black/80 placeholder:text-black/25 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors';
 
+function Toast({ message, subMessage, onClose }: { message: string; subMessage?: string; onClose: () => void }) {
+  return (
+    <div
+      className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 animate-[fadeInUp_0.3s_ease-out] rounded-xl bg-black/85 px-5 py-3 shadow-lg"
+      onClick={onClose}
+    >
+      <div className="flex items-center gap-2">
+        <span className="text-[14px]">📋</span>
+        <span className="text-[14px] font-medium text-white">{message}</span>
+      </div>
+      {subMessage && (
+        <p className="mt-1 text-[12px] text-white/60 pl-6">{subMessage}</p>
+      )}
+    </div>
+  );
+}
+
 export default function UploadStep({ caseData, onNext }: UploadStepProps) {
   const setManualField = useCaseStore((s) => s.setManualField);
   const addCustomDocument = useCaseStore((s) => s.addCustomDocument);
 
   const [addModalProvider, setAddModalProvider] = useState<DocumentProvider | null>(null);
+  const [toast, setToast] = useState<{ message: string; subMessage?: string } | null>(null);
+
+  const handleCopyLink = useCallback((providerId: string) => {
+    const baseUrl = typeof window !== 'undefined' ? window.location.origin : '';
+    const link = `${baseUrl}/submit/${caseData.id}/${providerId}`;
+    navigator.clipboard.writeText(link).then(() => {
+      setToast({ message: '서류 요청 링크가 복사되었습니다' });
+      setTimeout(() => setToast(null), 2000);
+    });
+  }, [caseData.id]);
 
   const docsWithType = resolveDocsWithType(caseData).filter((d) => d.docType.source === 'upload');
   const isD2 = caseData.visaType === 'D-2';
   const providers = getProvidersForVisa(caseData.visaType);
+
+  const handleCopyAllLinks = useCallback(() => {
+    const baseUrl = typeof window !== 'undefined' ? window.location.origin : '';
+    const activeProviders = providers.filter((p) => {
+      if (isD2 && p.id === 'd2-student') return false;
+      return p.docTypeIds.some((id) => docsWithType.some((d) => d.docType.id === id));
+    });
+    const links = activeProviders.map((p) => `[${p.label}] ${baseUrl}/submit/${caseData.id}/${p.id}`).join('\n');
+    navigator.clipboard.writeText(links).then(() => {
+      setToast({ message: '전체 서류 요청 링크가 복사되었습니다' });
+      setTimeout(() => setToast(null), 2000);
+    });
+  }, [caseData.id, providers, isD2, docsWithType]);
 
   // Provider별로 문서를 그룹핑
   const providerGroups = providers.map((provider) => {
@@ -359,17 +453,6 @@ export default function UploadStep({ caseData, onNext }: UploadStepProps) {
 
   return (
     <div>
-      {/* Page title */}
-      <div className="mb-8">
-        <h2 className="text-3xl font-extrabold tracking-tight text-black/90">
-          서류만 올리면,<br />
-          자동으로 공문서가 완성돼요
-        </h2>
-        <p className="mt-3 text-base text-black/45">
-          업로드한 서류에서 정보를 자동 추출해 신청서를 작성합니다
-        </p>
-      </div>
-
       {/* Specialist info inputs */}
       {caseData.visaType === 'E-7' && (
         <div className="mb-6 rounded-xl bg-white border border-black/5 p-6 shadow-sm">
@@ -426,6 +509,13 @@ export default function UploadStep({ caseData, onNext }: UploadStepProps) {
         </div>
       )}
 
+      {/* Common instruction for submit links */}
+      <div className="mb-4">
+        <span className="text-[14px] font-semibold text-[#6B7280]">
+          📨 서류 요청 링크 - 상대방에게 링크 전송만으로 편하게 서류를 업로드 받으세요
+        </span>
+      </div>
+
       {/* Provider-based document groups — horizontal grid */}
       {(() => {
         const activeGroups = providerGroups.filter(({ docs }) => docs.length > 0);
@@ -449,7 +539,9 @@ export default function UploadStep({ caseData, onNext }: UploadStepProps) {
                   iconColor={styles.iconColor}
                   docs={docs}
                   caseId={caseData.id}
+                  providerId={provider.id}
                   onAddCustom={() => setAddModalProvider(provider)}
+                  onCopyLink={handleCopyLink}
                 />
               );
             })}
@@ -467,6 +559,7 @@ export default function UploadStep({ caseData, onNext }: UploadStepProps) {
                 iconColor="text-slate-500"
                 docs={unmappedDocs}
                 caseId={caseData.id}
+                providerId="etc"
                 onAddCustom={() => setAddModalProvider(providers[0] ?? {
                   id: 'fallback',
                   label: '기타',
@@ -475,6 +568,7 @@ export default function UploadStep({ caseData, onNext }: UploadStepProps) {
                   defaultCategory: 'foreigner' as const,
                   docTypeIds: [],
                 })}
+                onCopyLink={handleCopyLink}
               />
             )}
           </div>
@@ -517,6 +611,16 @@ export default function UploadStep({ caseData, onNext }: UploadStepProps) {
           </button>
         </div>
       </div>
+
+      {/* Footer notice */}
+      <p className="mt-6 text-center text-[13px] text-black/30">
+        ※ 업로드된 서류에서 정보를 자동 추출해 신청서를 작성합니다
+      </p>
+
+      {/* Toast message */}
+      {toast && (
+        <Toast message={toast.message} subMessage={toast.subMessage} onClose={() => setToast(null)} />
+      )}
     </div>
   );
 }
