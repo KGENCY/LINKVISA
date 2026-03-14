@@ -411,15 +411,6 @@ export interface VisaTypeDef {
 
 export const visaTypes: VisaTypeDef[] = [
   {
-    code: 'E-7', label: '특정활동', desc: '전문인력 취업',
-    subtypes: [
-      { code: 'E-7-1', label: '전문인력', desc: '' },
-      { code: 'E-7-2', label: '준전문인력', desc: '' },
-      { code: 'E-7-3', label: '일반기능인력', desc: '' },
-      { code: 'E-7-4', label: '숙련기능인력', desc: '' },
-    ],
-  },
-  {
     code: 'F-6', label: '결혼이민', desc: '배우자 초청',
     subtypes: [
       { code: 'F-6-1', label: '국민의 배우자', desc: '' },
@@ -430,12 +421,12 @@ export const visaTypes: VisaTypeDef[] = [
   {
     code: 'F-2', label: '거주', desc: '장기거주',
     subtypes: [
+      { code: 'F-2-R', label: '지역특화형', desc: '' },
       { code: 'F-2-1', label: '국민의 미성년 자녀', desc: '' },
       { code: 'F-2-2', label: '영주자(F-5) 배우자·자녀', desc: '' },
       { code: 'F-2-3', label: '결혼이민(F-6) 2년 이상', desc: '' },
       { code: 'F-2-4', label: '난민인정자', desc: '' },
       { code: 'F-2-7', label: '점수제', desc: '' },
-      { code: 'F-2-R', label: '지역특화형', desc: '' },
       { code: 'F-2-99', label: '기타', desc: '' },
     ],
   },
@@ -450,10 +441,21 @@ export const visaTypes: VisaTypeDef[] = [
     ],
   },
   {
-    code: 'D-10', label: '구직', desc: '구직활동·창업준비',
+    code: 'E-7', label: '특정활동', desc: '전문인력 취업',
     subtypes: [
-      { code: 'D-10-1', label: '구직', desc: '' },
-      { code: 'D-10-2', label: '기술창업 준비', desc: '' },
+      { code: 'E-7-1', label: '전문인력', desc: '' },
+      { code: 'E-7-2', label: '준전문인력', desc: '' },
+      { code: 'E-7-3', label: '일반기능인력', desc: '' },
+      { code: 'E-7-4', label: '숙련기능인력', desc: '' },
+    ],
+  },
+  {
+    code: 'D-4', label: '일반연수', desc: '어학연수·연수취업',
+    subtypes: [
+      { code: 'D-4-1', label: '어학연수', desc: '' },
+      { code: 'D-4-2', label: '기술연수', desc: '' },
+      { code: 'D-4-6', label: '연수취업', desc: '' },
+      { code: 'D-4-7', label: '외국어연수', desc: '' },
     ],
   },
   {
@@ -470,12 +472,10 @@ export const visaTypes: VisaTypeDef[] = [
     ],
   },
   {
-    code: 'D-4', label: '일반연수', desc: '어학연수·연수취업',
+    code: 'D-10', label: '구직', desc: '구직활동·창업준비',
     subtypes: [
-      { code: 'D-4-1', label: '어학연수', desc: '' },
-      { code: 'D-4-2', label: '기술연수', desc: '' },
-      { code: 'D-4-6', label: '연수취업', desc: '' },
-      { code: 'D-4-7', label: '외국어연수', desc: '' },
+      { code: 'D-10-1', label: '구직', desc: '' },
+      { code: 'D-10-2', label: '기술창업 준비', desc: '' },
     ],
   },
   {
