@@ -726,6 +726,17 @@ export const visaTypes: VisaTypeDef[] = [
     ],
   },
   {
+    code: 'C-4', label: '단기취업', desc: '공연·촬영·기술지도',
+    subtypes: [
+      { code: 'C-4-1', label: '일시흥행', desc: '공연·촬영·방송 출연', popular: true },
+      { code: 'C-4-4', label: '기술지도', desc: '설비 설치·보수·기술이전', popular: true },
+      { code: 'C-4-5', label: '단기취업', desc: '90일 이내 단기 근무', popular: true },
+      { code: 'C-4-2', label: '수익 강연·강의', desc: '' },
+      { code: 'C-4-3', label: '연구·기술개발', desc: '' },
+      { code: 'C-4-6', label: '광고·패션 모델', desc: '' },
+    ],
+  },
+  {
     code: 'E-7', label: '특정활동', desc: '전문인력 취업',
     subtypes: [
       { code: 'E-7-1', label: '전문인력', desc: '' },

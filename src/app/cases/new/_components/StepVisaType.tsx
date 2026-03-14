@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { visaTypes } from '@/lib/document-registry';
 
-const HIGHLIGHTED_VISAS = ['F-6', 'F-2', 'C-3', 'E-7'];
+const HIGHLIGHTED_VISAS = ['F-6', 'F-2', 'C-3', 'C-4'];
 
 interface StepVisaTypeProps {
   value: string;
