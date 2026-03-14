@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { visaTypes } from '@/lib/document-registry';
 
+const HIGHLIGHTED_VISAS = ['E-7', 'F-6', 'F-2', 'C-3'];
+
 interface StepVisaTypeProps {
   value: string;
   onSelect: (visaCode: string) => void;
@@ -11,10 +13,8 @@ interface StepVisaTypeProps {
 export default function StepVisaType({ value, onSelect }: StepVisaTypeProps) {
   const [selectedMajor, setSelectedMajor] = useState<string | null>(() => {
     if (!value) return null;
-    // If value is a subtype like E-7-1, extract major E-7
     const visa = visaTypes.find((v) => v.code === value);
     if (visa) return value;
-    // Check if it's a subtype
     for (const v of visaTypes) {
       if (v.subtypes?.some((s) => s.code === value)) return v.code;
     }
@@ -27,7 +27,6 @@ export default function StepVisaType({ value, onSelect }: StepVisaTypeProps) {
   const handleMajorSelect = (code: string) => {
     setSelectedMajor(code);
     const visa = visaTypes.find((v) => v.code === code);
-    // If no subtypes, select directly
     if (!visa?.subtypes || visa.subtypes.length === 0) {
       onSelect(code);
     }
@@ -47,6 +46,7 @@ export default function StepVisaType({ value, onSelect }: StepVisaTypeProps) {
       <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {visaTypes.map((visa, i) => {
           const isSelected = selectedMajor === visa.code;
+          const isHighlighted = HIGHLIGHTED_VISAS.includes(visa.code);
           return (
             <button
               key={visa.code}
@@ -54,7 +54,9 @@ export default function StepVisaType({ value, onSelect }: StepVisaTypeProps) {
               className={`rounded-2xl border px-5 py-4 text-left transition-all duration-200 ${
                 isSelected
                   ? 'border-primary/60 bg-[#EBF4FF] shadow-sm scale-[1.01]'
-                  : 'border-black/[0.06] bg-white hover:border-black/[0.12] hover:shadow-md'
+                  : isHighlighted
+                    ? 'border-2 border-[#4F6DF5] bg-white hover:border-[#3B5BDB] hover:shadow-md'
+                    : 'border-black/[0.06] bg-white hover:border-black/[0.12] hover:shadow-md'
               }`}
               style={{ animation: `fadeInUp 0.4s ease-out ${i * 50}ms both` }}
             >
@@ -73,7 +75,6 @@ export default function StepVisaType({ value, onSelect }: StepVisaTypeProps) {
                 <div>
                   <span className="text-[17px] font-semibold text-black/80">{visa.code}</span>
                   <span className="ml-2 text-[15px] font-medium text-black/60">{visa.label}</span>
-                  <p className="mt-0.5 text-sm text-black/40">{visa.desc}</p>
                 </div>
               </div>
             </button>
@@ -116,9 +117,6 @@ export default function StepVisaType({ value, onSelect }: StepVisaTypeProps) {
                     <div>
                       <span className="text-[15px] font-semibold text-black/75">{sub.code}</span>
                       <span className="ml-2 text-[15px] text-black/55">{sub.label}</span>
-                      {sub.desc && (
-                        <span className="ml-1.5 text-sm text-black/35">{sub.desc}</span>
-                      )}
                     </div>
                   </div>
                 </button>

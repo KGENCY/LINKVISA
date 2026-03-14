@@ -64,9 +64,9 @@ const visaProviderConfigs: VisaProviderConfig[] = [
     ],
   },
 
-  /* ── E-9 비전문취업 ── */
+  /* ── D-4 일반연수 ── */
   {
-    visaCode: 'E-9',
+    visaCode: 'D-4',
     providers: [
       {
         id: 'e9-foreigner',

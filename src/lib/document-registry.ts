@@ -1,6 +1,6 @@
 import type { DocumentTypeDef, Case, DocWithType } from '@/types/case';
 
-const ALL_VISAS = ['E-7', 'E-9', 'D-10', 'D-2', 'F-6', 'F-2', 'H-2'];
+const ALL_VISAS = ['E-7', 'D-4', 'D-10', 'D-2', 'F-6', 'F-2', 'H-2'];
 
 export const documentRegistry: DocumentTypeDef[] = [
   /* ── 외국인 서류 (업로드) ── */
@@ -20,7 +20,7 @@ export const documentRegistry: DocumentTypeDef[] = [
     source: 'upload',
     step: 'ocr',
     ocrFields: ['성명', '외국인등록번호', '체류자격', '체류기간'],
-    requiredForVisas: ['E-7', 'E-9', 'D-10', 'F-6', 'F-2', 'H-2'],
+    requiredForVisas: ['E-7', 'D-4', 'D-10', 'F-6', 'F-2', 'H-2'],
   },
   {
     id: 'degree_cert',
@@ -61,7 +61,7 @@ export const documentRegistry: DocumentTypeDef[] = [
     category: 'foreigner',
     source: 'upload',
     step: 'upload',
-    requiredForVisas: ['E-7', 'E-9', 'H-2'],
+    requiredForVisas: ['E-7', 'D-4', 'H-2'],
   },
   {
     id: 'residence_proof',
@@ -69,7 +69,7 @@ export const documentRegistry: DocumentTypeDef[] = [
     category: 'foreigner',
     source: 'upload',
     step: 'upload',
-    requiredForVisas: ['E-7', 'E-9', 'D-10', 'F-6', 'F-2', 'H-2'],
+    requiredForVisas: ['E-7', 'D-4', 'D-10', 'F-6', 'F-2', 'H-2'],
   },
 
   /* ── 사업체 서류 (업로드) ── */
@@ -104,7 +104,7 @@ export const documentRegistry: DocumentTypeDef[] = [
     source: 'upload',
     step: 'ocr',
     ocrFields: ['상호', '대표자', '사업자등록번호', '사업장소재지', '업태', '종목'],
-    requiredForVisas: ['E-7', 'E-9', 'D-10', 'F-6', 'F-2', 'H-2'],
+    requiredForVisas: ['E-7', 'D-4', 'D-10', 'F-6', 'F-2', 'H-2'],
   },
   {
     id: 'corp_registry',
@@ -121,7 +121,7 @@ export const documentRegistry: DocumentTypeDef[] = [
     source: 'upload',
     step: 'ocr',
     ocrFields: ['근로자명', '직위', '계약기간', '급여', '근무지', '근무내용'],
-    requiredForVisas: ['E-7', 'E-9'],
+    requiredForVisas: ['E-7', 'D-4'],
   },
   {
     id: 'tax_cert',
@@ -129,7 +129,7 @@ export const documentRegistry: DocumentTypeDef[] = [
     category: 'company',
     source: 'upload',
     step: 'upload',
-    requiredForVisas: ['E-7', 'E-9'],
+    requiredForVisas: ['E-7', 'D-4'],
   },
   {
     id: 'local_tax_cert',
@@ -413,55 +413,77 @@ export const visaTypes: VisaTypeDef[] = [
   {
     code: 'E-7', label: '특정활동', desc: '전문인력 취업',
     subtypes: [
-      { code: 'E-7-1', label: '전문인력', desc: '경영·전문직·연구' },
-      { code: 'E-7-2', label: '준전문인력', desc: '사무·서비스직' },
-      { code: 'E-7-3', label: '일반기능인력', desc: '기능직·기술직' },
-      { code: 'E-7-4', label: '숙련기능인력', desc: '점수제 (제조·건설·농업)' },
+      { code: 'E-7-1', label: '전문인력', desc: '' },
+      { code: 'E-7-2', label: '준전문인력', desc: '' },
+      { code: 'E-7-3', label: '일반기능인력', desc: '' },
+      { code: 'E-7-4', label: '숙련기능인력', desc: '' },
     ],
   },
-  { code: 'F-6', label: '결혼이민', desc: '배우자 초청' },
+  {
+    code: 'F-6', label: '결혼이민', desc: '배우자 초청',
+    subtypes: [
+      { code: 'F-6-1', label: '국민의 배우자', desc: '' },
+      { code: 'F-6-2', label: '자녀양육', desc: '' },
+      { code: 'F-6-3', label: '혼인단절', desc: '' },
+    ],
+  },
   {
     code: 'F-2', label: '거주', desc: '장기거주',
     subtypes: [
-      { code: 'F-2-1', label: '일반거주', desc: '' },
-      { code: 'F-2-7', label: '점수제', desc: '우수인재 점수제' },
-      { code: 'F-2-99', label: '기타거주', desc: '' },
+      { code: 'F-2-1', label: '국민의 미성년 자녀', desc: '' },
+      { code: 'F-2-2', label: '영주자(F-5) 배우자·자녀', desc: '' },
+      { code: 'F-2-3', label: '결혼이민(F-6) 2년 이상', desc: '' },
+      { code: 'F-2-4', label: '난민인정자', desc: '' },
+      { code: 'F-2-7', label: '점수제', desc: '' },
+      { code: 'F-2-R', label: '지역특화형', desc: '' },
+      { code: 'F-2-99', label: '기타', desc: '' },
     ],
   },
-  { code: 'C-3-4', label: '단기상용', desc: '출장·거래·비즈니스 방문' },
+  {
+    code: 'C-3', label: '단기방문', desc: '관광·상용·의료',
+    subtypes: [
+      { code: 'C-3-1', label: '일반관광', desc: '' },
+      { code: 'C-3-2', label: '단체관광', desc: '' },
+      { code: 'C-3-3', label: '의료관광', desc: '' },
+      { code: 'C-3-4', label: '단기상용', desc: '' },
+      { code: 'C-3-9', label: '일반단기', desc: '' },
+    ],
+  },
   {
     code: 'D-10', label: '구직', desc: '구직활동·창업준비',
     subtypes: [
-      { code: 'D-10-1', label: '구직', desc: '일반 구직활동' },
-      { code: 'D-10-2', label: '창업준비', desc: '기술창업 준비' },
+      { code: 'D-10-1', label: '구직', desc: '' },
+      { code: 'D-10-2', label: '기술창업 준비', desc: '' },
     ],
   },
   {
     code: 'D-2', label: '유학', desc: '대학·대학원',
     subtypes: [
-      { code: 'D-2-1', label: '전문학사', desc: '전문대' },
-      { code: 'D-2-2', label: '학사', desc: '대학교' },
-      { code: 'D-2-3', label: '석사', desc: '대학원' },
-      { code: 'D-2-4', label: '박사', desc: '대학원' },
+      { code: 'D-2-1', label: '전문학사', desc: '' },
+      { code: 'D-2-2', label: '학사', desc: '' },
+      { code: 'D-2-3', label: '석사', desc: '' },
+      { code: 'D-2-4', label: '박사', desc: '' },
+      { code: 'D-2-5', label: '연구과정', desc: '' },
       { code: 'D-2-6', label: '교환학생', desc: '' },
-      { code: 'D-2-7', label: '정부초청', desc: 'KGSP' },
+      { code: 'D-2-7', label: '정부초청 장학생(KGSP)', desc: '' },
+      { code: 'D-2-8', label: '단기과정', desc: '' },
     ],
   },
   {
-    code: 'E-9', label: '비전문취업', desc: '제조·건설·농축산',
+    code: 'D-4', label: '일반연수', desc: '어학연수·연수취업',
     subtypes: [
-      { code: 'E-9-1', label: '제조업', desc: '' },
-      { code: 'E-9-2', label: '건설업', desc: '' },
-      { code: 'E-9-3', label: '농업', desc: '' },
-      { code: 'E-9-4', label: '어업', desc: '' },
-      { code: 'E-9-5', label: '서비스업', desc: '' },
+      { code: 'D-4-1', label: '어학연수', desc: '' },
+      { code: 'D-4-2', label: '기술연수', desc: '' },
+      { code: 'D-4-6', label: '연수취업', desc: '' },
+      { code: 'D-4-7', label: '외국어연수', desc: '' },
     ],
   },
   {
     code: 'H-2', label: '방문취업', desc: '동포 취업',
     subtypes: [
-      { code: 'H-2-1', label: '연고방문', desc: '장기체류자 가족' },
-      { code: 'H-2-5', label: '방문취업', desc: '일반 동포' },
+      { code: 'H-2-1', label: '연고방문', desc: '' },
+      { code: 'H-2-5', label: '무연고방문', desc: '' },
+      { code: 'H-2-7', label: '특례방문', desc: '' },
     ],
   },
 ];
@@ -479,13 +501,13 @@ export const applicationTypes = [
 
 export const visaEntityConfig: Record<string, { label: string; placeholder: string } | null> = {
   'E-7': { label: '회사명을 입력해 주세요', placeholder: '예: (주)링크비자' },
-  'E-9': { label: '회사명을 입력해 주세요', placeholder: '예: (주)링크비자' },
+  'D-4': { label: '어학원명을 입력해 주세요', placeholder: '예: 링크대학교 어학원' },
   'H-2': { label: '회사명을 입력해 주세요', placeholder: '예: (주)링크비자' },
   'D-2': { label: '학교명을 입력해 주세요', placeholder: '예: 서울대학교' },
   'F-6': null,
   'D-10': null,
   'F-2': null,
-  'C-3-4': null,
+  'C-3': null,
 };
 
 // D-2 학생이 직접 제출해야 하는 서류 ID 목록
