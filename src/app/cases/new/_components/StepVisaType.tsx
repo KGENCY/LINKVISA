@@ -91,6 +91,7 @@ export default function StepVisaType({ value, onSelect }: StepVisaTypeProps) {
           <div className="flex flex-col gap-2.5 overflow-hidden">
             {subtypes.map((sub, i) => {
               const isSubSelected = value === sub.code;
+              const isPopular = 'popular' in sub && sub.popular;
               return (
                 <button
                   key={sub.code}
@@ -98,7 +99,9 @@ export default function StepVisaType({ value, onSelect }: StepVisaTypeProps) {
                   className={`rounded-xl border px-5 py-3.5 text-left transition-all duration-200 ${
                     isSubSelected
                       ? 'border-primary/60 bg-[#EBF4FF] shadow-sm'
-                      : 'border-black/[0.06] bg-white hover:border-black/[0.12] hover:shadow-md'
+                      : isPopular
+                        ? 'border-primary/50 bg-white hover:border-primary/70 hover:shadow-md'
+                        : 'border-black/[0.06] bg-white hover:border-black/[0.12] hover:shadow-md'
                   }`}
                   style={{ animation: `fadeInUp 0.35s ease-out ${i * 50}ms both` }}
                 >

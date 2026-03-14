@@ -1,6 +1,6 @@
 import type { DocumentTypeDef, Case, DocWithType } from '@/types/case';
 
-const ALL_VISAS = ['E-7', 'D-4', 'D-10', 'D-2', 'F-6', 'F-2', 'H-2'];
+const ALL_VISAS = ['E-7', 'D-4', 'F-5', 'D-2', 'F-6', 'F-2', 'H-2'];
 
 export const documentRegistry: DocumentTypeDef[] = [
   /* ── 외국인 서류 (업로드) ── */
@@ -20,7 +20,7 @@ export const documentRegistry: DocumentTypeDef[] = [
     source: 'upload',
     step: 'ocr',
     ocrFields: ['성명', '외국인등록번호', '체류자격', '체류기간'],
-    requiredForVisas: ['E-7', 'D-4', 'D-10', 'F-6', 'F-2', 'H-2'],
+    requiredForVisas: ['E-7', 'D-4', 'F-5', 'F-6', 'F-2', 'H-2'],
   },
   {
     id: 'degree_cert',
@@ -29,7 +29,7 @@ export const documentRegistry: DocumentTypeDef[] = [
     source: 'upload',
     step: 'ocr',
     ocrFields: ['성명', '학교명', '학위', '전공', '졸업일자'],
-    requiredForVisas: ['E-7', 'D-10'],
+    requiredForVisas: ['E-7', 'F-5'],
   },
   {
     id: 'transcript',
@@ -37,7 +37,7 @@ export const documentRegistry: DocumentTypeDef[] = [
     category: 'foreigner',
     source: 'upload',
     step: 'upload',
-    requiredForVisas: ['E-7', 'D-2', 'D-10'],
+    requiredForVisas: ['E-7', 'D-2', 'F-5'],
   },
   {
     id: 'admission_letter',
@@ -69,7 +69,7 @@ export const documentRegistry: DocumentTypeDef[] = [
     category: 'foreigner',
     source: 'upload',
     step: 'upload',
-    requiredForVisas: ['E-7', 'D-4', 'D-10', 'F-6', 'F-2', 'H-2'],
+    requiredForVisas: ['E-7', 'D-4', 'F-5', 'F-6', 'F-2', 'H-2'],
   },
 
   /* ── 사업체 서류 (업로드) ── */
@@ -104,7 +104,7 @@ export const documentRegistry: DocumentTypeDef[] = [
     source: 'upload',
     step: 'ocr',
     ocrFields: ['상호', '대표자', '사업자등록번호', '사업장소재지', '업태', '종목'],
-    requiredForVisas: ['E-7', 'D-4', 'D-10', 'F-6', 'F-2', 'H-2'],
+    requiredForVisas: ['E-7', 'D-4', 'F-5', 'F-6', 'F-2', 'H-2'],
   },
   {
     id: 'corp_registry',
@@ -209,7 +209,7 @@ export const documentRegistry: DocumentTypeDef[] = [
     category: 'generated',
     source: 'ai-generate',
     step: 'generate',
-    requiredForVisas: ['E-7', 'D-10'],
+    requiredForVisas: ['E-7', 'F-5'],
   },
   {
     id: 'marriage_cert',
@@ -400,6 +400,7 @@ export interface VisaSubtype {
   code: string;
   label: string;
   desc: string;
+  popular?: boolean;
 }
 
 export interface VisaTypeDef {
@@ -413,7 +414,7 @@ export const visaTypes: VisaTypeDef[] = [
   {
     code: 'F-6', label: '결혼이민', desc: '배우자 초청',
     subtypes: [
-      { code: 'F-6-1', label: '국민의 배우자', desc: '' },
+      { code: 'F-6-1', label: '국민의 배우자', desc: '', popular: true },
       { code: 'F-6-2', label: '자녀양육', desc: '' },
       { code: 'F-6-3', label: '혼인단절', desc: '' },
     ],
@@ -421,7 +422,7 @@ export const visaTypes: VisaTypeDef[] = [
   {
     code: 'F-2', label: '거주', desc: '장기거주',
     subtypes: [
-      { code: 'F-2-R', label: '지역특화형', desc: '' },
+      { code: 'F-2-R', label: '지역특화형', desc: '', popular: true },
       { code: 'F-2-1', label: '국민의 미성년 자녀', desc: '' },
       { code: 'F-2-2', label: '영주자(F-5) 배우자·자녀', desc: '' },
       { code: 'F-2-3', label: '결혼이민(F-6) 2년 이상', desc: '' },
@@ -452,10 +453,10 @@ export const visaTypes: VisaTypeDef[] = [
   {
     code: 'D-4', label: '일반연수', desc: '어학연수·연수취업',
     subtypes: [
-      { code: 'D-4-1', label: '어학연수', desc: '' },
+      { code: 'D-4-1', label: '어학연수', desc: '', popular: true },
+      { code: 'D-4-7', label: '외국어연수', desc: '', popular: true },
       { code: 'D-4-2', label: '기술연수', desc: '' },
       { code: 'D-4-6', label: '연수취업', desc: '' },
-      { code: 'D-4-7', label: '외국어연수', desc: '' },
     ],
   },
   {
@@ -472,10 +473,18 @@ export const visaTypes: VisaTypeDef[] = [
     ],
   },
   {
-    code: 'D-10', label: '구직', desc: '구직활동·창업준비',
+    code: 'F-5', label: '영주', desc: '영주자격',
     subtypes: [
-      { code: 'D-10-1', label: '구직', desc: '' },
-      { code: 'D-10-2', label: '기술창업 준비', desc: '' },
+      { code: 'F-5-1', label: '일반영주', desc: '' },
+      { code: 'F-5-2', label: '투자영주', desc: '' },
+      { code: 'F-5-3', label: '기술영주', desc: '' },
+      { code: 'F-5-4', label: '특별공로', desc: '' },
+      { code: 'F-5-5', label: '국내 출생 만 60세 이상', desc: '' },
+      { code: 'F-5-6', label: '결혼이민 영주', desc: '' },
+      { code: 'F-5-7', label: '점수제 영주', desc: '' },
+      { code: 'F-5-10', label: '고액투자', desc: '' },
+      { code: 'F-5-11', label: '특별귀화자', desc: '' },
+      { code: 'F-5-16', label: '고학력 전문인력', desc: '' },
     ],
   },
   {
@@ -505,7 +514,7 @@ export const visaEntityConfig: Record<string, { label: string; placeholder: stri
   'H-2': { label: '회사명을 입력해 주세요', placeholder: '예: (주)링크비자' },
   'D-2': { label: '학교명을 입력해 주세요', placeholder: '예: 서울대학교' },
   'F-6': null,
-  'D-10': null,
+  'F-5': null,
   'F-2': null,
   'C-3': null,
 };

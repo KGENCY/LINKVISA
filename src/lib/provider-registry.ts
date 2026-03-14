@@ -130,12 +130,12 @@ const visaProviderConfigs: VisaProviderConfig[] = [
     ],
   },
 
-  /* ── D-10 구직 ── */
+  /* ── F-5 영주 ── */
   {
-    visaCode: 'D-10',
+    visaCode: 'F-5',
     providers: [
       {
-        id: 'd10-foreigner',
+        id: 'f5-foreigner',
         label: '외국인 서류',
         icon: 'person',
         color: 'blue',
@@ -149,7 +149,7 @@ const visaProviderConfigs: VisaProviderConfig[] = [
         ],
       },
       {
-        id: 'd10-institution',
+        id: 'f5-institution',
         label: '관련기관 서류',
         icon: 'building',
         color: 'emerald',
