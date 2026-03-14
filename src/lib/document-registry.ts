@@ -699,8 +699,6 @@ export const visaTypes: VisaTypeDef[] = [
     code: 'F-6', label: '결혼이민', desc: '배우자 초청',
     subtypes: [
       { code: 'F-6-1', label: '국민의 배우자', desc: '', popular: true },
-      { code: 'F-6-2', label: '자녀양육', desc: '' },
-      { code: 'F-6-3', label: '혼인단절', desc: '' },
     ],
   },
   {
@@ -708,11 +706,6 @@ export const visaTypes: VisaTypeDef[] = [
     subtypes: [
       { code: 'F-2-R', label: '지역특화형', desc: '', popular: true },
       { code: 'F-2-7', label: '점수제', desc: '', popular: true },
-      { code: 'F-2-1', label: '국민의 미성년 자녀', desc: '' },
-      { code: 'F-2-2', label: '영주자(F-5) 배우자·자녀', desc: '' },
-      { code: 'F-2-3', label: '결혼이민(F-6) 2년 이상', desc: '' },
-      { code: 'F-2-4', label: '난민인정자', desc: '' },
-      { code: 'F-2-99', label: '기타', desc: '' },
     ],
   },
   {
@@ -721,19 +714,6 @@ export const visaTypes: VisaTypeDef[] = [
       { code: 'C-3-1', label: '일반관광', desc: '' },
       { code: 'C-3-2', label: '단체관광', desc: '' },
       { code: 'C-3-3', label: '의료관광', desc: '' },
-      { code: 'C-3-4', label: '단기상용', desc: '' },
-      { code: 'C-3-9', label: '일반단기', desc: '' },
-    ],
-  },
-  {
-    code: 'C-4', label: '단기취업', desc: '공연·촬영·기술지도',
-    subtypes: [
-      { code: 'C-4-1', label: '일시흥행', desc: '공연·촬영·방송 출연', popular: true },
-      { code: 'C-4-4', label: '기술지도', desc: '설비 설치·보수·기술이전', popular: true },
-      { code: 'C-4-5', label: '단기취업', desc: '90일 이내 단기 근무', popular: true },
-      { code: 'C-4-2', label: '수익 강연·강의', desc: '' },
-      { code: 'C-4-3', label: '연구·기술개발', desc: '' },
-      { code: 'C-4-6', label: '광고·패션 모델', desc: '' },
     ],
   },
   {
@@ -741,7 +721,6 @@ export const visaTypes: VisaTypeDef[] = [
     subtypes: [
       { code: 'E-7-1', label: '전문인력', desc: '' },
       { code: 'E-7-2', label: '준전문인력', desc: '' },
-      { code: 'E-7-3', label: '일반기능인력', desc: '' },
       { code: 'E-7-4', label: '숙련기능인력', desc: '' },
     ],
   },
@@ -750,44 +729,21 @@ export const visaTypes: VisaTypeDef[] = [
     subtypes: [
       { code: 'D-4-1', label: '어학연수', desc: '', popular: true },
       { code: 'D-4-7', label: '외국어연수', desc: '', popular: true },
-      { code: 'D-4-2', label: '기술연수', desc: '' },
-      { code: 'D-4-6', label: '연수취업', desc: '' },
     ],
   },
   {
     code: 'D-2', label: '유학', desc: '대학·대학원',
     subtypes: [
       { code: 'D-2-1', label: '전문학사', desc: '' },
-      { code: 'D-2-2', label: '학사', desc: '' },
-      { code: 'D-2-3', label: '석사', desc: '' },
-      { code: 'D-2-4', label: '박사', desc: '' },
-      { code: 'D-2-5', label: '연구과정', desc: '' },
-      { code: 'D-2-6', label: '교환학생', desc: '' },
-      { code: 'D-2-7', label: '정부초청 장학생(KGSP)', desc: '' },
-      { code: 'D-2-8', label: '단기과정', desc: '' },
     ],
   },
   {
     code: 'F-5', label: '영주', desc: '영주자격',
     subtypes: [
       { code: 'F-5-1', label: '일반영주', desc: '' },
-      { code: 'F-5-2', label: '투자영주', desc: '' },
-      { code: 'F-5-3', label: '기술영주', desc: '' },
-      { code: 'F-5-4', label: '특별공로', desc: '' },
-      { code: 'F-5-5', label: '국내 출생 만 60세 이상', desc: '' },
-      { code: 'F-5-6', label: '결혼이민 영주', desc: '' },
-      { code: 'F-5-7', label: '점수제 영주', desc: '' },
-      { code: 'F-5-10', label: '고액투자', desc: '' },
-      { code: 'F-5-11', label: '특별귀화자', desc: '' },
-      { code: 'F-5-16', label: '고학력 전문인력', desc: '' },
-    ],
-  },
-  {
-    code: 'H-2', label: '방문취업', desc: '동포 취업',
-    subtypes: [
-      { code: 'H-2-1', label: '연고방문', desc: '' },
-      { code: 'H-2-5', label: '무연고방문', desc: '' },
-      { code: 'H-2-7', label: '특례방문', desc: '' },
+      { code: 'F-5-2', label: '국민의 배우자', desc: '' },
+      { code: 'F-5-3', label: '국민의 미성년 자녀', desc: '' },
+      { code: 'F-5-4', label: '영주자격 소지자의 배우자 또는 미성년 자녀', desc: '' },
     ],
   },
 ];
@@ -806,7 +762,6 @@ export const applicationTypes = [
 export const visaEntityConfig: Record<string, { label: string; placeholder: string } | null> = {
   'E-7': { label: '회사명을 입력해 주세요', placeholder: '예: (주)링크비자' },
   'D-4': { label: '어학원명을 입력해 주세요', placeholder: '예: 링크대학교 어학원' },
-  'H-2': { label: '회사명을 입력해 주세요', placeholder: '예: (주)링크비자' },
   'D-2': { label: '학교명을 입력해 주세요', placeholder: '예: 서울대학교' },
   'C-3': { label: '초청기관명을 입력해 주세요', placeholder: '예: (주)링크비자' },
   'F-6': null,

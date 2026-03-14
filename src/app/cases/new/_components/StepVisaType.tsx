@@ -3,7 +3,17 @@
 import { useState } from 'react';
 import { visaTypes } from '@/lib/document-registry';
 
-const HIGHLIGHTED_VISAS = ['F-6', 'F-2', 'C-3', 'C-4'];
+const HIGHLIGHTED_VISAS = ['F-6', 'F-2', 'C-3'];
+
+const VISA_REQUEST_EXAMPLES: Record<string, string> = {
+  'F-6': '예: F-6-2, F-6-3',
+  'F-2': '예: F-2-1, F-2-3',
+  'C-3': '예: C-3-4, C-3-9',
+  'E-7': '예: E-7-3, E-7-S',
+  'D-4': '예: D-4-2, D-4-6',
+  'D-2': '예: D-2-2, D-2-6',
+  'F-5': '예: F-5-5, F-5-6',
+};
 
 interface StepVisaTypeProps {
   value: string;
@@ -11,6 +21,14 @@ interface StepVisaTypeProps {
 }
 
 export default function StepVisaType({ value, onSelect }: StepVisaTypeProps) {
+  const [requestValue, setRequestValue] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmitRequest = () => {
+    if (!requestValue.trim()) return;
+    setSubmitted(true);
+  };
+
   const [selectedMajor, setSelectedMajor] = useState<string | null>(() => {
     if (!value) return null;
     const visa = visaTypes.find((v) => v.code === value);
@@ -128,6 +146,52 @@ export default function StepVisaType({ value, onSelect }: StepVisaTypeProps) {
           </div>
         </div>
       )}
+
+      {/* 비자 종류 요청 */}
+      <div className="mt-12">
+        <p className="text-[17px] font-bold text-black/80">
+          필요한 비자 종류를 적어주세요!
+        </p>
+
+        {submitted ? (
+          <div
+            className="mt-3 flex items-center gap-3 rounded-2xl border border-green-200 bg-green-50 px-5 py-4"
+            style={{ animation: 'fadeInUp 0.35s ease-out both' }}
+          >
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-green-500">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10.5l4 4 8-8" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
+            <div>
+              <p className="text-[15px] font-semibold text-green-800">
+                요청이 접수되었어요!
+              </p>
+              <p className="mt-0.5 text-[14px] text-green-600">
+                빠르게 추가해 드릴게요. 조금만 기다려 주세요.
+              </p>
+            </div>
+          </div>
+        ) : (
+          <div className="mt-3 flex gap-2.5">
+            <input
+              type="text"
+              value={requestValue}
+              onChange={(e) => setRequestValue(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Enter') handleSubmitRequest(); }}
+              placeholder={selectedMajor && VISA_REQUEST_EXAMPLES[selectedMajor] ? VISA_REQUEST_EXAMPLES[selectedMajor] : '예: E-9, F-4'}
+              className="flex-1 rounded-xl border border-black/[0.1] bg-white px-4 py-3 text-[15px] text-black/80 placeholder:text-black/30 focus:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/15"
+            />
+            <button
+              type="button"
+              onClick={handleSubmitRequest}
+              className="shrink-0 rounded-xl bg-primary px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-primary/90 active:bg-primary/80"
+            >
+              신청하기
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
