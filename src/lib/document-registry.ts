@@ -1,9 +1,9 @@
 import type { DocumentTypeDef, Case, DocWithType } from '@/types/case';
 
-const ALL_VISAS = ['E-7', 'D-4', 'F-5', 'D-2', 'F-6', 'F-2', 'H-2'];
+const ALL_VISAS = ['E-7', 'D-4', 'F-5', 'D-2', 'F-6', 'F-2', 'H-2', 'C-3'];
 
 export const documentRegistry: DocumentTypeDef[] = [
-  /* ── 외국인 서류 (업로드) ── */
+  /* ══════════════════════ 공통 외국인 서류 ══════════════════════ */
   {
     id: 'passport',
     label: '여권 사본',
@@ -14,89 +14,75 @@ export const documentRegistry: DocumentTypeDef[] = [
     requiredForVisas: ALL_VISAS,
   },
   {
+    id: 'id_photo',
+    label: '증명사진 (3.5x4.5)',
+    category: 'foreigner',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['E-7', 'D-2', 'F-6', 'C-3'],
+  },
+  {
     id: 'alien_registration',
     label: '외국인등록증 사본',
     category: 'foreigner',
     source: 'upload',
     step: 'ocr',
     ocrFields: ['성명', '외국인등록번호', '체류자격', '체류기간'],
-    requiredForVisas: ['E-7', 'D-4', 'F-5', 'F-6', 'F-2', 'H-2'],
+    requiredForVisas: ['E-7', 'D-4', 'F-5', 'F-2', 'H-2'],
   },
+
+  /* ══════════════════════ E-7 외국인 서류 ══════════════════════ */
   {
     id: 'degree_cert',
-    label: '학위증명서',
+    label: '학위증',
     category: 'foreigner',
     source: 'upload',
     step: 'ocr',
     ocrFields: ['성명', '학교명', '학위', '전공', '졸업일자'],
-    requiredForVisas: ['E-7', 'F-5'],
+    requiredForVisas: ['E-7', 'F-5', 'F-2'],
   },
   {
-    id: 'transcript',
-    label: '성적증명서',
+    id: 'graduation_cert',
+    label: '졸업증명서',
     category: 'foreigner',
     source: 'upload',
     step: 'upload',
-    requiredForVisas: ['E-7', 'D-2', 'F-5'],
+    requiredForVisas: ['E-7', 'F-2'],
   },
   {
-    id: 'admission_letter',
-    label: '입학허가서',
+    id: 'career_cert',
+    label: '경력증명서',
     category: 'foreigner',
     source: 'upload',
     step: 'upload',
-    requiredForVisas: ['D-2'],
+    requiredForVisas: ['E-7'],
   },
   {
-    id: 'enrollment_cert',
-    label: '재학증명서',
+    id: 'qualification_cert',
+    label: '자격증',
     category: 'foreigner',
     source: 'upload',
     step: 'upload',
-    requiredForVisas: ['D-2'],
+    requiredForVisas: ['E-7'],
   },
   {
-    id: 'tb_test',
-    label: '결핵진단서',
+    id: 'resume',
+    label: '이력서',
     category: 'foreigner',
     source: 'upload',
     step: 'upload',
-    requiredForVisas: ['E-7', 'D-4', 'H-2'],
+    requiredForVisas: ['E-7'],
   },
   {
-    id: 'residence_proof',
-    label: '체류지 입증서류',
+    id: 'criminal_record_e7',
+    label: '범죄경력증명서',
     category: 'foreigner',
     source: 'upload',
     step: 'upload',
-    requiredForVisas: ['E-7', 'D-4', 'F-5', 'F-6', 'F-2', 'H-2'],
+    requiredForVisas: ['E-7'],
   },
 
-  /* ── 사업체 서류 (업로드) ── */
-  {
-    id: 'id_photo',
-    label: '증명사진 (3.5x4.5)',
-    category: 'foreigner',
-    source: 'upload',
-    step: 'upload',
-    requiredForVisas: ['D-2'],
-  },
-  {
-    id: 'financial_proof',
-    label: '재정입증서류 (잔고증명 등)',
-    category: 'foreigner',
-    source: 'upload',
-    step: 'upload',
-    requiredForVisas: ['D-2'],
-  },
-  {
-    id: 'health_cert',
-    label: '건강진단서',
-    category: 'foreigner',
-    source: 'upload',
-    step: 'upload',
-    requiredForVisas: ['D-2'],
-  },
+  /* ══════════════════════ E-7 기업 서류 ══════════════════════ */
   {
     id: 'business_reg',
     label: '사업자등록증',
@@ -104,7 +90,7 @@ export const documentRegistry: DocumentTypeDef[] = [
     source: 'upload',
     step: 'ocr',
     ocrFields: ['상호', '대표자', '사업자등록번호', '사업장소재지', '업태', '종목'],
-    requiredForVisas: ['E-7', 'D-4', 'F-5', 'F-6', 'F-2', 'H-2'],
+    requiredForVisas: ['E-7', 'D-4', 'F-5', 'F-2', 'H-2', 'C-3'],
   },
   {
     id: 'corp_registry',
@@ -116,24 +102,48 @@ export const documentRegistry: DocumentTypeDef[] = [
   },
   {
     id: 'employment_contract',
-    label: '고용계약서 원본 및 사본',
+    label: '고용계약서',
     category: 'company',
     source: 'upload',
     step: 'ocr',
     ocrFields: ['근로자명', '직위', '계약기간', '급여', '근무지', '근무내용'],
-    requiredForVisas: ['E-7', 'D-4'],
+    requiredForVisas: ['E-7', 'D-4', 'F-2'],
   },
   {
     id: 'tax_cert',
-    label: '납세증명서 (국세완납)',
+    label: '납세증명서',
     category: 'company',
     source: 'upload',
     step: 'upload',
-    requiredForVisas: ['E-7', 'D-4'],
+    requiredForVisas: ['E-7', 'D-4', 'F-2'],
   },
   {
-    id: 'local_tax_cert',
-    label: '지방세 납세증명서',
+    id: 'insurance_member_list',
+    label: '4대보험 가입자 명부',
+    category: 'company',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['E-7'],
+  },
+  {
+    id: 'company_intro',
+    label: '회사소개서',
+    category: 'company',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['E-7'],
+  },
+  {
+    id: 'org_chart',
+    label: '조직도',
+    category: 'company',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['E-7'],
+  },
+  {
+    id: 'job_description_doc',
+    label: '직무기술서 (Job Description)',
     category: 'company',
     source: 'upload',
     step: 'upload',
@@ -141,35 +151,29 @@ export const documentRegistry: DocumentTypeDef[] = [
   },
   {
     id: 'financial_statement',
-    label: '회사 재무제표 (또는 납부내역증명)',
+    label: '재무제표',
     category: 'company',
     source: 'upload',
     step: 'upload',
     requiredForVisas: ['E-7'],
   },
   {
-    id: 'employment_insurance',
-    label: '고용보험 피보험자격 취득내역',
+    id: 'vat_cert',
+    label: '부가가치세 과세표준증명',
     category: 'company',
     source: 'upload',
     step: 'upload',
     requiredForVisas: ['E-7'],
   },
-  {
-    id: 'workplace_employment_info',
-    label: '사업장고용정보현황',
-    category: 'company',
-    source: 'upload',
-    step: 'upload',
-    requiredForVisas: ['E-7'],
-  },
+
+  /* ══════════════════════ E-7 행정사 작성 서류 ══════════════════════ */
   {
     id: 'unified_application',
     label: '통합신청서',
     category: 'generated',
     source: 'form-generate',
     step: 'generate',
-    requiredForVisas: ['E-7'],
+    requiredForVisas: ['E-7', 'F-6', 'F-2'],
   },
   {
     id: 'occupation_report',
@@ -177,57 +181,57 @@ export const documentRegistry: DocumentTypeDef[] = [
     category: 'generated',
     source: 'form-generate',
     step: 'generate',
-    requiredForVisas: ['E-7'],
-  },
-  {
-    id: 'identity_guarantee',
-    label: '신원보증서',
-    category: 'generated',
-    source: 'form-generate',
-    step: 'generate',
-    requiredForVisas: ['E-7'],
-  },
-  {
-    id: 'residence_confirmation',
-    label: '거주숙소 확인서',
-    category: 'generated',
-    source: 'form-generate',
-    step: 'generate',
-    requiredForVisas: ['E-7'],
+    requiredForVisas: ['E-7', 'F-2'],
   },
   {
     id: 'employment_reason',
-    label: '고용 사유서',
+    label: '고용사유서',
     category: 'generated',
     source: 'ai-generate',
     step: 'generate',
     requiredForVisas: ['E-7'],
   },
   {
-    id: 'job_description',
-    label: '직무기술서',
+    id: 'status_change_app',
+    label: '체류자격 변경 신청서',
     category: 'generated',
-    source: 'ai-generate',
+    source: 'form-generate',
     step: 'generate',
-    requiredForVisas: ['E-7', 'F-5'],
+    requiredForVisas: ['E-7', 'F-2'],
   },
   {
-    id: 'marriage_cert',
-    label: '혼인관계증명서',
-    category: 'foreigner',
-    source: 'upload',
-    step: 'ocr',
-    ocrFields: ['성명', '배우자성명', '혼인일자', '등록기준지'],
-    requiredForVisas: ['F-6'],
+    id: 'stay_extension_app',
+    label: '체류기간 연장 신청서',
+    category: 'generated',
+    source: 'form-generate',
+    step: 'generate',
+    requiredForVisas: ['E-7'],
+  },
+  {
+    id: 'visa_issuance_app',
+    label: '사증발급인정서 신청서',
+    category: 'generated',
+    source: 'form-generate',
+    step: 'generate',
+    requiredForVisas: ['E-7', 'F-6', 'C-3'],
   },
 
-  /* ── F-6 한국인 배우자 서류 ── */
+  /* ══════════════════════ F-6 한국인 배우자 서류 ══════════════════════ */
   {
     id: 'family_relation_cert',
     label: '가족관계증명서',
     category: 'company',
     source: 'upload',
     step: 'upload',
+    requiredForVisas: ['F-6'],
+  },
+  {
+    id: 'marriage_cert',
+    label: '혼인관계증명서',
+    category: 'company',
+    source: 'upload',
+    step: 'ocr',
+    ocrFields: ['성명', '배우자성명', '혼인일자', '등록기준지'],
     requiredForVisas: ['F-6'],
   },
   {
@@ -263,7 +267,7 @@ export const documentRegistry: DocumentTypeDef[] = [
     requiredForVisas: ['F-6'],
   },
   {
-    id: 'employment_cert',
+    id: 'employment_cert_f6',
     label: '재직증명서',
     category: 'company',
     source: 'upload',
@@ -279,23 +283,23 @@ export const documentRegistry: DocumentTypeDef[] = [
     requiredForVisas: ['F-6'],
   },
   {
-    id: 'criminal_check_kr',
-    label: '범죄경력조회서 (한국인)',
-    category: 'company',
-    source: 'upload',
-    step: 'upload',
-    requiredForVisas: ['F-6'],
-  },
-  {
-    id: 'identity_guarantee_kr',
-    label: '신원보증서',
+    id: 'housing_docs',
+    label: '주거 관련 서류 (등기부등본/임대차계약서)',
     category: 'company',
     source: 'upload',
     step: 'upload',
     requiredForVisas: ['F-6'],
   },
 
-  /* ── F-6 외국인 배우자 추가 서류 ── */
+  /* ══════════════════════ F-6 외국인 배우자 서류 ══════════════════════ */
+  {
+    id: 'marriage_cert_foreign',
+    label: '결혼증명서 (본국 발급)',
+    category: 'foreigner',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['F-6'],
+  },
   {
     id: 'birth_cert',
     label: '출생증명서',
@@ -306,7 +310,7 @@ export const documentRegistry: DocumentTypeDef[] = [
   },
   {
     id: 'criminal_record',
-    label: '범죄경력증명서 (자국 발급)',
+    label: '범죄경력증명서',
     category: 'foreigner',
     source: 'upload',
     step: 'upload',
@@ -329,42 +333,26 @@ export const documentRegistry: DocumentTypeDef[] = [
     requiredForVisas: ['F-6'],
   },
   {
-    id: 'foreigner_photo',
-    label: '증명사진 (3.5x4.5)',
-    category: 'foreigner',
-    source: 'upload',
-    step: 'upload',
-    requiredForVisas: ['F-6'],
-  },
-  {
     id: 'visa_application_form',
-    label: '비자신청서',
-    category: 'foreigner',
-    source: 'upload',
-    step: 'upload',
-    requiredForVisas: ['F-6'],
-  },
-  {
-    id: 'marriage_cert_foreign',
-    label: '혼인증명서 (자국 발급)',
+    label: '비자 신청서',
     category: 'foreigner',
     source: 'upload',
     step: 'upload',
     requiredForVisas: ['F-6'],
   },
 
-  /* ── F-6 혼인 증빙 자료 ── */
+  /* ══════════════════════ F-6 혼인 증빙 자료 ══════════════════════ */
   {
     id: 'wedding_photos',
-    label: '결혼식 사진',
+    label: '결혼사진',
     category: 'foreigner',
     source: 'upload',
     step: 'upload',
     requiredForVisas: ['F-6'],
   },
   {
-    id: 'couple_photos',
-    label: '교제 사진 (가족·데이트 등)',
+    id: 'family_photos',
+    label: '가족사진',
     category: 'foreigner',
     source: 'upload',
     step: 'upload',
@@ -372,7 +360,7 @@ export const documentRegistry: DocumentTypeDef[] = [
   },
   {
     id: 'chat_records',
-    label: '카카오톡/메신저 대화기록',
+    label: '카카오톡 대화',
     category: 'foreigner',
     source: 'upload',
     step: 'upload',
@@ -387,12 +375,308 @@ export const documentRegistry: DocumentTypeDef[] = [
     requiredForVisas: ['F-6'],
   },
   {
-    id: 'visit_records',
-    label: '상호 방문 기록 (항공권·출입국 등)',
+    id: 'dating_evidence',
+    label: '교제 증빙',
     category: 'foreigner',
     source: 'upload',
     step: 'upload',
     requiredForVisas: ['F-6'],
+  },
+  {
+    id: 'ceremony_photos',
+    label: '결혼식 사진',
+    category: 'foreigner',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['F-6'],
+  },
+  {
+    id: 'flight_tickets',
+    label: '항공권',
+    category: 'foreigner',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['F-6'],
+  },
+  {
+    id: 'entry_exit_records',
+    label: '출입국 기록',
+    category: 'foreigner',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['F-6'],
+  },
+
+  /* ══════════════════════ F-6 행정사 작성 서류 ══════════════════════ */
+  /* unified_application — 이미 위에서 F-6 포함 */
+  {
+    id: 'spouse_invitation',
+    label: '외국인 배우자 초청장',
+    category: 'generated',
+    source: 'form-generate',
+    step: 'generate',
+    requiredForVisas: ['F-6'],
+  },
+  {
+    id: 'identity_guarantee',
+    label: '신원보증서',
+    category: 'generated',
+    source: 'form-generate',
+    step: 'generate',
+    requiredForVisas: ['F-6'],
+  },
+  {
+    id: 'marriage_background',
+    label: '결혼배경진술서 정리',
+    category: 'generated',
+    source: 'ai-generate',
+    step: 'generate',
+    requiredForVisas: ['F-6'],
+  },
+  /* visa_issuance_app — 이미 위에서 F-6 포함 */
+
+  /* ══════════════════════ C-3 외국인 신청인 서류 ══════════════════════ */
+  /* passport, id_photo — 이미 위에서 C-3 포함 */
+  {
+    id: 'c3_application_form',
+    label: '신청서',
+    category: 'foreigner',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['C-3'],
+  },
+  {
+    id: 'c3_employment_or_enrollment',
+    label: '재직증명서 또는 재학증명서',
+    category: 'foreigner',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['C-3'],
+  },
+  {
+    id: 'c3_stay_purpose_docs',
+    label: '체류목적 설명자료',
+    category: 'foreigner',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['C-3'],
+  },
+  {
+    id: 'c3_financial_docs',
+    label: '재정능력 입증서류',
+    category: 'foreigner',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['C-3'],
+  },
+
+  /* ══════════════════════ C-3 초청기관 서류 ══════════════════════ */
+  /* business_reg — 이미 위에서 C-3 포함 */
+  {
+    id: 'invitation_letter',
+    label: '초청장',
+    category: 'company',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['C-3'],
+  },
+  {
+    id: 'event_guide',
+    label: '행사 안내문',
+    category: 'company',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['C-3'],
+  },
+  {
+    id: 'trade_contract',
+    label: '거래계약서',
+    category: 'company',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['C-3'],
+  },
+  {
+    id: 'visit_purpose_docs',
+    label: '방문 목적 관련 자료',
+    category: 'company',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['C-3'],
+  },
+
+  /* ══════════════════════ C-3 행정사 작성 서류 ══════════════════════ */
+  /* visa_issuance_app — 이미 위에서 C-3 포함 */
+  {
+    id: 'stay_purpose_statement',
+    label: '체류목적 설명서 정리',
+    category: 'generated',
+    source: 'ai-generate',
+    step: 'generate',
+    requiredForVisas: ['C-3'],
+  },
+  {
+    id: 'invitation_reason',
+    label: '초청 사유서',
+    category: 'generated',
+    source: 'ai-generate',
+    step: 'generate',
+    requiredForVisas: ['C-3'],
+  },
+
+  /* ══════════════════════ F-2 외국인 서류 ══════════════════════ */
+  /* passport, alien_registration, degree_cert, graduation_cert — 이미 위에서 F-2 포함 */
+  {
+    id: 'income_proof_f2',
+    label: '소득 증빙',
+    category: 'foreigner',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['F-2'],
+  },
+  {
+    id: 'topik_score',
+    label: 'TOPIK 성적표',
+    category: 'foreigner',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['F-2'],
+  },
+  {
+    id: 'kiip_cert',
+    label: 'KIIP 수료증',
+    category: 'foreigner',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['F-2'],
+  },
+
+  /* ══════════════════════ F-2 기업 서류 ══════════════════════ */
+  /* business_reg, employment_contract, tax_cert — 이미 위에서 F-2 포함 */
+  {
+    id: 'employment_cert_f2',
+    label: '재직증명서',
+    category: 'company',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['F-2'],
+  },
+  {
+    id: 'employment_status',
+    label: '고용현황 자료',
+    category: 'company',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['F-2'],
+  },
+
+  /* ══════════════════════ F-2 지자체 서류 ══════════════════════ */
+  {
+    id: 'local_gov_recommendation',
+    label: '지자체 추천서',
+    category: 'company',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['F-2'],
+  },
+  {
+    id: 'local_visa_app',
+    label: '지역특화비자 신청서',
+    category: 'company',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['F-2'],
+  },
+  {
+    id: 'settlement_support',
+    label: '정착지원 확인서',
+    category: 'company',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['F-2'],
+  },
+
+  /* ══════════════════════ F-2 행정사 작성 서류 ══════════════════════ */
+  /* unified_application, occupation_report, status_change_app — 이미 위에서 F-2 포함 */
+  {
+    id: 'local_linked_app',
+    label: '지자체 추천 연계 신청서',
+    category: 'generated',
+    source: 'form-generate',
+    step: 'generate',
+    requiredForVisas: ['F-2'],
+  },
+
+  /* ══════════════════════ D-4 서류 (기존 유지) ══════════════════════ */
+  /* passport, alien_registration, business_reg, employment_contract, tax_cert — 이미 포함 */
+  {
+    id: 'tb_test',
+    label: '결핵진단서',
+    category: 'foreigner',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['D-4', 'H-2'],
+  },
+  {
+    id: 'residence_proof',
+    label: '체류지 입증서류',
+    category: 'foreigner',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['D-4', 'F-5', 'F-2', 'H-2'],
+  },
+
+  /* ══════════════════════ D-2 서류 (기존 유지) ══════════════════════ */
+  {
+    id: 'transcript',
+    label: '성적증명서',
+    category: 'foreigner',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['D-2', 'F-5'],
+  },
+  {
+    id: 'admission_letter',
+    label: '입학허가서',
+    category: 'foreigner',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['D-2'],
+  },
+  {
+    id: 'enrollment_cert',
+    label: '재학증명서',
+    category: 'foreigner',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['D-2'],
+  },
+  {
+    id: 'financial_proof',
+    label: '재정입증서류 (잔고증명 등)',
+    category: 'foreigner',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['D-2'],
+  },
+  {
+    id: 'health_cert',
+    label: '건강진단서',
+    category: 'foreigner',
+    source: 'upload',
+    step: 'upload',
+    requiredForVisas: ['D-2'],
+  },
+
+  /* ══════════════════════ F-5 서류 (기존 유지) ══════════════════════ */
+  /* passport, alien_registration, degree_cert, transcript, residence_proof, business_reg 이미 포함 */
+  {
+    id: 'job_description',
+    label: '직무기술서',
+    category: 'generated',
+    source: 'ai-generate',
+    step: 'generate',
+    requiredForVisas: ['F-5'],
   },
 ];
 
@@ -423,11 +707,11 @@ export const visaTypes: VisaTypeDef[] = [
     code: 'F-2', label: '거주', desc: '장기거주',
     subtypes: [
       { code: 'F-2-R', label: '지역특화형', desc: '', popular: true },
+      { code: 'F-2-7', label: '점수제', desc: '', popular: true },
       { code: 'F-2-1', label: '국민의 미성년 자녀', desc: '' },
       { code: 'F-2-2', label: '영주자(F-5) 배우자·자녀', desc: '' },
       { code: 'F-2-3', label: '결혼이민(F-6) 2년 이상', desc: '' },
       { code: 'F-2-4', label: '난민인정자', desc: '' },
-      { code: 'F-2-7', label: '점수제', desc: '' },
       { code: 'F-2-99', label: '기타', desc: '' },
     ],
   },
@@ -513,10 +797,10 @@ export const visaEntityConfig: Record<string, { label: string; placeholder: stri
   'D-4': { label: '어학원명을 입력해 주세요', placeholder: '예: 링크대학교 어학원' },
   'H-2': { label: '회사명을 입력해 주세요', placeholder: '예: (주)링크비자' },
   'D-2': { label: '학교명을 입력해 주세요', placeholder: '예: 서울대학교' },
+  'C-3': { label: '초청기관명을 입력해 주세요', placeholder: '예: (주)링크비자' },
   'F-6': null,
   'F-5': null,
-  'F-2': null,
-  'C-3': null,
+  'F-2': { label: '회사명을 입력해 주세요', placeholder: '예: (주)링크비자' },
 };
 
 // D-2 학생이 직접 제출해야 하는 서류 ID 목록
@@ -565,4 +849,3 @@ export function resolveDocsWithType(caseData: Case): DocWithType[] {
     }))
     .filter((d): d is DocWithType => !!d.docType);
 }
-

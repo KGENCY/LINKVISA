@@ -42,7 +42,7 @@ export interface CaseDocument {
 export interface ManualFieldDef {
   id: string;
   label: string;
-  section: 'unified_app' | 'employment_reason' | 'guarantor' | 'residence' | 'other';
+  section: 'unified_app' | 'employment_reason' | 'guarantor' | 'spouse_invitation' | 'marriage_background' | 'other';
   fieldType: 'text' | 'date' | 'select' | 'textarea' | 'radio';
   options?: { value: string; label: string }[];
   defaultValue?: string;

@@ -19,8 +19,8 @@ export const CHUNK_SIZE = 4;
 /** 페이즈별 라벨 */
 export const PHASE_LABELS = [
   '통합신청서 · 외국인 직업신고서',
-  '신원보증서 · 거주숙소 확인서',
-  '고용사유서 · 직무기술서',
+  '체류자격 변경 신청서 · 사증발급인정서',
+  '고용사유서',
 ];
 
 /** 쇼케이스 문서 데이터 */
@@ -56,27 +56,27 @@ export const SHOWCASE_DOCUMENTS: DocumentDef[][] = [
   ],
   [
     {
-      id: 'identity_guarantee',
-      title: '신원보증서',
-      subtitle: 'IDENTITY GUARANTEE LETTER',
+      id: 'status_change_app',
+      title: '체류자격 변경 신청서',
+      subtitle: 'STATUS CHANGE APPLICATION',
       icon: 'form',
       fields: [
-        { label: '보증인 성명', value: '김대표' },
-        { label: '보증인 관계', value: '고용주' },
-        { label: '보증기간', value: '2024-01-01 ~ 2025-12-31' },
-        { label: '보증내용', value: '체류기간 중 신원 보증' },
+        { label: '현재 체류자격', value: 'D-10 (구직)' },
+        { label: '변경 체류자격', value: 'E-7 (특정활동)' },
+        { label: '변경 사유', value: '취업' },
+        { label: '신청인 성명', value: 'JOHN SMITH' },
       ],
     },
     {
-      id: 'residence_confirmation',
-      title: '거주숙소 확인서',
-      subtitle: 'RESIDENCE CONFIRMATION',
+      id: 'visa_issuance_app',
+      title: '사증발급인정서 신청서',
+      subtitle: 'VISA ISSUANCE APPLICATION',
       icon: 'form',
       fields: [
-        { label: '숙소유형', value: '원룸' },
-        { label: '숙소주소', value: '서울특별시 강남구 역삼동 123-45' },
-        { label: '제공자 성명', value: '박주인' },
-        { label: '제공자 관계', value: '임대인' },
+        { label: '초청기관명', value: '(주)테크솔루션' },
+        { label: '사업자등록번호', value: '123-45-67890' },
+        { label: '초청사유', value: 'E-7 전문인력 초청' },
+        { label: '체류예정기간', value: '2년' },
       ],
     },
   ],
@@ -84,13 +84,6 @@ export const SHOWCASE_DOCUMENTS: DocumentDef[][] = [
     {
       id: 'employment_reason',
       title: '고용 사유서',
-      subtitle: 'AI 자동 생성',
-      icon: 'ai',
-      fields: [],
-    },
-    {
-      id: 'job_description',
-      title: '직무 기술서',
       subtitle: 'AI 자동 생성',
       icon: 'ai',
       fields: [],
@@ -115,21 +108,4 @@ JOHN SMITH는 미국 UC Berkeley에서
 확보하기 어려운 상황이며,
 해당 외국인의 전문 지식과 경험은
 당사의 핵심 사업 성장에 필수적입니다.`,
-
-  job_description: `직무 기술서
-
-1. 담당 업무
-   - AI/ML 모델 설계 및 개발
-   - 데이터 파이프라인 구축
-   - 기술 팀 리딩 및 멘토링
-
-2. 필요 자격 요건
-   - 컴퓨터공학 관련 석사 이상
-   - Python, TensorFlow 전문성
-   - 5년 이상 실무 경험
-
-3. 근무 조건
-   - 근무지: 서울특별시 강남구
-   - 근무시간: 주 40시간
-   - 연봉: 6,000만원`,
 };

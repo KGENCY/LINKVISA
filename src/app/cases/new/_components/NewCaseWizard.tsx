@@ -121,6 +121,7 @@ export default function NewCaseWizard() {
           onChange={setForeignerName}
           showSubmit={showSubmitOnNameStep}
           onSubmit={handleNameNext}
+          visaType={visaType}
         />
       )}
 

@@ -6,7 +6,7 @@
  */
 
 export type ProviderColor = 'blue' | 'emerald' | 'amber' | 'rose' | 'purple' | 'slate';
-export type ProviderIcon = 'person' | 'building' | 'school' | 'heart' | 'couple' | 'briefcase' | 'photo';
+export type ProviderIcon = 'person' | 'building' | 'school' | 'heart' | 'couple' | 'briefcase' | 'photo' | 'gov';
 
 export interface DocumentProvider {
   id: string;
@@ -37,11 +37,14 @@ const visaProviderConfigs: VisaProviderConfig[] = [
         defaultCategory: 'foreigner',
         docTypeIds: [
           'passport',
-          'alien_registration',
+          'id_photo',
           'degree_cert',
-          'transcript',
-          'tb_test',
-          'residence_proof',
+          'graduation_cert',
+          'career_cert',
+          'qualification_cert',
+          'resume',
+          'criminal_record_e7',
+          'alien_registration',
         ],
       },
       {
@@ -55,10 +58,12 @@ const visaProviderConfigs: VisaProviderConfig[] = [
           'corp_registry',
           'employment_contract',
           'tax_cert',
-          'local_tax_cert',
+          'insurance_member_list',
+          'company_intro',
+          'org_chart',
+          'job_description_doc',
           'financial_statement',
-          'employment_insurance',
-          'workplace_employment_info',
+          'vat_cert',
         ],
       },
     ],
@@ -178,11 +183,9 @@ const visaProviderConfigs: VisaProviderConfig[] = [
           'resident_abstract',
           'income_cert',
           'wage_withholding',
-          'employment_cert',
+          'employment_cert_f6',
           'health_insurance_cert',
-          'criminal_check_kr',
-          'identity_guarantee_kr',
-          'business_reg',
+          'housing_docs',
         ],
       },
       {
@@ -193,15 +196,13 @@ const visaProviderConfigs: VisaProviderConfig[] = [
         defaultCategory: 'foreigner',
         docTypeIds: [
           'passport',
-          'alien_registration',
+          'id_photo',
           'marriage_cert_foreign',
           'birth_cert',
           'criminal_record',
           'health_exam',
           'marriage_statement',
-          'foreigner_photo',
           'visa_application_form',
-          'residence_proof',
         ],
       },
       {
@@ -212,16 +213,19 @@ const visaProviderConfigs: VisaProviderConfig[] = [
         defaultCategory: 'foreigner',
         docTypeIds: [
           'wedding_photos',
-          'couple_photos',
+          'family_photos',
           'chat_records',
           'call_records',
-          'visit_records',
+          'dating_evidence',
+          'ceremony_photos',
+          'flight_tickets',
+          'entry_exit_records',
         ],
       },
     ],
   },
 
-  /* ── F-2 거주 ── */
+  /* ── F-2 거주 (지역특화형) ── */
   {
     visaCode: 'F-2',
     providers: [
@@ -234,17 +238,74 @@ const visaProviderConfigs: VisaProviderConfig[] = [
         docTypeIds: [
           'passport',
           'alien_registration',
+          'degree_cert',
+          'graduation_cert',
+          'income_proof_f2',
           'residence_proof',
+          'topik_score',
+          'kiip_cert',
         ],
       },
       {
-        id: 'f2-supporting',
-        label: '입증 서류',
+        id: 'f2-employer',
+        label: '기업 서류',
         icon: 'building',
         color: 'emerald',
         defaultCategory: 'company',
         docTypeIds: [
           'business_reg',
+          'employment_contract',
+          'employment_cert_f2',
+          'tax_cert',
+          'employment_status',
+        ],
+      },
+      {
+        id: 'f2-local-gov',
+        label: '지자체 서류',
+        icon: 'gov',
+        color: 'purple',
+        defaultCategory: 'company',
+        docTypeIds: [
+          'local_gov_recommendation',
+          'local_visa_app',
+          'settlement_support',
+        ],
+      },
+    ],
+  },
+
+  /* ── C-3 단기방문 ── */
+  {
+    visaCode: 'C-3',
+    providers: [
+      {
+        id: 'c3-foreigner',
+        label: '외국인 신청인 서류',
+        icon: 'person',
+        color: 'blue',
+        defaultCategory: 'foreigner',
+        docTypeIds: [
+          'passport',
+          'id_photo',
+          'c3_application_form',
+          'c3_employment_or_enrollment',
+          'c3_stay_purpose_docs',
+          'c3_financial_docs',
+        ],
+      },
+      {
+        id: 'c3-inviter',
+        label: '초청기관 서류',
+        icon: 'building',
+        color: 'emerald',
+        defaultCategory: 'company',
+        docTypeIds: [
+          'invitation_letter',
+          'business_reg',
+          'event_guide',
+          'trade_contract',
+          'visit_purpose_docs',
         ],
       },
     ],
@@ -275,8 +336,6 @@ const visaProviderConfigs: VisaProviderConfig[] = [
         defaultCategory: 'company',
         docTypeIds: [
           'business_reg',
-          'employment_contract',
-          'tax_cert',
         ],
       },
     ],
